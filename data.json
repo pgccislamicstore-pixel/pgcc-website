@@ -102,6 +102,48 @@
  ],
  "newArrivals": [
   {
+   "name": "Boys Two-Tone Thobe – White & Dark Grey",
+   "price": 50.0,
+   "img": "https://items-images-production.s3.us-west-2.amazonaws.com/files/9b0aa708f13f7cb65dead6325fe932277cf5adc3/original.jpeg",
+   "link": "https://www.pgccislamicstore.com.au/product/boys-two-tone-thobe-white-dark-grey/355RDKGZ3V7VY2M2P6AJX5IT"
+  },
+  {
+   "name": "Boys Thobe with Gold Trim – White",
+   "price": 50.0,
+   "img": "https://items-images-production.s3.us-west-2.amazonaws.com/files/e77864acf062d40b2f4bbb46529615522fe0ac14/original.jpeg",
+   "link": "https://www.pgccislamicstore.com.au/product/boys-thobe-gold-trim-white/6BO552G5Y57WKA4GM2ENVKNC"
+  },
+  {
+   "name": "Boys Plain Thobe with Zip Front – White",
+   "price": 45.0,
+   "img": "https://items-images-production.s3.us-west-2.amazonaws.com/files/f6d5c4ece5e05215e44910fcaa250189c617b9d2/original.jpeg",
+   "link": "https://www.pgccislamicstore.com.au/product/boys-plain-thobe-zip-front-white/AXSL3SWFDLCFGXTJUBHWSWN5"
+  },
+  {
+   "name": "Boys Collarless Thobe with Zip – Royal Blue",
+   "price": 50.0,
+   "img": "https://items-images-production.s3.us-west-2.amazonaws.com/files/a08f9888838a6ae604d55e1b70b54ec845f47050/original.jpeg",
+   "link": "https://www.pgccislamicstore.com.au/product/boys-collarless-thobe-royal-blue/IPGJJE2NXHDPWMUMCA7YJJCX"
+  },
+  {
+   "name": "Boys Hooded Thobe with Chest Pockets – Beige",
+   "price": 50.0,
+   "img": "https://items-images-production.s3.us-west-2.amazonaws.com/files/54906265e831003ff7ecf1ca5a426d640814b0e9/original.jpeg",
+   "link": "https://www.pgccislamicstore.com.au/product/boys-hooded-thobe-chest-pockets-beige/RM2M36CMBKBOF3Z7I6NJSQJQ"
+  },
+  {
+   "name": "Boys Emirati Thobe with Tassel – White (HKT)",
+   "price": 45.0,
+   "img": "https://items-images-production.s3.us-west-2.amazonaws.com/files/5a49d5177a37410849c3b301f3bcd9dd37e85084/original.jpeg",
+   "link": "https://www.pgccislamicstore.com.au/product/boys-emirati-thobe-with-tassel-white-hkt/ZSIVT3P6HPN3RPKWLRCKG7WQ"
+  },
+  {
+   "name": "Jersey Hijab – Peach, 85 × 185 cm",
+   "price": 15.0,
+   "img": "https://items-images-production.s3.us-west-2.amazonaws.com/files/f136b947bc04b0bc0a6e6f08233b564a4a891d91/original.jpeg",
+   "link": "https://www.pgccislamicstore.com.au/product/jersey-hijab-peach/OEQTKAYYZSXJNI2AV5FWYNIC"
+  },
+  {
    "name": "Ladies One-Piece White Jilbab with Sleeves – 3XL",
    "price": 55.0,
    "img": "https://items-images-production.s3.us-west-2.amazonaws.com/files/b3bb37f6265e936754567b881e3c3dc61fe35d01/original.jpeg",
@@ -130,49 +172,6 @@
    "price": 12.0,
    "img": "https://items-images-production.s3.us-west-2.amazonaws.com/files/04d92f9b5b87ac657795c6101fe44c37570f5ca8/original.jpeg",
    "link": "https://www.pgccislamicstore.com.au/product/hijab-crown-anti-slip-undercap-band/WH2PFINAIEAIQTNWTANKSBDZ"
-  },
-  {
-   "name": "Rawdah Floral Water Bottle – Olive Green",
-   "price": 15.0,
-   "img": "https://items-images-production.s3.us-west-2.amazonaws.com/files/d0b485a8af81edf88455585fa94eadffbca14ab8/original.jpeg",
-   "link": "https://www.pgccislamicstore.com.au/product/rawdah-floral-water-bottle-olive-green/I4PZ54ONOVNQMVGGRZ74FFDB",
-   "badge": "5% OFF"
-  },
-  {
-   "name": "Mamool Maryam Turabi",
-   "price": 15.0,
-   "img": "https://items-images-production.s3.us-west-2.amazonaws.com/files/dfe292c9f14e1311db76a54fab23888f4817fb29/original.jpeg",
-   "link": "https://www.pgccislamicstore.com.au/product/mamool-maryam-turabi/DGWPYZKT3YFZJO3OJ2QNFPMA"
-  },
-  {
-   "name": "Mamool Khadija – Emirati Incense Jar",
-   "price": 15.0,
-   "img": "https://items-images-production.s3.us-west-2.amazonaws.com/files/4ccd8670ca4fcf517577bbb3ee4ec66bc1b4ded3/original.jpeg",
-   "link": "https://www.pgccislamicstore.com.au/product/mamool-khadija/3CULSAU46QMUFYEGV4MT2RBD"
-  },
-  {
-   "name": "Musk Mabsoos Sandaliya",
-   "price": 15.0,
-   "img": "https://items-images-production.s3.us-west-2.amazonaws.com/files/b8bae31063ebdf4e3e6d0e6381c7561e8bfe7b36/original.jpeg",
-   "link": "https://www.pgccislamicstore.com.au/product/musk-mabsoos-sandaliya/3EOWXWWJ2SPJYWUS6IYCQ7CS"
-  },
-  {
-   "name": "Mabsoos Sandaliya – Blue",
-   "price": 15.0,
-   "img": "https://items-images-production.s3.us-west-2.amazonaws.com/files/1dc9cb91c50d3648c0d3cc002aca0372f2001c6d/original.jpeg",
-   "link": "https://www.pgccislamicstore.com.au/product/mabsoos-sandaliya-blue/C5UUDKYDVMGSXHJO554OI6MH"
-  },
-  {
-   "name": "Mamool Akher Mawed – Emirati Incense Jar",
-   "price": 15.0,
-   "img": "https://items-images-production.s3.us-west-2.amazonaws.com/files/cc74de95ce0af2d6f936b856f692ce7379996e4a/original.jpeg",
-   "link": "https://www.pgccislamicstore.com.au/product/mamool-akher-mawed/5COROWGMKFK3FMOETZP2JJ3X"
-  },
-  {
-   "name": "Mabsoos Taib – Perfumed Wood Chips Jar",
-   "price": 15.0,
-   "img": "https://items-images-production.s3.us-west-2.amazonaws.com/files/d8bf35945b73c1f24fdfdbf2e83efe2105ca0162/original.jpeg",
-   "link": "https://www.pgccislamicstore.com.au/product/mabsoos-taib/AEBCX7AZNOIG57TYY63772HG"
   }
  ],
  "categories": [
