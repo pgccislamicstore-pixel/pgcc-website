@@ -187,3 +187,40 @@ root.querySelectorAll('iframe').forEach(function(f){try{if(f.contentDocument&&f.
 function run(){if(document.body)fix(document.body)}
 var k=0,t=setInterval(function(){run();if(++k>40)clearInterval(t)},750);
 document.addEventListener('DOMContentLoaded',run);})();
+/* PGCC bakhoor smoke: curling smoke from electric burners on the Bakhoor Burners category page */
+(function(){
+ try{
+ if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ if(window.__pgccSmoke)return;window.__pgccSmoke=1;
+ // [product link pattern, x, y] = where the smoke starts, as a share of the picture width/height
+ var O=[[/electric-rechargeable-bakhoor-burner-black-gunmetal/,.50,.06],[/electric-rechargeable-bakhoor-burner-silver-gunmetal/,.50,.04],
+ [/^(?!.*mini-portable).*portable-rechargeable-electric-bakhoor-burner-black\//,.53,.12],[/portable-rechargeable-electric-bakhoor-burner-green/,.49,.12],
+ [/portable-rechargeable-electric-bakhoor-burner-pink/,.49,.32],[/portable-rechargeable-electric-bakhoor-burner-rose-gold/,.49,.33],
+ [/with-comb-top-black/,.34,.07],[/comb-top-blush-pink/,.35,.07],[/3-in-1-portable-rechargeable/,.70,.09],
+ [/ornate-tower-usb-electric/,.82,.06],[/tower-bakhoor-incense-burner-black-gunmetal/,.53,.08],[/tower-bakhoor-incense-burner-silver-grey/,.50,.10],
+ [/rotational-rechargeable/,.66,.40],[/dual-heads/,.50,.21],[/mini-portable-rechargeable/,.745,.38],[/sq-600/,.72,.07],[/sq-209p/,.56,.46]];
+ var cards=[];
+ function add(wrap){if(wrap.__smoke)return;var a=wrap.querySelector('a[href*="/product/"]')||wrap.closest('a[href*="/product/"]');if(!a)return;
+  var o=null;for(var i=0;i<O.length;i++)if(O[i][0].test(a.href)){o=O[i];break}if(!o)return;wrap.__smoke=1;
+  var fig=wrap.querySelector('.figure__aspect-ratio')||wrap;if(getComputedStyle(fig).position==='static')fig.style.position='relative';
+  var c=document.createElement('canvas');c.className='pgcc-smoke';c.setAttribute('aria-hidden','true');c.style.cssText='position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:2';fig.appendChild(c);
+  var s={c:c,x:c.getContext('2d'),vis:false,fig:fig,ox:o[1],oy:o[2],seed:Math.random()*100};cards.push(s);
+  if('IntersectionObserver' in window)new IntersectionObserver(function(e){s.vis=e[0].isIntersecting}).observe(fig);else s.vis=true}
+ function scan(){if(!/\/shop\/bakhoor-burners\//.test(location.pathname))return;var w=document.querySelectorAll('.product-image__link-wrapper');for(var i=0;i<w.length;i++)add(w[i])}
+ function strand(x,ox,oy,hmax,t,j,seed,w,k){var pts=[],h,i;
+  for(h=0;h<hmax;h+=2){var A=w*0.012*(1+h/hmax*3);pts.push([ox+A*Math.sin(0.06*h-t*1.6+j*2.1+seed)+0.5*A*Math.sin(0.13*h-t*2.3+j+seed*2)+(j-1)*h*0.04,oy-h,h])}
+  for(i=1;i<pts.length;i++){h=pts[i][2];var al=k*(j==0?0.48:0.28)*Math.min(1,h/10)*Math.pow(1-h/hmax,1.3);
+   x.strokeStyle='rgba(115,115,120,'+al+')';x.lineWidth=(0.8+h*0.035)*(k<1?4:1);x.beginPath();x.moveTo(pts[i-1][0],pts[i-1][1]);x.lineTo(pts[i][0],pts[i][1]);x.stroke()}}
+ function step(ts){var t=ts/1000;
+  for(var n=0;n<cards.length;n++){var s=cards[n];if(!s.vis)continue;
+   var w=s.fig.clientWidth,h=s.fig.clientHeight,d=window.devicePixelRatio||1;if(!w||!h)continue;
+   if(s.c.width!==Math.round(w*d)){s.c.width=Math.round(w*d);s.c.height=Math.round(h*d)}
+   var x=s.x;x.setTransform(d,0,0,d,0,0);x.clearRect(0,0,w,h);x.lineCap='round';
+   var ox=w*s.ox,oy=h*s.oy,hmax=Math.min(oy+10,h*0.45),j;
+   x.filter='blur(5px)';for(j=0;j<3;j++)strand(x,ox+(j-1)*w*0.008,oy,hmax*(j==0?1:0.8),t,j,s.seed,w,0.35);
+   x.filter='blur(1.4px)';for(j=0;j<3;j++)strand(x,ox+(j-1)*w*0.008,oy,hmax*(j==0?1:0.8),t,j,s.seed,w,1);
+   x.filter='none'}
+  requestAnimationFrame(step)}
+ scan();new MutationObserver(scan).observe(document.body,{childList:true,subtree:true});requestAnimationFrame(step);
+ }catch(e){}
+})();
