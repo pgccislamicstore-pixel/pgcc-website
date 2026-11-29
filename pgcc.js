@@ -198,7 +198,7 @@ document.addEventListener('DOMContentLoaded',run);})();
  [/portable-rechargeable-electric-bakhoor-burner-pink/,.49,.32],[/portable-rechargeable-electric-bakhoor-burner-rose-gold/,.49,.33],
  [/with-comb-top-black/,.34,.07],[/comb-top-blush-pink/,.35,.07],[/3-in-1-portable-rechargeable/,.70,.09],
  [/ornate-tower-usb-electric/,.82,.06],[/tower-bakhoor-incense-burner-black-gunmetal/,.53,.08],[/tower-bakhoor-incense-burner-silver-grey/,.50,.10],
- [/rotational-rechargeable/,.66,.40],[/dual-heads/,.50,.21],[/mini-portable-rechargeable/,.745,.38],[/sq-600/,.72,.07],[/sq-209p/,.56,.46]];
+ [/rotational-rechargeable/,.66,.40],[/dual-heads/,.50,.21],[/mini-portable-rechargeable/,.745,.38],[/sq-600/,.76,.07],[/sq-209p/,.72,.30]];
  var cards=[];
  function add(wrap){if(wrap.__smoke)return;var a=wrap.querySelector('a[href*="/product/"]')||wrap.closest('a[href*="/product/"]');if(!a)return;
   var o=null;for(var i=0;i<O.length;i++)if(O[i][0].test(a.href)){o=O[i];break}if(!o)return;wrap.__smoke=1;
