@@ -224,3 +224,21 @@ document.addEventListener('DOMContentLoaded',run);})();
  scan();new MutationObserver(scan).observe(document.body,{childList:true,subtree:true});requestAnimationFrame(step);
  }catch(e){}
 })();
+
+/* pgcc-btt: back-to-top button + product card hover lift (Ilyas, 2 Dec 2026) */
+(function(){try{if(document.getElementById('pgcc-btt'))return;
+var s=document.createElement('style');s.id='pgcc-btt-css';
+s.textContent='@media (hover:hover) and (pointer:fine){.content-grid .product-group{transition:transform .2s ease,box-shadow .2s ease;border-radius:10px}.content-grid .product-group:hover{transform:translateY(-5px);box-shadow:0 12px 26px rgba(31,58,46,.16)}}'
++'#pgcc-btt{position:fixed;right:16px;bottom:20px;z-index:99990;width:46px;height:46px;border-radius:50%;border:0;padding:0;background:#1F3A2E;color:#E9C46A;box-shadow:0 4px 14px rgba(0,0,0,.25);display:flex;align-items:center;justify-content:center;cursor:pointer;opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .25s,transform .25s,visibility .25s,bottom .3s}'
++'#pgcc-btt.on{opacity:1;visibility:visible;transform:none}#pgcc-btt:hover{background:#2c5241}'
++'body:has(#pgcc-app.show) #pgcc-btt{bottom:110px}'
++'@media (prefers-reduced-motion:reduce){#pgcc-btt,.content-grid .product-group{transition:none}}';
+document.head.appendChild(s);
+function add(){if(!document.body||document.getElementById('pgcc-btt'))return;
+var b=document.createElement('button');b.id='pgcc-btt';b.type='button';b.setAttribute('aria-label','Back to top');b.title='Back to top';
+b.innerHTML='<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5l-7 7m7-7l7 7M12 5v14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+b.addEventListener('click',function(){var r=window.matchMedia('(prefers-reduced-motion:reduce)').matches;window.scrollTo({top:0,behavior:r?'auto':'smooth'})});
+document.body.appendChild(b);
+var t=0;function chk(){t=0;var on=window.scrollY>window.innerHeight*1.2&&!/\/(checkout|cart)/.test(location.pathname);b.classList.toggle('on',on)}
+window.addEventListener('scroll',function(){if(!t)t=requestAnimationFrame(chk)},{passive:true});chk()}
+if(document.body)add();else document.addEventListener('DOMContentLoaded',add)}catch(e){}})();
