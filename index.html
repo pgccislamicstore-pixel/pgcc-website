@@ -422,7 +422,7 @@ var DUAS=[
 document.getElementById('duas').innerHTML=DUAS.map(function(d){return '<div class="card dua"><div class="kick">'+d[0]+'</div><div class="ar" lang="ar">'+d[1]+'</div><div class="tr">'+d[2]+'</div><div class="en">'+d[3]+'</div><div class="src">'+d[4]+'</div></div>'}).join('');
 
 /* ---------- opening hours ---------- */
-var HRS=[['Sunday','3:30 pm – 9:30 pm'],['Monday','4:00 pm – 9:30 pm'],['Tuesday','4:00 pm – 9:30 pm'],['Wednesday','4:30 pm – 8:30 pm'],['Thursday','4:00 pm – 9:30 pm'],['Friday','12:00 pm – 9:30 pm'],['Saturday','3:30 pm – 9:30 pm']];
+var HRS=[['Sunday','3:30 pm – 9:30 pm'],['Monday','4:00 pm – 9:30 pm'],['Tuesday','4:00 pm – 9:30 pm'],['Wednesday','5:30 pm – 8:30 pm'],['Thursday','4:00 pm – 9:30 pm'],['Friday','12:00 pm – 9:30 pm'],['Saturday','3:30 pm – 9:30 pm']];
 var dow=new Date().toLocaleDateString('en-AU',{timeZone:TZ,weekday:'long'});
 document.getElementById('hours').innerHTML=HRS.map(function(h){return '<div class="row'+(h[0]===dow?' today':'')+'"><span>'+h[0]+'</span><span>'+h[1]+'</span></div>'}).join('');
 
