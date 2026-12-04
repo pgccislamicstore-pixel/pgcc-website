@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-03",
+ "updated": "2026-12-04",
  "offers": [
   {
    "tag": "WELCOME OFFER",
@@ -67,6 +67,60 @@
  ],
  "newArrivals": [
   {
+   "name": "Folding Wooden Quran Stand (Rehal) – Fretwork Cut-Out, Brown",
+   "price": 25.0,
+   "img": "https://items-images-production.s3.us-west-2.amazonaws.com/files/f71d40bb4a596531b120da45f1460132d7651a15/original.jpeg",
+   "link": "https://www.pgccislamicstore.com.au/product/folding-wooden-quran-stand-rehal-brown/IPWL7MMCZG4C5263ERMP5K2M"
+  },
+  {
+   "name": "Al-Andalus Quran – Malay Word-by-Word & Colour Tajweed, A4",
+   "price": 69.0,
+   "img": "https://items-images-production.s3.us-west-2.amazonaws.com/files/8cc54c16300f4a4b7ededff0f1e1a4bda448c1a2/original.jpeg",
+   "link": "https://www.pgccislamicstore.com.au/product/al-andalus-malay-word-by-word-quran-a4/J4KBK6VRROD6FG4J5JVYEMAX"
+  },
+  {
+   "name": "Maqdis Quran Word-for-Word – 10 Volume Set, B5, Uthmani",
+   "price": 89.0,
+   "img": "https://items-images-production.s3.us-west-2.amazonaws.com/files/a285081590e58377888187a3428ff4715905e4e0/original.jpeg",
+   "link": "https://www.pgccislamicstore.com.au/product/maqdis-word-for-word-quran-10-volume-set-b5/WLSMBGFBAMSWDJZ5KL76BZ5N"
+  },
+  {
+   "name": "The Prophet’s Path to Mental Health – Dr Sulaiman Qayman",
+   "price": 39.0,
+   "img": "https://items-images-production.s3.us-west-2.amazonaws.com/files/8f2f32b9706e016813acc79f2a9bedd6ff578686/original.jpeg",
+   "link": "https://www.pgccislamicstore.com.au/product/the-prophets-path-to-mental-health/MQUBIB6AMEP5ZPLGY54GG4IW"
+  },
+  {
+   "name": "Prime Invocations from the Quran & Sunnah – Revised Edition",
+   "price": 15.0,
+   "img": "https://items-images-production.s3.us-west-2.amazonaws.com/files/8a67c187d369bd88ca3625d9231a72146a5253d8/original.jpeg",
+   "link": "https://www.pgccislamicstore.com.au/product/prime-invocations-revised-edition/DIFCBHIXSQ2IHGCBBZJ3JFD5"
+  },
+  {
+   "name": "Velvet Prayer Mat – Green or Grey, Arch Design, 110 × 70 cm",
+   "price": 14.0,
+   "img": "https://items-images-production.s3.us-west-2.amazonaws.com/files/99e79a38d78d8bbe1f0202adf1eaac87d7d30b0e/original.jpeg",
+   "link": "https://www.pgccislamicstore.com.au/product/velvet-prayer-mat-arch-green-grey/7FMO3C772JVPXRZZ3M3FIRLH"
+  },
+  {
+   "name": "Prayer Mat with Tasbih Gift Set – Cream & Gold, 110 × 70 cm",
+   "price": 17.0,
+   "img": "https://items-images-production.s3.us-west-2.amazonaws.com/files/37158c00a2a84c60c9033c12efe8a6037cc488a7/original.jpeg",
+   "link": "https://www.pgccislamicstore.com.au/product/prayer-mat-tasbih-gift-set-cream-gold/SNJBHEYDSSTQH5WA6T2RXNLL"
+  },
+  {
+   "name": "Prayer Mat – Black & Gold Kaaba Design, 116 × 73 cm",
+   "price": 18.0,
+   "img": "https://items-images-production.s3.us-west-2.amazonaws.com/files/f05cf656c01fec27a2aea3fe1762e03cb4a69e8b/original.jpeg",
+   "link": "https://www.pgccislamicstore.com.au/product/prayer-mat-black-gold-kaaba-design/IDZ5HDDSDQT5GBTCNOEGI55B"
+  },
+  {
+   "name": "Tasbih Prayer Beads – 20, 27.5 or 40 cm, Assorted Colours",
+   "price": 3.0,
+   "img": "https://items-images-production.s3.us-west-2.amazonaws.com/files/72ab9ad2d440a2bb366d006bbdedc50d539baa95/original.jpeg",
+   "link": "https://www.pgccislamicstore.com.au/product/tasbih-prayer-beads-assorted/IZUB65F5VVNZJZYQ4JJIEFVH"
+  },
+  {
    "name": "Eid Mubarak Label Stickers – Gold or Rose Gold",
    "price": 1.5,
    "img": "https://items-images-production.s3.us-west-2.amazonaws.com/files/8a850945adc71f8c89afbacb0e7e9cd063796e59/original.jpeg",
@@ -83,60 +137,6 @@
    "price": 2.0,
    "img": "https://items-images-production.s3.us-west-2.amazonaws.com/files/182264f680fc0f098ef93e0d53570720b14271e0/original.jpeg",
    "link": "https://www.pgccislamicstore.com.au/product/eid-tablecloth-red/BHJTYWJKBIGKFDHMN5L5ZJ2H"
-  },
-  {
-   "name": "Eid Mubarak Cake Topper – Black Mosque or Gold Crescent",
-   "price": 1.0,
-   "img": "https://items-images-production.s3.us-west-2.amazonaws.com/files/c187694502821e438a3b004a015c840b79c1d79c/original.jpeg",
-   "link": "https://www.pgccislamicstore.com.au/product/eid-mubarak-cake-topper/DBEUVXCP66D23GMSTXIVI4EI"
-  },
-  {
-   "name": "Eid Mubarak Canvas Drawstring Bag – Cream, 15.5 × 21 cm",
-   "price": 2.0,
-   "img": "https://items-images-production.s3.us-west-2.amazonaws.com/files/0032117335a862be79829204f8a5a01acaeb3754/original.jpeg",
-   "link": "https://www.pgccislamicstore.com.au/product/eid-mubarak-canvas-drawstring-bag-cream/FHZLM7KQ4JVV5CM4KMXFWWPQ"
-  },
-  {
-   "name": "Eid Paper Fan Decoration Set – Gold & Cream",
-   "price": 10.0,
-   "img": "https://items-images-production.s3.us-west-2.amazonaws.com/files/d00a7f41fe70c0033d2ed2ddb4957ee9521410a2/original.jpeg",
-   "link": "https://www.pgccislamicstore.com.au/product/eid-paper-fan-decoration-set-gold/P6M3MLVFXS2AFJ6RRES3ZIVE"
-  },
-  {
-   "name": "Eid Word Table Decoration – Silver, 18 cm",
-   "price": 4.0,
-   "img": "https://items-images-production.s3.us-west-2.amazonaws.com/files/9b097effd2bfaa3fd695843d25cab4fc7380507e/original.jpeg",
-   "link": "https://www.pgccislamicstore.com.au/product/eid-word-table-decoration-silver/IU5ROFTRVGECQDPZS46UJZQY"
-  },
-  {
-   "name": "EID MUBARAK Linen Banner – Blue, 46 × 300 cm",
-   "price": 12.0,
-   "img": "https://items-images-production.s3.us-west-2.amazonaws.com/files/9b7403819ce47d3060df468da00fbec3a56a97eb/original.jpeg",
-   "link": "https://www.pgccislamicstore.com.au/product/eid-mubarak-linen-banner-blue/X4SM6G6DGDLICUQP6ACV75SR"
-  },
-  {
-   "name": "EID MUBARAK Linen Hanging Flag – Blue, 24 × 30 cm",
-   "price": 2.5,
-   "img": "https://items-images-production.s3.us-west-2.amazonaws.com/files/063915a56e6defe9a6f479e793df26e79fc8ab6e/original.jpeg",
-   "link": "https://www.pgccislamicstore.com.au/product/eid-mubarak-linen-flag-blue/JGXLTMYHF6XGWR6JXEAHE7HO"
-  },
-  {
-   "name": "EID MUBARAK Flag Bunting – Navy & Gold, 2 m",
-   "price": 4.0,
-   "img": "https://items-images-production.s3.us-west-2.amazonaws.com/files/e794abfbac425c3d657201aab462dbcc9e190896/original.jpeg",
-   "link": "https://www.pgccislamicstore.com.au/product/eid-mubarak-flag-bunting-navy/GRNCCRC7M7DKY5CEHLIWCLZV"
-  },
-  {
-   "name": "Eid Balloon Set – Gold, White & Blue",
-   "price": 16.0,
-   "img": "https://items-images-production.s3.us-west-2.amazonaws.com/files/787b059cad1eb1232b31474dc0c8af700fabf8e3/original.jpeg",
-   "link": "https://www.pgccislamicstore.com.au/product/eid-balloon-set-gold-white-blue/UNDVCLUAHVQO7YIPDRXJYMWS"
-  },
-  {
-   "name": "Eid Chrome Balloon Mix – 12 Inch, Pack of 12",
-   "price": 3.5,
-   "img": "https://items-images-production.s3.us-west-2.amazonaws.com/files/9769a11133e544d96458ee3d36011895fc87f135/original.jpeg",
-   "link": "https://www.pgccislamicstore.com.au/product/eid-chrome-balloon-mix/NCZGQ3YCW3MK5GT4SECMEPOX"
   }
  ],
  "categories": [
