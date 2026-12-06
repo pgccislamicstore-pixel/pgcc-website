@@ -242,3 +242,6 @@ document.body.appendChild(b);
 var t=0;function chk(){t=0;var on=window.scrollY>window.innerHeight*1.2&&!/\/(checkout|cart)/.test(location.pathname);b.classList.toggle('on',on)}
 window.addEventListener('scroll',function(){if(!t)t=requestAnimationFrame(chk)},{passive:true});chk()}
 if(document.body)add();else document.addEventListener('DOMContentLoaded',add)}catch(e){}})();
+
+;/* pgcc-clarity: Microsoft Clarity analytics (project zomz2n5qsf, added 6 Dec 2026) */
+(function(c,l,a,r,i,t,y){if(c.__pgccClarity)return;c.__pgccClarity=1;c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","zomz2n5qsf");
