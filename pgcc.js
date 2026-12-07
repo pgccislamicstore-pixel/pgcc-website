@@ -243,5 +243,12 @@ var t=0;function chk(){t=0;var on=window.scrollY>window.innerHeight*1.2&&!/\/(ch
 window.addEventListener('scroll',function(){if(!t)t=requestAnimationFrame(chk)},{passive:true});chk()}
 if(document.body)add();else document.addEventListener('DOMContentLoaded',add)}catch(e){}})();
 
+/* pgcc-nojump-all (7 Dec 2026): stop page jumps seen in Clarity. Phones: keep 85px for the header on every page (search page header grew 0 > 59 > 85px). Homepage: the 4 'Featured items' rows start ~110px tall and grow to ~470-570px when products load, pushing everything below down; hold them at their smallest measured height (phones 467+, 768px 511+, desktop 525+). Re-measure if homepage featured rows change. */
+(function(){if(window.__pgccNJ2)return;window.__pgccNJ2=1;
+var s=document.createElement('style');s.id='pgcc-nojump-all';
+s.textContent='@media (max-width:480px){header:has(+ main){min-height:85px}}html.pg-home main .featured-products-carousel{min-height:465px}@media (min-width:768px){html.pg-home main .featured-products-carousel{min-height:505px}}@media (min-width:1200px){html.pg-home main .featured-products-carousel{min-height:520px}}';
+(document.head||document.documentElement).appendChild(s);
+function chk(){var p=location.pathname.replace(/\/+$/,'');document.documentElement.classList.toggle('pg-home',p===''||p==='/home')}
+chk();setInterval(chk,500)})();
 ;/* pgcc-clarity: Microsoft Clarity analytics (project zomz2n5qsf, added 6 Dec 2026) */
 (function(c,l,a,r,i,t,y){if(c.__pgccClarity)return;c.__pgccClarity=1;c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","zomz2n5qsf");
