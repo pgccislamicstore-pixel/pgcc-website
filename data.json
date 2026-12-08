@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08",
+ "updated": "2026-12-09",
  "offers": [
   {
    "tag": "WELCOME OFFER",
@@ -74,6 +74,12 @@
  ],
  "newArrivals": [
   {
+   "name": "Kaba's Kiswah Prayer Rug & Room Spray 400ml",
+   "price": 25.0,
+   "img": "https://items-images-production.s3.us-west-2.amazonaws.com/files/71d2554882b857d905e6ccf67dfcd6146c592ff0/original.jpeg",
+   "link": "https://www.pgccislamicstore.com.au/product/kabas-kiswah-prayer-rug-room-spray-400ml/52AZBHSFVEQL7GLGVPBJRKRI"
+  },
+  {
    "name": "Arabic Quran – 14 × 20 cm, Uthmani Script, 15 Lines, Luxury PU Cover (Goodword)",
    "price": 49.0,
    "img": "https://items-images-production.s3.us-west-2.amazonaws.com/files/b4f3e4000128f6fb124b040a2fead97dabf7dd5e/original.jpeg",
@@ -138,12 +144,6 @@
    "price": 14.0,
    "img": "https://items-images-production.s3.us-west-2.amazonaws.com/files/99e79a38d78d8bbe1f0202adf1eaac87d7d30b0e/original.jpeg",
    "link": "https://www.pgccislamicstore.com.au/product/velvet-prayer-mat-arch-green-grey/7FMO3C772JVPXRZZ3M3FIRLH"
-  },
-  {
-   "name": "Prayer Mat with Tasbih Gift Set – Cream & Gold, 110 × 70 cm",
-   "price": 17.0,
-   "img": "https://items-images-production.s3.us-west-2.amazonaws.com/files/37158c00a2a84c60c9033c12efe8a6037cc488a7/original.jpeg",
-   "link": "https://www.pgccislamicstore.com.au/product/prayer-mat-tasbih-gift-set-cream-gold/SNJBHEYDSSTQH5WA6T2RXNLL"
   }
  ],
  "categories": [
