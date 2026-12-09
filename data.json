@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09",
+ "updated": "2026-12-10",
  "offers": [
   {
    "tag": "WELCOME OFFER",
@@ -74,6 +74,12 @@
  ],
  "newArrivals": [
   {
+   "name": "Ahmed Al Maghribi Marj Attar",
+   "price": 22.5,
+   "img": "https://items-images-production.s3.us-west-2.amazonaws.com/files/b31eae66f603e819eac03c64d4772922b8316d7f/original.jpeg",
+   "link": "https://www.pgccislamicstore.com.au/product/ahmed-al-maghribi-marj-attar/IDBFV334IL3DNHNSQOYK6RIY"
+  },
+  {
    "name": "Ben's Bees Organic Beeswax Lip Balm 12g",
    "price": 14.8,
    "img": "https://items-images-production.s3.us-west-2.amazonaws.com/files/7e9e1b3d9d192bb05c2a17033ce74134b782433e/original.jpeg",
@@ -138,12 +144,6 @@
    "price": 25.0,
    "img": "https://items-images-production.s3.us-west-2.amazonaws.com/files/f71d40bb4a596531b120da45f1460132d7651a15/original.jpeg",
    "link": "https://www.pgccislamicstore.com.au/product/folding-wooden-quran-stand-rehal-brown/IPWL7MMCZG4C5263ERMP5K2M"
-  },
-  {
-   "name": "Al-Andalus Quran – Malay Word-by-Word & Colour Tajweed, A4",
-   "price": 69.0,
-   "img": "https://items-images-production.s3.us-west-2.amazonaws.com/files/8cc54c16300f4a4b7ededff0f1e1a4bda448c1a2/original.jpeg",
-   "link": "https://www.pgccislamicstore.com.au/product/al-andalus-malay-word-by-word-quran-a4/J4KBK6VRROD6FG4J5JVYEMAX"
   }
  ],
  "categories": [
