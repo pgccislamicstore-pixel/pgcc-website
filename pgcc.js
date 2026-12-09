@@ -252,3 +252,29 @@ function chk(){var p=location.pathname.replace(/\/+$/,'');document.documentEleme
 chk();setInterval(chk,500)})();
 ;/* pgcc-clarity: Microsoft Clarity analytics (project zomz2n5qsf, added 6 Dec 2026) */
 (function(c,l,a,r,i,t,y){if(c.__pgccClarity)return;c.__pgccClarity=1;c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","zomz2n5qsf");
+
+/* PGCC footer: WhatsApp, Google Maps, Bing, Apple Maps in the social icons row */
+(function(){
+  var L=[
+   ['wa','Chat with us on WhatsApp','https://wa.me/61402301235','#25D366','#fff','<path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 12 12 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2s.2-1.1.1-1.2l-.4-.2z"/>'],
+   ['g','Find us on Google Maps','https://maps.google.com/maps?cid=4054521857712241596','#fff','','<path fill="#4285F4" d="M22.6 12.3c0-.8-.1-1.5-.2-2.2H12v4.2h5.9a5 5 0 0 1-2.2 3.3v2.7h3.6c2.1-1.9 3.3-4.8 3.3-8z"/><path fill="#34A853" d="M12 23c3 0 5.5-1 7.3-2.7l-3.6-2.7c-1 .7-2.2 1.1-3.7 1.1-2.9 0-5.3-1.9-6.2-4.5H2.1v2.8A11 11 0 0 0 12 23z"/><path fill="#FBBC05" d="M5.8 14.2a6.6 6.6 0 0 1 0-4.3V7.1H2.1a11 11 0 0 0 0 9.9z"/><path fill="#EA4335" d="M12 5.4c1.6 0 3.1.6 4.2 1.6l3.2-3.2A11 11 0 0 0 2.1 7.1l3.7 2.8C6.7 7.3 9.1 5.4 12 5.4z"/>'],
+   ['b','Find us on Bing Maps','https://www.bing.com/maps?q=PGCC+Islamic+Store+9-11+Green+St+Doveton+VIC+3177','#0F7CC4','#fff','<path d="M6 2.5l3.6 1.3v13l5.1-3-2.5-1.2-1.6-3.9 8.1 2.8v4.1L9.6 21.5 6 19.5z"/>'],
+   ['a','Find us on Apple Maps','https://maps.apple.com/?q=PGCC+Islamic+Store&address=9-11+Green+St,+Doveton+VIC+3177&ll=-37.9984512,145.233078','#000','#fff','<path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9a4.8 4.8 0 0 0-3.8-2c-1.6-.2-3.1.9-3.9.9s-2-.9-3.4-.9a5 5 0 0 0-4.2 2.6c-1.8 3.1-.5 7.7 1.3 10.2.8 1.2 1.8 2.6 3.1 2.5s1.7-.8 3.3-.8 2 .8 3.4.8 2.2-1.2 3-2.5a10 10 0 0 0 1.4-2.8 4.3 4.3 0 0 1-2.4-4.1zM13.9 5c.7-.8 1.2-2 1-3.2a4.4 4.4 0 0 0-2.9 1.5 4.1 4.1 0 0 0-1 3.1c1.1.1 2.2-.6 2.9-1.4z"/>']
+  ];
+  function add(){
+    var row=document.querySelector('footer .social-icons');
+    if(!row||row.querySelector('.pgcc-si'))return;
+    var ref=row.querySelector('a');var r=ref&&ref.getBoundingClientRect();
+    var sz=r&&r.width>10?Math.round(r.width):36;
+    var cs=ref?getComputedStyle(ref.parentElement==row?ref:ref.parentElement):null;
+    var gap=cs?(parseFloat(cs.marginLeft)+parseFloat(cs.marginRight)):0;
+    L.forEach(function(x){
+      var a=document.createElement('a');a.className='pgcc-si';a.href=x[2];a.target='_blank';a.rel='noopener';a.setAttribute('aria-label',x[1]);a.title=x[1];
+      a.style.cssText='display:inline-flex;align-items:center;justify-content:center;flex:none;border-radius:50%;width:'+sz+'px;height:'+sz+'px;background:'+x[3]+';color:'+(x[4]||'inherit')+';margin:0 '+(gap/2)+'px';
+      a.innerHTML='<svg viewBox="0 0 24 24" width="'+Math.round(sz*.58)+'" height="'+Math.round(sz*.58)+'" aria-hidden="true" fill="currentColor">'+x[5]+'</svg>';
+      row.appendChild(a);
+    });
+  }
+  var n=0;var iv=setInterval(function(){add();if(++n>12)clearInterval(iv);},2500);
+  if(document.readyState!=='loading')add();else document.addEventListener('DOMContentLoaded',add);
+})();
