@@ -270,9 +270,10 @@ chk();setInterval(chk,500)})();
     var r0=s0&&s0.getBoundingClientRect();if(!r0||r0.width<5)return;
     var sz=Math.round(r0.width);
     var mg=getComputedStyle(s0).margin||'0 4px';
+    box.style.cssText+=';display:flex;flex-wrap:wrap;align-items:center;justify-content:center';
     L.forEach(function(x){
       var a=document.createElement('a');a.className='pgcc-si';a.href=x[2];a.target='_blank';a.rel='noopener';a.setAttribute('aria-label',x[1]);a.title=x[1];
-      a.style.cssText='display:inline-flex;align-items:center;justify-content:center;vertical-align:baseline;border-radius:50%;width:'+sz+'px;height:'+sz+'px;background:'+x[3]+';color:'+(x[4]||'inherit')+';margin:'+mg;
+      a.style.cssText='display:inline-flex;align-items:center;justify-content:center;flex:none;border-radius:50%;width:'+sz+'px;height:'+sz+'px;background:'+x[3]+';color:'+(x[4]||'inherit')+';margin:'+mg;
       var i=Math.round(sz*.62);
       a.innerHTML='<svg viewBox="0 0 24 24" width="'+i+'" height="'+i+'" aria-hidden="true" fill="currentColor">'+x[5]+'</svg>';
       box.appendChild(a);
