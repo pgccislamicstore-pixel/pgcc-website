@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10",
+ "updated": "2026-12-11",
  "offers": [
   {
    "tag": "WELCOME OFFER",
@@ -74,6 +74,12 @@
  ],
  "newArrivals": [
   {
+   "name": "Ard Al Zaafaran Taj Al Malik (The King Crown) Perfume Oil – 10ml",
+   "price": 12.0,
+   "img": "https://items-images-production.s3.us-west-2.amazonaws.com/files/f2a4a6cd520374b3c11ca4286a06bc8312198746/original.jpeg",
+   "link": "https://www.pgccislamicstore.com.au/product/ard-al-zaafaran-taj-al-malik-perfume-oil-10ml/H6OF7OGUNXGI2P564EQZ3RGF"
+  },
+  {
    "name": "Al-Aqsa Mosque Building Set 5255 – 768 Pieces",
    "price": 99.0,
    "img": "https://items-images-production.s3.us-west-2.amazonaws.com/files/19e23a7fae59727581d33c1b9df27b1f37c7b0eb/original.jpeg",
@@ -138,12 +144,6 @@
    "price": 35.0,
    "img": "https://items-images-production.s3.us-west-2.amazonaws.com/files/fbdc7eb2ba3882e9236ba7ddbf272210b1633661/original.jpeg",
    "link": "https://www.pgccislamicstore.com.au/product/arabic-quran-14x20-uthmani-15-lines-goodword/SPBJP2RV6JNCLAJ7XWGCLO7C"
-  },
-  {
-   "name": "Arabic Quran – 12 × 17 cm, Uthmani Script, 15 Lines (Goodword)",
-   "price": 25.0,
-   "img": "https://items-images-production.s3.us-west-2.amazonaws.com/files/e9fecc4ba58529cad959211157424d1be44fd91e/original.jpeg",
-   "link": "https://www.pgccislamicstore.com.au/product/arabic-quran-12x17-uthmani-15-lines-goodword/MP76QITM72OBKMG3Q5NI7QUU"
   }
  ],
  "categories": [
