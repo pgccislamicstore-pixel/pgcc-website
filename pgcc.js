@@ -1,8 +1,8 @@
 /* PGCC Islamic Store website extras - v1, merged from Square custom code 2026-11-02 */
-/* pgcc-every (11 Dec 2026, speed): repeating checks run at their own speed for 20 s after the page opens or changes, then every 3 s, and pause while the tab is hidden */
+/* pgcc-every (11 Dec 2026, speed): repeating checks run at their own speed until 20 s after the page has fully loaded or changed, then every 3 s, and pause while the tab is hidden */
 (function(){if(window.__pgEvery)return;var T=[],t0=Date.now();function kick(){t0=Date.now();T.forEach(function(x){clearTimeout(x.h);x.h=setTimeout(x.r,60)})}
-['pushState','replaceState'].forEach(function(k){var f=history[k];history[k]=function(){var r=f.apply(this,arguments);kick();return r}});window.addEventListener('popstate',kick);document.addEventListener('visibilitychange',function(){if(!document.hidden)kick()});
-window.__pgEvery=function(fn,ms){var x={};x.r=function(){if(!document.hidden){try{fn()}catch(e){}}x.h=setTimeout(x.r,Date.now()-t0<20000?ms:3000)};x.h=setTimeout(x.r,ms);T.push(x)}})();
+['pushState','replaceState'].forEach(function(k){var f=history[k];history[k]=function(){var r=f.apply(this,arguments);kick();return r}});window.addEventListener('popstate',kick);document.addEventListener('visibilitychange',function(){if(!document.hidden)kick()});window.addEventListener('load',kick);
+window.__pgEvery=function(fn,ms){var x={};x.r=function(){if(!document.hidden){try{fn()}catch(e){}}x.h=setTimeout(x.r,(document.readyState!='complete'||Date.now()-t0<20000)?ms:3000)};x.h=setTimeout(x.r,ms);T.push(x)}})();
 (function(){if(window.__pgcc)return;window.__pgcc=1;
 var R=window.MutationObserver,L=[],q=0,o;function f(){q=0;L.slice().forEach(function(c){try{c()}catch(e){}})}function M(cb){this.c=cb}M.prototype.observe=function(){var s=this;if(!s.on){s.on=1;s.f=function(){s.c([],s)};L.push(s.f)}if(!o){o=new R(function(){if(!q)q=requestAnimationFrame(f)});o.observe(document.documentElement,{childList:true,subtree:true,characterData:true})}};M.prototype.disconnect=function(){var i=L.indexOf(this.f);if(i>-1)L.splice(i,1);this.on=0};M.prototype.takeRecords=function(){return[]};
 var B=[
