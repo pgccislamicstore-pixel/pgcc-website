@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11",
+ "updated": "2026-12-12",
  "offers": [
   {
    "tag": "WELCOME OFFER",
@@ -34,21 +34,21 @@
    "title": "Hab Shifa Daily Wellness Duo: was $102, now $96.90",
    "text": "Hab Shifa TQ+ Organic Black Seed Oil 250ml + Hab Shifa TQ+ Ultra Strength Black Seed Oil 120 Capsules.",
    "link": "https://www.pgccislamicstore.com.au/product/hab-shifa-tq-organic-black-seed-oil-250ml/J5JOY62WGQCNOZQYBXP2QSDJ",
-   "img": "https://items-images-production.s3.us-west-2.amazonaws.com/files/7669997415fded61898ee5287ea237d1cc44b7c5/original.png"
+   "img": "https://items-images-production.s3.us-west-2.amazonaws.com/files/c5323bb36b9b17e568219dbf946a6785bf9a60d0/original.jpeg"
   },
   {
    "tag": "BUNDLE & SAVE 5%",
    "title": "Hab Shifa Family Pack: was $84, now $79.80",
    "text": "Hab Shifa TQ+ Organic Black Seed Oil 250ml + Hab Shifa Black Seed Oil 60 Gummies.",
    "link": "https://www.pgccislamicstore.com.au/product/hab-shifa-tq-organic-black-seed-oil-250ml/J5JOY62WGQCNOZQYBXP2QSDJ",
-   "img": "https://items-images-production.s3.us-west-2.amazonaws.com/files/7669997415fded61898ee5287ea237d1cc44b7c5/original.png"
+   "img": "https://items-images-production.s3.us-west-2.amazonaws.com/files/c5323bb36b9b17e568219dbf946a6785bf9a60d0/original.jpeg"
   },
   {
    "tag": "$10 OFF",
    "title": "Maktab Book Set – Bundle & Save $10",
    "text": "PGCC Maktab Book Set – New Students (Grades 1–8), ASLA Maktab Book Set – New Students (Grades 1–8). Discount taken off in your cart.",
    "link": "https://www.pgccislamicstore.com.au/product/pgcc-maktab-set-b-new-students/COB4CHZRK7S4OLJDHHMK2R4G",
-   "img": "https://items-images-production.s3.us-west-2.amazonaws.com/files/03561240d7de6962c902d5ca71c1db2165fb3a8f/original.png"
+   "img": "https://items-images-production.s3.us-west-2.amazonaws.com/files/c4365ee3da564ae48a39d410746a198b4391c335/original.jpeg"
   },
   {
    "tag": "30% OFF",
@@ -73,6 +73,12 @@
   }
  ],
  "newArrivals": [
+  {
+   "name": "NESCAFÉ Ready to Drink Latte with Arabica 170ml",
+   "price": 3.5,
+   "img": "https://items-images-production.s3.us-west-2.amazonaws.com/files/b1884837b263dd2ebffd0f123922acd44a4a1ca4/original.jpeg",
+   "link": "https://www.pgccislamicstore.com.au/product/nescafe-latte-ready-to-drink-coffee-170ml/PUGMHA2IOK27S3WII6JCLFHV"
+  },
   {
    "name": "Ard Al Zaafaran Taj Al Malik (The King Crown) Perfume Oil – 10ml",
    "price": 12.0,
@@ -138,12 +144,6 @@
    "price": 45.0,
    "img": "https://items-images-production.s3.us-west-2.amazonaws.com/files/845897a4b29b95573ef0715c22900c5c34c20432/original.jpeg",
    "link": "https://www.pgccislamicstore.com.au/product/arabic-quran-17x24-uthmani-15-lines-goodword/6QMHMAA4Z2KOFPVHDO4COGNK"
-  },
-  {
-   "name": "Arabic Quran – 14 × 20 cm, Uthmani Script, 15 Lines (Goodword)",
-   "price": 35.0,
-   "img": "https://items-images-production.s3.us-west-2.amazonaws.com/files/fbdc7eb2ba3882e9236ba7ddbf272210b1633661/original.jpeg",
-   "link": "https://www.pgccislamicstore.com.au/product/arabic-quran-14x20-uthmani-15-lines-goodword/SPBJP2RV6JNCLAJ7XWGCLO7C"
   }
  ],
  "categories": [
