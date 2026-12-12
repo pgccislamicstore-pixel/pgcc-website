@@ -107,20 +107,22 @@ var s=document.createElement('style');s.textContent='.store-policy--margin-top .
 /* PGCC product photos on phones: hide green side strips and peeking photos */
 (function(){if(document.getElementById('pgcc-gallery-fix'))return;var s=document.createElement('style');s.id='pgcc-gallery-fix';s.textContent='@media (max-width:767px){.product-gallery .carousel__container{clip-path:inset(0 24px)}}';document.head.appendChild(s)})();
 
-/* PGCC no-jump homepage (Nov 2026): reserve space for the header and the 9 homepage embed boxes while they load, so the page doesn't jump (CLS). Heights measured 12 Nov 2026 at 360-1440px, each box is held at its measured height (phones 360-430px interpolated, desktop >=1200px) until Square has sized it, then released. If homepage embeds are added/removed/reordered, re-measure A, B, D. */
+/* PGCC no-jump homepage (Nov 2026, updated 12 Dec 2026): reserve space for the header and the 9 homepage embed boxes while they load, so the page doesn't jump (CLS). Each box is found by its Square embed id and held by CSS from the very first paint (before, the hold was added up to a few seconds late, so a box showed at 300px and then grew: Bundle & save made Lighthouse CLS 0.16). A box is let go once pgcc has moved it into its shadow box (.pgu), or, for embeds with scripts, once Square's height has stayed the same for 1.5 s; everything is let go after 25 s. Heights measured 12 Dec 2026 at 360-430px (interpolated between) and 1280px (desktop >=1200px). If homepage embeds are added, removed or changed, update I, W, H and D. */
 (function(){if(window.__pgccNoJump)return;window.__pgccNoJump=1;
 var p=location.pathname.replace(/\/+$/,'');if(p!==''&&p!=='/home')return;
 var s=document.createElement('style');s.id='pgcc-nojump';s.textContent='@media (max-width:480px){header:has(+ main){min-height:85px}}@media (min-width:1024px){header:has(+ main){min-height:190px}}.marquee{height:58px;overflow:hidden}';(document.head||document.documentElement).appendChild(s);
 var sh=function(){document.documentElement.classList.add('pg-fonts');clearInterval(fi)},fi=setInterval(function(){try{var li=document.querySelector('.marquee li');if(li&&document.fonts.status==='loaded'&&document.fonts.check(getComputedStyle(li).fontWeight+' 16px Poppins'))setTimeout(sh,80)}catch(e){sh()}},100);setTimeout(sh,4500);
-var A=[211,343,449,368,325,831,413,1084,752],B=[211,340,422,344,305,788,452,986,723],D=[219,375,424,388,269,699,350,582,735],w=window.innerWidth,T=null;
-if(w<600){var k=Math.max(0,Math.min(1,(w-360)/70));T=A.map(function(a,i){return Math.round(a+(B[i]-a)*k)})}else if(w>=1200)T=D;
-if(T){var cs='';T.forEach(function(h,i){cs+='[data-pgh="'+i+'"]{height:'+h+'px!important}'});s.textContent+=cs}
-var n=0,seen={};
-function run(){var fc=document.querySelectorAll('.custom-code-container .frame-container');if(T&&fc.length>T.length)return stop(true);
-for(var i=0;i<fc.length;i++){var e=fc[i];if(T&&!e.__pgr){e.__pgr=1;e.__t=Date.now();e.setAttribute('data-pgh',i)}
- if(e.hasAttribute('data-pgh')){var f=e.querySelector('iframe'),ok=false;try{ok=f&&f.contentDocument&&f.contentDocument.readyState==='complete'}catch(x){}var h=e.style.height;if(ok&&h&&h!=='300px'){if(seen[i]!==h){seen[i]=h;e.__s=Date.now()}else if(Date.now()-e.__s>1500)e.removeAttribute('data-pgh')}}}
-if(++n>200)stop(true)}
-var iv=setInterval(run,100);function stop(all){clearInterval(iv);if(all){var fc=document.querySelectorAll('[data-pgh]');for(var i=0;i<fc.length;i++)fc[i].removeAttribute('data-pgh')}}run();
+var I=['fbb560d0-d392-11f1-a037-4b08fb65873d','7be252a1-d36a-11f1-8847-55d48b34dacc','d20b5aa1-c1ef-11f1-acf6-37d2b5803daa','3ec39200-d3bd-11f1-b9a9-256a7a89f1d3','72dbcb61-c897-11f1-a6d7-115201120a6a','be2373e1-c8e0-11f1-8433-559201488be9','8fa91e00-d3e6-11f1-ae87-bff8c0853626','3516cec1-c8e1-11f1-8b5d-13ff1a7533bd','a0ae2d71-c1ef-11f1-acf6-37d2b5803daa'],
+W=[360,375,390,412,430],H=[[211,450,449,368,325,831,413,1084,752],[211,450,435,344,305,838,422,1065,758],[211,410,422,344,305,844,430,1026,764],[211,410,422,344,305,828,442,1000,743],[211,414,422,344,305,788,452,986,723]],D=[219,375,424,388,269,699,350,582,763],w=window.innerWidth,T=null,R=document.documentElement;
+if(w<600){var j=0;while(j<W.length-2&&w>W[j+1])j++;var k=Math.max(0,Math.min(1,(w-W[j])/(W[j+1]-W[j])));T=H[j].map(function(a,i){return Math.round(a+(H[j+1][i]-a)*k)})}else if(w>=1200)T=D;
+if(T){var cs='';T.forEach(function(h,i){cs+='html.pgnj [id="'+I[i]+'"] .frame-container:not([data-pgok]){height:'+h+'px!important}'});s.textContent+=cs;R.classList.add('pgnj')}
+var t0=Date.now(),seen={};
+function run(){for(var i=0;i<I.length;i++){var b=document.getElementById(I[i]),e=b&&b.querySelector('.frame-container');if(!e||e.hasAttribute('data-pgok'))continue;
+ if(e.querySelector('.pgu')){e.setAttribute('data-pgok','');continue}
+ var f=e.querySelector('iframe'),d=null;try{d=f&&f.contentDocument}catch(x){}
+ if(d&&d.readyState==='complete'&&d.querySelector('script')){var h=e.style.height;if(h&&h!=='300px'){if(seen[i]!==h){seen[i]=h;e.__s=Date.now()}else if(Date.now()-e.__s>1500)e.setAttribute('data-pgok','')}}}
+if(Date.now()-t0>25000){clearInterval(iv);R.classList.remove('pgnj')}}
+var iv=setInterval(run,100);run();
 })();
 /* PGCC accessibility: readable text on dark sections, frame titles, pinch zoom (14 Nov 2026) */
 (function(){if(window.__pgccA11y)return;window.__pgccA11y=1;var D=document;
