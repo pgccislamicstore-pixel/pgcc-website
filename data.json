@@ -74,6 +74,12 @@
  ],
  "newArrivals": [
   {
+   "name": "Nutraviva Halal Australian Collagen Hydrolysate Grass-Fed 900g",
+   "price": 90.0,
+   "img": "https://items-images-production.s3.us-west-2.amazonaws.com/files/6985c8b44bf7bfb3abb76991bcab01d8d886a90c/original.jpeg",
+   "link": "https://www.pgccislamicstore.com.au/product/nutraviva-halal-australian-collagen-hydrolysate-900g/OVLRMT7KD4UFY6OV7ATL4V7M"
+  },
+  {
    "name": "Ard Al Zaafaran Oud Mood Bakhoor 40g",
    "price": 10.0,
    "img": "https://items-images-production.s3.us-west-2.amazonaws.com/files/ef37c6c68be1890c0daa6edb11e0617faf3d9bdb/original.jpeg",
@@ -138,12 +144,6 @@
    "price": 25.0,
    "img": "https://items-images-production.s3.us-west-2.amazonaws.com/files/fe1f6723850874dc83b38f46e2a2bea720529395/original.jpeg",
    "link": "https://www.pgccislamicstore.com.au/product/ard-al-zaafaran-mousuf-eau-de-parfum-50ml/ULWS5P3S5I62ZJS5OZD6K5GR"
-  },
-  {
-   "name": "Ard Al Zaafaran Oud Mood Eau de Parfum – 50ml",
-   "price": 25.0,
-   "img": "https://items-images-production.s3.us-west-2.amazonaws.com/files/3b2d895f7c03c2f5af489dd1ab0d5df9d56b4e7c/original.jpeg",
-   "link": "https://www.pgccislamicstore.com.au/product/ard-al-zaafaran-oud-mood-eau-de-parfum-50ml/PCPGK455HAKO6KMLO55JJEHT"
   }
  ],
  "categories": [
