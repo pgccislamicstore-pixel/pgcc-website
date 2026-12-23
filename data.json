@@ -74,6 +74,18 @@
  ],
  "newArrivals": [
   {
+   "name": "Handmade Qust al-Hindi Soap – 105g",
+   "price": 9.0,
+   "img": "https://items-images-production.s3.us-west-2.amazonaws.com/files/1cf7361f29716cd8cfea7edc1d6ccd43a6f54404/original.jpeg",
+   "link": "https://www.pgccislamicstore.com.au/product/handmade-qust-al-hindi-soap-105g/ZEVW2LERNPRBU2OGM7FQFD2T"
+  },
+  {
+   "name": "Handmade Yemeni Sidr Leaf Soap – 95g",
+   "price": 9.0,
+   "img": "https://items-images-production.s3.us-west-2.amazonaws.com/files/e7948ee0203d7869eef88cfff75879c8a755e585/original.jpeg",
+   "link": "https://www.pgccislamicstore.com.au/product/handmade-yemeni-sidr-leaf-soap-95g/FLRLH3GT7E7W25AKFRVZEIV2"
+  },
+  {
    "name": "Al-Quran al-Kareem – Uthmani, 15 Lines, 17 × 25 cm (White Kaaba Cover)",
    "price": 45.0,
    "img": "https://items-images-production.s3.us-west-2.amazonaws.com/files/8dbadebadf5f772e8f353705dd4772e58dfd39c3/original.jpeg",
@@ -132,18 +144,6 @@
    "price": 10.0,
    "img": "https://items-images-production.s3.us-west-2.amazonaws.com/files/2c2a22bb20c030848a41d9437e0344556f56412a/original.jpeg",
    "link": "https://www.pgccislamicstore.com.au/product/ard-al-zaafaran-bakhoor-amwaj-40g/WLIN44FROQHO3GUAQNTGDIIR"
-  },
-  {
-   "name": "Ard Al Zaafaran Taj Al Malik Eau de Parfum – 50ml",
-   "price": 25.0,
-   "img": "https://items-images-production.s3.us-west-2.amazonaws.com/files/eb7e09d2389c3c52d1c5967489ec669242a34254/original.jpeg",
-   "link": "https://www.pgccislamicstore.com.au/product/ard-al-zaafaran-taj-al-malik-eau-de-parfum-50ml/2OAZVJ5ALCC2XV2P3A5AJLMR"
-  },
-  {
-   "name": "Ard Al Zaafaran Hayaati Eau de Parfum – 50ml",
-   "price": 25.0,
-   "img": "https://items-images-production.s3.us-west-2.amazonaws.com/files/ff5f5c88de43e4ab6e53c53925e6f6a074f4fc70/original.jpeg",
-   "link": "https://www.pgccislamicstore.com.au/product/ard-al-zaafaran-hayaati-eau-de-parfum-50ml/YQSUBPOQR2H3BTLIS54TWOYQ"
   }
  ],
  "categories": [
