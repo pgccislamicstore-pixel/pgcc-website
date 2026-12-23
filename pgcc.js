@@ -276,3 +276,19 @@ chk();window.__pgEvery(chk,500)})();
   var n=0;var iv=setInterval(function(){add();if(++n>12)clearInterval(iv);},2500);
   if(document.readyState!=='loading')add();else document.addEventListener('DOMContentLoaded',add);
 })();
+
+/* PGCC footer sign-up: also joins the Brevo pop-up form, so footer sign-ups get the WELCOME5 welcome email. Square still saves the address as before. */
+(function(){
+  var U='https://63082bf9.sibforms.com/serve/MUIFAJ9lzuKiVaNHS8KmwOW8Ed5KdUbAN2bflRDMkyHJB-lXQxtNRaSEE5SR5SOuVocxHhgq0qFnO7BiQUrm-iL2iQBqYnYdVH3Xm7dJOgVKdZC-CEQw6WiRFWdzouhLnw1ebzhGhwJYYXIpQT5O_EADeyRtEyKyH58ru00-ifg8TRXUBnYdDzqknCdArcrLYbPEg1Wv12uMHTHCAw==';
+  var sent={};
+  document.addEventListener('submit',function(e){
+    try{
+      var f=e.target;if(!f||!f.closest||!f.closest('footer'))return;
+      var i=f.querySelector('input[type="email"]');if(!i)return;
+      var m=i.value.trim();
+      if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(m)||sent[m.toLowerCase()])return;
+      sent[m.toLowerCase()]=1;
+      fetch(U+'?isAjax=1',{method:'POST',mode:'no-cors',keepalive:true,body:new URLSearchParams({EMAIL:m,email_address_check:'',locale:'en'})}).catch(function(){delete sent[m.toLowerCase()]});
+    }catch(x){}
+  },true);
+})();
