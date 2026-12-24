@@ -38,7 +38,7 @@
   },
   {
    "tag": "BUNDLE & SAVE 5%",
-   "title": "Hab Shifa Family Pack: was $84, now $79.80",
+   "title": "Hab Shifa Family Pack: was $86.50, now $82.18",
    "text": "Hab Shifa TQ+ Organic Black Seed Oil 250ml + Hab Shifa Black Seed Oil 60 Gummies.",
    "link": "https://www.pgccislamicstore.com.au/product/hab-shifa-tq-organic-black-seed-oil-250ml/J5JOY62WGQCNOZQYBXP2QSDJ",
    "img": "https://items-images-production.s3.us-west-2.amazonaws.com/files/c5323bb36b9b17e568219dbf946a6785bf9a60d0/original.jpeg"
@@ -70,9 +70,22 @@
    "text": "Qur’an and Dua Pillow With Lights and Sounds – Blue Cloud Shape, Qur’an and Dua Pillow With Lights and Sounds – Blue Star Shape, Qur’an and Dua Pillow With Lights and Sounds – Pink Cloud Shape and more. Discount taken off in your cart.",
    "link": "https://www.pgccislamicstore.com.au/product/quran-and-dua-pillow-blue-cloud-shape/3S4KVBJIXVHAQ3WYC5MA2EHE",
    "img": "https://items-images-production.s3.us-west-2.amazonaws.com/files/3a31d48dcb516ba934fe2b9826c712a51693fc76/original.jpeg"
+  },
+  {
+   "tag": "10% OFF",
+   "title": "10% OFF – Hab Shifa OmegaTQ (until 31 Dec 2026)",
+   "text": "Hab Shifa OmegaTQ Fish Oil & Black Seed Oil 120 Capsules. Discount taken off in your cart.",
+   "link": "https://www.pgccislamicstore.com.au/product/hab-shifa-omegatq-fish-oil-black-seed-oil-120-capsules/KU3EN3K6QCZYKER6VEVBM2RU",
+   "img": "https://items-images-production.s3.us-west-2.amazonaws.com/files/989862e55f8a6ac68646f95db13993340d661651/original.jpeg"
   }
  ],
  "newArrivals": [
+  {
+   "name": "Aksa Istanbul Roll-On Perfume Oil 2.9ml",
+   "price": 12.0,
+   "img": "https://items-images-production.s3.us-west-2.amazonaws.com/files/43d291e6b49e65e79aea869dc7612abf03a66a1c/original.jpeg",
+   "link": "https://www.pgccislamicstore.com.au/product/aksa-istanbul-roll-on-perfume-oil/UUWY2TOQ7RBWDG25RWBN4ZHY"
+  },
   {
    "name": "Handmade Qust al-Hindi Soap – 105g",
    "price": 9.0,
@@ -138,12 +151,6 @@
    "price": 10.0,
    "img": "https://items-images-production.s3.us-west-2.amazonaws.com/files/8467ef6680ddb6bae92913925057aa53cf90d8dc/original.jpeg",
    "link": "https://www.pgccislamicstore.com.au/product/ard-al-zaafaran-bakhoor-mahasin-crystal-40g/L4I37HWSXRIS4XOQRRWQEYPW"
-  },
-  {
-   "name": "Ard Al Zaafaran Amwaj Bakhoor 40g",
-   "price": 10.0,
-   "img": "https://items-images-production.s3.us-west-2.amazonaws.com/files/2c2a22bb20c030848a41d9437e0344556f56412a/original.jpeg",
-   "link": "https://www.pgccislamicstore.com.au/product/ard-al-zaafaran-bakhoor-amwaj-40g/WLIN44FROQHO3GUAQNTGDIIR"
   }
  ],
  "categories": [
