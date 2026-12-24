@@ -297,12 +297,12 @@ chk();window.__pgEvery(chk,500)})();
 (function(){if(window.__pgccJan)return;window.__pgccJan=1;
 var S=Date.parse('2027-01-01T00:00:00+11:00'),E=Date.parse('2027-02-01T00:00:00+11:00'),I='https://cdn.jsdelivr.net/gh/pgccislamicstore-pixel/pgcc-website@dc52474868072ce65ba11e6d1e7cb41d5bf3af37/home/jan27-',D=document;
 if(Date.now()>E+2592e6)return;
-var CSS='.sl.jd{display:flex;align-items:center;gap:28px;padding:20px 62px;border:2px solid #D4AF37;border-radius:18px;background:linear-gradient(120deg,#14523D,#0B2C21);color:#fff;text-decoration:none}'
+var CSS='.pgs .sl.jd{display:flex;align-items:center;gap:28px;padding:20px 62px;border:2px solid #D4AF37;border-radius:18px;background:linear-gradient(120deg,#14523D,#0B2C21);color:#fff;text-decoration:none}'
 +'.jd-t{flex:0 0 330px}.jd-b{display:inline-block;background:#C0342B;color:#fff;font-size:14px;font-weight:700;letter-spacing:.04em;padding:6px 12px;border-radius:5px}'
-+'.jd .jd-t h3{margin:10px 0 8px;font-size:42px;line-height:1.1;color:#F6DC8E}.jd .jd-t p{margin:0 0 16px;font-size:16px;line-height:1.4;color:#F3EBD8}'
++'.pgs .jd .jd-t h3{margin:10px 0 8px;font-size:42px;line-height:1.1;color:#F6DC8E}.pgs .jd .jd-t p{margin:0 0 16px;font-size:16px;line-height:1.4;color:#F3EBD8}'
 +'.jd-c{display:inline-block;background:#F2D98B;color:#17382B;font-weight:700;font-size:15px;padding:11px 25px;border-radius:22px}'
 +'.jd-g{flex:1 1 0;display:flex;gap:12px}.jd-g div{flex:1 1 0;text-align:center}.jd-g img{display:block;width:100%;height:auto;aspect-ratio:1}.jd-g b{display:block;margin-top:8px;font-size:20px;line-height:1.1;color:#F6DC8E}.jd-g i{display:block;margin-top:4px;font-style:normal;font-size:14px;line-height:1.25;color:#fff}'
-+'@media (max-width:767px){.sl.jd{display:block;padding:18px 16px}.jd .jd-t h3{font-size:31px;margin:8px 0 4px}.jd .jd-t p{font-size:14px;margin:0 0 12px}.jd-b{font-size:12px;padding:5px 10px}.jd-c{font-size:14px;padding:10px 22px}.jd-g{gap:8px;margin-top:18px}.jd-g b{font-size:15px;margin-top:5px}.jd-g i{font-size:12px;margin-top:2px}}';
++'@media (max-width:767px){.pgs .sl.jd{display:block;padding:18px 16px}.pgs .jd .jd-t h3{font-size:31px;margin:8px 0 4px}.pgs .jd .jd-t p{font-size:14px;margin:0 0 12px}.jd-b{font-size:12px;padding:5px 10px}.jd-c{font-size:14px;padding:10px 22px}.jd-g{gap:8px;margin-top:18px}.jd-g b{font-size:15px;margin-top:5px}.jd-g i{font-size:12px;margin-top:2px}}';
 var T=[['zikr-ring','20','iQibla Zikr Rings'],['salah-mat','15','My Salah Mat'],['goodword-qurans','15','Goodword Qurans'],['ramadan-gifts','10','Selected Ramadan gifts']];
 function home(){return /^\/(home)?\/?$/.test(location.pathname)}
 function slide(){var f=D.querySelector('[id^="7be252a1"] .frame-container iframe'),d=f&&f.contentDocument,s=d&&d.querySelector('.sl.s1');if(!s||s.classList.contains('jd'))return;var h=s.querySelector('h3');if(!h||h.textContent.trim()!=='Barakah Deals')return;
