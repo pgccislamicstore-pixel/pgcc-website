@@ -314,3 +314,13 @@ function run(){var n=Date.now();if(n<S)return;names(n<E?'January Deals':'Barakah
 var k=0,q=setInterval(function(){try{run()}catch(e){}if(++k>150)clearInterval(q)},100);
 (window.__pgEvery||setInterval)(run,1000);
 })();
+
+/* pgcc-day-hours (25 Dec 2026): Contact page shows 11am – 10pm for Friday 25 December 2026 only, table and open/closed sign. Does nothing on any other day; safe to delete afterwards. */
+(function(){if(window.__pgccDayHrs)return;window.__pgccDayHrs=1;
+var O=Date.parse('2026-12-25T11:00:00+11:00'),C=Date.parse('2026-12-25T22:00:00+11:00'),E=Date.parse('2026-12-26T00:00:00+11:00'),S=E-864e5;if(Date.now()>=E)return;
+function run(){var n=Date.now();if(n<S||n>=E||!/^\/contact-us\/?$/.test(location.pathname))return;
+document.querySelectorAll('iframe').forEach(function(f){var d;try{d=f.contentDocument}catch(e){}var t=d&&d.getElementById('hrs');if(!t)return;
+t.querySelectorAll('tr').forEach(function(r){var c=r.cells;if(c.length>1&&c[0].textContent.trim()==='Friday'&&c[1].textContent!=='11am – 10pm (today)')c[1].textContent='11am – 10pm (today)'});
+var b=d.getElementById('st'),x=d.getElementById('stt'),o=n>=O&&n<C,w=o?'Open now':'Closed now';if(b&&b.classList.contains('open')!==o)b.classList.toggle('open',o);if(x&&x.textContent!==w)x.textContent=w})}
+run();(window.__pgEvery||setInterval)(run,1000);
+})();
