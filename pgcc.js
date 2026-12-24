@@ -315,12 +315,15 @@ var k=0,q=setInterval(function(){try{run()}catch(e){}if(++k>150)clearInterval(q)
 (window.__pgEvery||setInterval)(run,1000);
 })();
 
-/* pgcc-day-hours (25 Dec 2026): Contact page shows 11am – 10pm for Friday 25 December 2026 only, table and open/closed sign. Does nothing on any other day; safe to delete afterwards. */
+/* pgcc-day-hours (25 Dec 2026): Contact, FAQ and About pages show 11am – 10pm for Friday 25 December 2026 only, plus the open/closed sign on Contact. Does nothing on any other day; safe to delete afterwards. */
 (function(){if(window.__pgccDayHrs)return;window.__pgccDayHrs=1;
 var O=Date.parse('2026-12-25T11:00:00+11:00'),C=Date.parse('2026-12-25T22:00:00+11:00'),E=Date.parse('2026-12-26T00:00:00+11:00'),S=E-864e5;if(Date.now()>=E)return;
-function run(){var n=Date.now();if(n<S||n>=E||!/^\/contact-us\/?$/.test(location.pathname))return;
-document.querySelectorAll('iframe').forEach(function(f){var d;try{d=f.contentDocument}catch(e){}var t=d&&d.getElementById('hrs');if(!t)return;
-t.querySelectorAll('tr').forEach(function(r){var c=r.cells;if(c.length>1&&c[0].textContent.trim()==='Friday'&&c[1].textContent!=='11am – 10pm (today)')c[1].textContent='11am – 10pm (today)'});
-var b=d.getElementById('st'),x=d.getElementById('stt'),o=n>=O&&n<C,w=o?'Open now':'Closed now';if(b&&b.classList.contains('open')!==o)b.classList.toggle('open',o);if(x&&x.textContent!==w)x.textContent=w})}
+function fix(d){if(!d||!d.body)return;var w=d.createTreeWalker(d.body,4),a=[],t,i;while(t=w.nextNode())if(t.data.trim())a.push(t);
+for(i=0;i<a.length-1;i++){if(a[i].data.trim()!=='Friday')continue;var x=a[i+1].data.trim();
+if(x==='12pm – 9:30pm')a[i+1].data='11am – 10pm (today)';
+else if(x==='12:00 pm'&&a[i+3]&&a[i+3].data.trim()==='9:30 pm'){a[i+1].data=a[i+1].data.replace('12:00 pm','11:00 am');a[i+3].data=a[i+3].data.replace('9:30 pm','10:00 pm')}}
+var b=d.getElementById('st'),y=d.getElementById('stt'),o=Date.now()>=O&&Date.now()<C,v=o?'Open now':'Closed now';if(b&&y&&d.getElementById('hrs')){if(b.classList.contains('open')!==o)b.classList.toggle('open',o);if(y.textContent!==v)y.textContent=v}}
+function run(){var n=Date.now();if(n<S||n>=E||!/^\/(contact-us|faq|about)\/?$/.test(location.pathname))return;fix(document);
+document.querySelectorAll('iframe').forEach(function(f){try{fix(f.contentDocument)}catch(e){}})}
 run();(window.__pgEvery||setInterval)(run,1000);
 })();
