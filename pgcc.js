@@ -292,3 +292,25 @@ chk();window.__pgEvery(chk,500)})();
     }catch(x){}
   },true);
 })();
+
+/* PGCC January Deals 2027 (24 Dec 2026): switches by itself at 12 AM Melbourne time on 1 Jan 2027; does nothing before then. 1 to 31 Jan: slide 1 of the homepage slider becomes January Deals and "December Deals" (menu, category list, page title) reads "January Deals". From 1 Jan the two Hab Shifa packs leave Bundle & save (their discounts end 31 Dec). From 1 Feb the old slide is back and the name reads "Barakah Deals". Delete this block and home/jan27-*.webp once the slider, menu and Bundle & save boxes are updated in the Square Online editor. */
+(function(){if(window.__pgccJan)return;window.__pgccJan=1;
+var S=Date.parse('2027-01-01T00:00:00+11:00'),E=Date.parse('2027-02-01T00:00:00+11:00'),I='https://cdn.jsdelivr.net/gh/pgccislamicstore-pixel/pgcc-website@dc52474868072ce65ba11e6d1e7cb41d5bf3af37/home/jan27-',D=document;
+if(Date.now()>E+2592e6)return;
+var CSS='.sl.jd{display:flex;align-items:center;gap:28px;padding:20px 62px;border:2px solid #D4AF37;border-radius:18px;background:linear-gradient(120deg,#14523D,#0B2C21);color:#fff;text-decoration:none}'
++'.jd-t{flex:0 0 330px}.jd-b{display:inline-block;background:#C0342B;color:#fff;font-size:14px;font-weight:700;letter-spacing:.04em;padding:6px 12px;border-radius:5px}'
++'.jd .jd-t h3{margin:10px 0 8px;font-size:42px;line-height:1.1;color:#F6DC8E}.jd .jd-t p{margin:0 0 16px;font-size:16px;line-height:1.4;color:#F3EBD8}'
++'.jd-c{display:inline-block;background:#F2D98B;color:#17382B;font-weight:700;font-size:15px;padding:11px 25px;border-radius:22px}'
++'.jd-g{flex:1 1 0;display:flex;gap:12px}.jd-g div{flex:1 1 0;text-align:center}.jd-g img{display:block;width:100%;height:auto;aspect-ratio:1}.jd-g b{display:block;margin-top:8px;font-size:20px;line-height:1.1;color:#F6DC8E}.jd-g i{display:block;margin-top:4px;font-style:normal;font-size:14px;line-height:1.25;color:#fff}'
++'@media (max-width:767px){.sl.jd{display:block;padding:18px 16px}.jd .jd-t h3{font-size:31px;margin:8px 0 4px}.jd .jd-t p{font-size:14px;margin:0 0 12px}.jd-b{font-size:12px;padding:5px 10px}.jd-c{font-size:14px;padding:10px 22px}.jd-g{gap:8px;margin-top:18px}.jd-g b{font-size:15px;margin-top:5px}.jd-g i{font-size:12px;margin-top:2px}}';
+var T=[['zikr-ring','20','iQibla Zikr Rings'],['salah-mat','15','My Salah Mat'],['goodword-qurans','15','Goodword Qurans'],['ramadan-gifts','10','Selected Ramadan gifts']];
+function home(){return /^\/(home)?\/?$/.test(location.pathname)}
+function slide(){var f=D.querySelector('[id^="7be252a1"] .frame-container iframe'),d=f&&f.contentDocument,s=d&&d.querySelector('.sl.s1');if(!s||s.classList.contains('jd'))return;var h=s.querySelector('h3');if(!h||h.textContent.trim()!=='Barakah Deals')return;
+var c=d.createElement('style');c.textContent=CSS;d.head.appendChild(c);
+s.innerHTML='<div class="jd-t"><span class="jd-b">UP TO 20% OFF</span><h3>January Deals</h3><p>1 to 31 January, in store and online.<br>While stocks last.</p><span class="jd-c">Shop January deals</span></div><div class="jd-g">'+T.map(function(t){return '<div><img src="'+I+t[0]+'.webp" alt="'+t[2]+', '+t[1]+'% off"><b>'+t[1]+'% off</b><i>'+t[2]+'</i></div>'}).join('')+'</div>';s.classList.add('jd')}
+function packs(){var u=D.querySelector('[id^="d20b5aa1"] .pgu'),r=u&&u.shadowRoot;if(!r)return;var n=0,w;r.querySelectorAll('.cd').forEach(function(c){var h=c.querySelector('h3');if(h&&/^(Daily Wellness Duo|Family Pack)$/.test(h.textContent.trim()))c.style.display='none';else{n++;w=c}});if(n===1&&w.parentNode.style.gridTemplateColumns!=='minmax(0px, 460px)'){w.parentNode.style.gridTemplateColumns='minmax(0,460px)';w.parentNode.style.justifyContent='center'}}
+function names(to){if(D.title.indexOf('December Deals')>-1)D.title=D.title.replace('December Deals',to);if(!D.body)return;var w=D.createTreeWalker(D.body,4),t;while(t=w.nextNode())if(t.data.trim()==='December Deals')t.data=t.data.replace('December Deals',to)}
+function run(){var n=Date.now();if(n<S)return;names(n<E?'January Deals':'Barakah Deals');if(home()){packs();if(n<E)slide()}}
+var k=0,q=setInterval(function(){try{run()}catch(e){}if(++k>150)clearInterval(q)},100);
+(window.__pgEvery||setInterval)(run,1000);
+})();
