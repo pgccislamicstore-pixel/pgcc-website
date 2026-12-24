@@ -72,6 +72,13 @@
    "img": "https://items-images-production.s3.us-west-2.amazonaws.com/files/3a31d48dcb516ba934fe2b9826c712a51693fc76/original.jpeg"
   },
   {
+   "tag": "15% OFF",
+   "title": "15% OFF – My Salah Mat adults (Jan 2027)",
+   "text": "My Salah Mat – Smart Interactive Prayer Mat for Adults. Discount taken off in your cart.",
+   "link": "https://www.pgccislamicstore.com.au/product/my-salah-mat-smart-interactive-prayer-mat-for-adults/RPQLLCLAIIUZV4J454OIUP6P",
+   "img": "https://items-images-production.s3.us-west-2.amazonaws.com/files/8dc7a6e28d5d82aa2d3900c1e2c2d73f61292b11/original.jpeg"
+  },
+  {
    "tag": "10% OFF",
    "title": "10% OFF – Hab Shifa OmegaTQ (until 31 Dec 2026)",
    "text": "Hab Shifa OmegaTQ Fish Oil & Black Seed Oil 120 Capsules. Discount taken off in your cart.",
@@ -80,6 +87,12 @@
   }
  ],
  "newArrivals": [
+  {
+   "name": "Kids Prayer Mat – Arch Design, Green, Grey or Blue, 38 × 85 cm",
+   "price": 10.0,
+   "img": "https://items-images-production.s3.us-west-2.amazonaws.com/files/5b8e31812cddd450c58f027b74b97c1875c8e8c3/original.jpeg",
+   "link": "https://www.pgccislamicstore.com.au/product/kids-prayer-mat-arch-design-38-x-85-cm/6PZNLARMBMP6FN7DDWNSPZKN"
+  },
   {
    "name": "Aksa Istanbul Roll-On Perfume Oil 2.9ml",
    "price": 12.0,
@@ -145,12 +158,6 @@
    "price": 10.0,
    "img": "https://items-images-production.s3.us-west-2.amazonaws.com/files/9284a344709ca689e2d40dee54f7bc7a5169eb41/original.jpeg",
    "link": "https://www.pgccislamicstore.com.au/product/ard-al-zaafaran-bakhoor-oud-abyad-40g/7ESFBIMBJN35NR2H4VXZG4XI"
-  },
-  {
-   "name": "Ard Al Zaafaran Mahasin Crystal Bakhoor 40g",
-   "price": 10.0,
-   "img": "https://items-images-production.s3.us-west-2.amazonaws.com/files/8467ef6680ddb6bae92913925057aa53cf90d8dc/original.jpeg",
-   "link": "https://www.pgccislamicstore.com.au/product/ard-al-zaafaran-bakhoor-mahasin-crystal-40g/L4I37HWSXRIS4XOQRRWQEYPW"
   }
  ],
  "categories": [
