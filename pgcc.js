@@ -314,3 +314,16 @@ function run(){var n=Date.now();if(n<S)return;names(n<E?'January Deals':'Barakah
 var k=0,q=setInterval(function(){try{run()}catch(e){}if(++k>150)clearInterval(q)},100);
 (window.__pgEvery||setInterval)(run,1000);
 })();
+
+/* pgcc-closed-30dec (26 Dec 2026): Contact, FAQ and About pages show Wednesday as closed for 30 December 2026 only, and the open/closed sign says closed that day. Stops by itself at midnight on 31 December (Melbourne time); delete afterwards. */
+(function(){if(window.__pgccCl30)return;window.__pgccCl30=1;
+var E=Date.parse('2026-12-31T00:00:00+11:00'),S=E-864e5,W='Closed 30 December';if(Date.now()>=E)return;
+function fix(d){if(!d||!d.body)return;var w=d.createTreeWalker(d.body,4),a=[],t,i;while(t=w.nextNode())if(t.data.trim())a.push(t);
+for(i=0;i<a.length-1;i++){if(a[i].data.trim()!=='Wednesday')continue;var x=a[i+1].data.trim();
+if(x==='5:30pm – 8:30pm')a[i+1].data=W;
+else if(x==='5:30 pm'&&a[i+3]&&a[i+2].data.trim()==='-'&&a[i+3].data.trim()==='8:30 pm'){a[i+1].data=W;a[i+2].data='';a[i+3].data=''}}
+if(Date.now()>=S&&d.getElementById('hrs')){var b=d.getElementById('st'),y=d.getElementById('stt');if(b&&b.classList.contains('open'))b.classList.remove('open');if(y&&y.textContent!=='Closed now')y.textContent='Closed now'}}
+function run(){if(Date.now()>=E||!/^\/(contact-us|faq|about)\/?$/.test(location.pathname))return;fix(document);
+document.querySelectorAll('iframe').forEach(function(f){try{fix(f.contentDocument)}catch(e){}})}
+run();(window.__pgEvery||setInterval)(run,1000);
+})();
