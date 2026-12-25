@@ -423,7 +423,7 @@ document.getElementById('duas').innerHTML=DUAS.map(function(d){return '<div clas
 
 /* ---------- opening hours ---------- */
 var HRS=[['Sunday','3:30 pm – 9:30 pm'],['Monday','4:00 pm – 9:30 pm'],['Tuesday','4:00 pm – 9:30 pm'],['Wednesday','5:30 pm – 8:30 pm'],['Thursday','4:00 pm – 9:30 pm'],['Friday','12:00 pm – 9:30 pm'],['Saturday','3:30 pm – 9:30 pm']];
-if(melDate(new Date())==='2026-12-25')HRS[5][1]='11:00 am – 10:00 pm (today only)'; // special hours, 25 Dec 2026 only
+if(melDate(new Date())<='2026-12-30')HRS[3][1]='Closed 30 December'; // closed Wed 30 Dec 2026 only; normal hours show again from 31 Dec
 var dow=new Date().toLocaleDateString('en-AU',{timeZone:TZ,weekday:'long'});
 document.getElementById('hours').innerHTML=HRS.map(function(h){return '<div class="row'+(h[0]===dow?' today':'')+'"><span>'+h[0]+'</span><span>'+h[1]+'</span></div>'}).join('');
 
