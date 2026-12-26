@@ -404,3 +404,13 @@ if(c.query.q&&!c.query.typed&&!exact(c)&&[].some.call(D.querySelectorAll('h1,h2'
 note()}
 run();(window.__pgEvery||setInterval)(run,300);
 })();
+/* PGCC Ramadan Essentials link: a gold button under the intro on the Ramadan & Eid page only (Square builds a phone and a computer copy of the title, so it goes after each intro). */
+(function(){if(window.__pgRam)return;window.__pgRam=1;var D=document,C='pgcc-ram',P='5IIHGBEAZSCGPVLH4H6AAX7P',s=D.createElement('style');
+s.textContent='.pgcc-ram{display:flex;align-items:center;justify-content:space-between;gap:14px;max-width:650px;box-sizing:border-box;margin:14px 0 6px;padding:12px 18px;border-radius:12px;background:#e9c46a;color:#1f3a2e!important;text-decoration:none;font-size:14px;line-height:1.35;text-align:left}.pgcc-ram b{display:block;font-size:17px;font-weight:700}.pgcc-ram i{font-style:normal;font-size:26px;line-height:1}.pgcc-ram:hover{background:#f1d488}';
+D.head.appendChild(s);
+function run(){var on=location.pathname.indexOf('/'+P)>-1;
+[].forEach.call(D.querySelectorAll('.'+C),function(a){var p=a.previousElementSibling;if(!on||!p||!p.matches('.pgi[data-i="'+P+'"]'))a.remove()});
+if(on)[].forEach.call(D.querySelectorAll('.pgi[data-i="'+P+'"]'),function(p){var n=p.nextElementSibling;if(n&&n.classList.contains(C))return;
+var a=D.createElement('a');a.className=C;a.href='/shop/ramadan-essentials/A4PZM6WE33UEM3UMPXPL5RJM';
+a.innerHTML='<span><b>Shop Ramadan Essentials</b>Dates, Zam Zam, prayer mats &amp; tasbih</span><i aria-hidden="true">\u203a</i>';p.after(a)})}
+new MutationObserver(run).observe(D.documentElement,{childList:true,subtree:true});run()})();
