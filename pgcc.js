@@ -441,3 +441,16 @@ paint(w)})}
 var mo;function tick(){run();if(!mo&&D.body&&window.MutationObserver&&/\/cart\/?$/.test(location.pathname)){mo=new MutationObserver(run);mo.observe(D.body,{childList:true,subtree:true})}}
 tick();(window.__pgEvery||setInterval)(tick,500);
 })();
+
+/* PGCC similar items on sale products (Dec 2026): Square fills "Similar Items" from every category a product is in, so a perfume in the deals category was shown with hijabs. For products in a SALE category this leaves the sale out of Square's own request and asks for items in stock. Same request, same number of items. SALE = sale categories (add the id of any new one here). SOFT = mixed groups and publishers, left out when the product also has a proper category. */
+(function(){if(window.__pgSim)return;window.__pgSim=1;
+var SALE=['G6Z7PSYIRN7Y6YSCKJDI4VBO','PKB7PYMFXBPM2O37QNUNQLWH'],
+SOFT=['A4PZM6WE33UEM3UMPXPL5RJM','TOJY7FNKLPLC7II2DHR6VNDP','XYEJZWN6AP2NR6L5FTAVE57Z','BX4U26JWZTY4UDOQBNO4X4SQ','646NP44CBMBWD7DN45DXKV6Q','AVZKNSNZIXYG5VP5FTFYI6U6','HCYB5QUYX3JRR4WZIIJSM7YR','KJYGHVGJ3F3SUNDSAFQLBVID','TPGYCLHG6W342S7TZERZN47G','2PZTOIXIKPIUVBDE6RXNREO7','HULNIWP2TZ6Y76XLCGORLQ6L'],
+S={},O=XMLHttpRequest.prototype.open;
+function has(a){return function(c){return a.indexOf(c)>-1}}
+function not(a){return function(c){return a.indexOf(c)<0}}
+function pick(c){if(!c||!c.some(has(SALE)))return;c=c.filter(function(x){return /^[A-Z0-9]{24}$/.test(x)&&SALE.indexOf(x)<0});var h=c.filter(not(SOFT));if(h.length)c=h;return c.length&&c}
+XMLHttpRequest.prototype.open=function(m,u){try{if(typeof u==='string'&&u.indexOf('/products')>0){
+if(/\/products\/[^\/?]+\?.*category/.test(u))this.addEventListener('load',function(){try{var p=this.response;p=(typeof p==="string"?JSON.parse(p):p).data;S[p.id]=p.categoryIds}catch(e){}});
+else{var q=/\/products\?.*similar_to_product_id=([A-Z0-9]+)/.exec(u),c=q&&pick(S[q[1]]);if(c)arguments[1]=u+'&in_stock=1'+c.map(function(x){return '&categories%5B%5D='+x}).join('')}}}catch(e){}return O.apply(this,arguments)};
+})();
