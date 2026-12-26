@@ -353,3 +353,10 @@ set(p,P,show);set(r,N,note)})})}
 var mo;function go(){run();if(!mo&&D.body&&window.MutationObserver&&/\/cart\/?$/.test(location.pathname)){mo=new MutationObserver(run);mo.observe(D.body,{childList:true,subtree:true,characterData:true})}}
 go();(window.__pgEvery||setInterval)(go,500);
 })();
+
+/* PGCC gold Add to Cart on computers (Dec 2026): Square draws the product page button in the page's own dark green. Uses the same gold as the phone button and the Checkout button. Sold-out buttons and phones stay as they are. */
+(function(){if(document.getElementById('pgcc-cart-gold'))return;
+var s=document.createElement('style');s.id='pgcc-cart-gold';
+s.textContent='@media(min-width:768px){section.add-to-cart__wrapper .cart-button:is(:not(:disabled),:has(span.icon)){--color-main:#8e5e01!important;--color-contrast:#fff!important;--color-hover:#a06a01!important;--color-active:#7a5000!important;--color-focus:#e9c46a80!important}}';
+(document.head||document.documentElement).appendChild(s);
+})();
