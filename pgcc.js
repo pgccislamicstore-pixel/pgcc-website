@@ -327,3 +327,29 @@ function run(){if(Date.now()>=E||!/^\/(contact-us|faq|about)\/?$/.test(location.
 document.querySelectorAll('iframe').forEach(function(f){try{fix(f.contentDocument)}catch(e){}})}
 run();(window.__pgEvery||setInterval)(run,1000);
 })();
+
+/* PGCC cart shipping (26 Dec 2026): Square's cart shows "Estimated shipping $0.00" before the address is known. Shows "From $15" or "Free" instead. Pickup orders have no shipping line, so nothing changes there. If shipping prices change, update LOW and FREE here too. */
+(function(){if(window.__pgccCartShip)return;window.__pgccCartShip=1;
+var LOW=15,FREE=250,P='data-pg-ship',N='data-pg-shipnote',D=document;
+var s=D.createElement('style');s.id='pgcc-cart-ship';
+s.textContent='.subtotal-line-item-price['+P+']{font-size:0!important;line-height:0!important}.subtotal-line-item-price['+P+']::after{content:attr('+P+');display:block;font-size:14px;line-height:22px;white-space:nowrap}'
++'.subtotal-line-item['+N+']::after{content:attr('+N+');grid-column:1/-1;margin-top:-6px;font-size:12px;line-height:18px;opacity:.9}';
+(D.head||D.documentElement).appendChild(s);
+function num(t){t=String(t).replace(/\s/g,'');var m=t.match(/([\d,]+\.\d\d)/);return m?(/^[-\u2212(]/.test(t)?-1:1)*parseFloat(m[1].replace(/,/g,'')):NaN}
+function set(e,a,v){if(v==null){if(e.hasAttribute(a))e.removeAttribute(a)}else if(e.getAttribute(a)!==v)e.setAttribute(a,v)}
+function run(){if(!/\/cart\/?$/.test(location.pathname))return;
+D.querySelectorAll('.order-subtotals').forEach(function(box){var sub=NaN,net=NaN,open=true;
+box.querySelectorAll('.subtotal-line-item').forEach(function(r){
+var l=r.querySelector('.subtotal-line-item-label'),p=r.querySelector('.subtotal-line-item-price');if(!l||!p)return;
+var t=l.textContent.trim(),v=num(p.textContent),show=null,note=null;
+if(/^subtotal/i.test(t)){sub=net=v}
+else if(/^estimated shipping$/i.test(t)){open=false;
+if(v===0&&sub>0){
+if(net>=FREE){show='Free';note='Standard shipping. Express Post costs extra.'}
+else if(sub>=FREE){show='At checkout';note='Standard shipping is free on orders of $'+FREE+' or more.'}
+else{show='From $'+LOW;note='Added at checkout. Spend $'+(FREE-net).toFixed(2).replace(/\.00$/,'')+' more for free shipping.'}}}
+else if(open&&v<0)net+=v;
+set(p,P,show);set(r,N,note)})})}
+var mo;function go(){run();if(!mo&&D.body&&window.MutationObserver&&/\/cart\/?$/.test(location.pathname)){mo=new MutationObserver(run);mo.observe(D.body,{childList:true,subtree:true,characterData:true})}}
+go();(window.__pgEvery||setInterval)(go,500);
+})();
