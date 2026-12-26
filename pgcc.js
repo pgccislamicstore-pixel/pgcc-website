@@ -414,3 +414,30 @@ if(on)[].forEach.call(D.querySelectorAll('.pgi[data-i="'+P+'"]'),function(p){var
 var a=D.createElement('a');a.className=C;a.href='/shop/ramadan-essentials/A4PZM6WE33UEM3UMPXPL5RJM';
 a.innerHTML='<span><b>Shop Ramadan Essentials</b>Dates, Zam Zam, prayer mats &amp; tasbih</span><i aria-hidden="true">\u203a</i>';p.after(a)})}
 new MutationObserver(run).observe(D.documentElement,{childList:true,subtree:true});run()})();
+/* PGCC change pickup to shipping (27 Dec 2026): once a cart is set to pickup, Square's cart has no way back to shipping. Adds a "Change to shipping" button under the pickup details, using Square's own switch. Hidden when any item in the cart can't be shipped, and when the cart is already on shipping. */
+(function(){if(window.__pgccToShip)return;window.__pgccToShip=1;
+var D=document,C='pgcc-toship',busy=false,msg='';
+var s=D.createElement('style');s.id='pgcc-toship-css';
+s.textContent='.'+C+'{margin-top:20px}.'+C+' button{display:block;box-sizing:border-box;width:100%;min-height:48px;padding:10px 16px;border:1px solid currentColor;border-radius:8px;background:transparent;color:inherit;font:inherit;font-size:14px;line-height:20px;cursor:pointer}.'+C+' button:hover{background:rgba(255,255,255,.1)}.'+C+' button[disabled]{opacity:.6;cursor:default}.'+C+' p{margin:8px 0 0;font-size:13px;line-height:18px}.'+C+' p:empty{display:none}';
+(D.head||D.documentElement).appendChild(s);
+function sq(){try{var a=D.querySelector('#app'),v=a&&a.__vue__,f=v&&v.$pinia&&v.$pinia._s.get('site/fulfillment'),m=v&&v.$store&&v.$store.state.shoppingCart.cartModel;
+return f&&typeof f.updateFulfillmentSelection=='function'&&m&&m.order?{f:f,v:v,m:m}:null}catch(e){return null}}
+function mode(q){return q.v.$store.getters['shoppingCart/cartModelFulfillment']}
+function can(q){var i=q.m.order.items||[];return mode(q)==='pickup'&&!!q.m.shipping_store_location_id&&i.length>0&&i.every(function(x){return(x.fulfillment_options||[]).indexOf('shipping')>-1})}
+function paint(w){var b=w.firstChild,p=w.lastChild,t=busy?'Changing to shipping...':'Change to shipping';
+if(b.textContent!==t)b.textContent=t;if(b.disabled!==busy)b.disabled=busy;if(p.textContent!==msg)p.textContent=msg}
+function go(){var q=sq();if(busy||!q||!can(q))return;busy=true;msg='';run();
+var end=function(){var n=sq();busy=false;msg=n&&mode(n)==='shipping'?'':'Sorry, that didn\u2019t work. Please try again.';run()};
+var late=setTimeout(function(){if(busy)end()},20000);
+Promise.resolve().then(function(){return q.f.updateFulfillmentSelection({selectedLocationId:q.m.shipping_store_location_id,fulfillmentType:'shipping'})}).then(function(){clearTimeout(late);end()},function(){clearTimeout(late);end()})}
+function run(){if(!/\/cart\/?$/.test(location.pathname))return;
+var q=sq(),show=busy||!!(q&&can(q));
+if(!show)msg='';
+D.querySelectorAll('.cart-fulfillment-container').forEach(function(c){var box=c.parentNode,w=box.querySelector(':scope > .'+C);
+if(!show){if(w)w.remove();return}
+if(!w){w=D.createElement('div');w.className=C;var b=D.createElement('button'),p=D.createElement('p');b.type='button';b.addEventListener('click',go);p.setAttribute('role','status');w.appendChild(b);w.appendChild(p)}
+if(w.parentNode!==box||w.previousElementSibling!==c)c.insertAdjacentElement('afterend',w);
+paint(w)})}
+var mo;function tick(){run();if(!mo&&D.body&&window.MutationObserver&&/\/cart\/?$/.test(location.pathname)){mo=new MutationObserver(run);mo.observe(D.body,{childList:true,subtree:true})}}
+tick();(window.__pgEvery||setInterval)(tick,500);
+})();
