@@ -354,9 +354,12 @@ var mo;function go(){run();if(!mo&&D.body&&window.MutationObserver&&/\/cart\/?$/
 go();(window.__pgEvery||setInterval)(go,500);
 })();
 
-/* PGCC gold Add to Cart on computers (Dec 2026): Square draws the product page button in the page's own dark green. Uses the same gold as the phone button and the Checkout button. Sold-out buttons and phones stay as they are. */
+/* PGCC gold Add to Cart on computers (Dec 2026): full-width, website gold with dark green text. Sold-out buttons and phones stay as they are. */
 (function(){if(document.getElementById('pgcc-cart-gold'))return;
+var S='section.add-to-cart__wrapper ',W=S+'.add-to-cart-button__wrapper',B=S+'.cart-button:is(:not(:disabled),:has(span.icon))';
 var s=document.createElement('style');s.id='pgcc-cart-gold';
-s.textContent='@media(min-width:768px){section.add-to-cart__wrapper .cart-button:is(:not(:disabled),:has(span.icon)){--color-main:#8e5e01!important;--color-contrast:#fff!important;--color-hover:#a06a01!important;--color-active:#7a5000!important;--color-focus:#e9c46a80!important}}';
+s.textContent='@media(min-width:768px){'+W+':has(.cart-button:not(:disabled)),'+W+':has(.cart-button span.icon){width:100%!important}'
++B+'{width:100%!important;--color-main:#e9c46a!important;--color-contrast:#1f3a2e!important;--color-hover:#f1d488!important;--color-active:#d9b050!important;--color-focus:#e9c46a80!important}'
++B+'>span+span{opacity:.85!important}}';
 (document.head||document.documentElement).appendChild(s);
 })();
