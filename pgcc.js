@@ -454,3 +454,11 @@ XMLHttpRequest.prototype.open=function(m,u){try{if(typeof u==='string'&&u.indexO
 if(/\/products\/[^\/?]+\?.*category/.test(u))this.addEventListener('load',function(){try{var p=this.response;p=(typeof p==="string"?JSON.parse(p):p).data;S[p.id]=p.categoryIds}catch(e){}});
 else{var q=/\/products\?.*similar_to_product_id=([A-Z0-9]+)/.exec(u),c=q&&pick(S[q[1]]);if(c)arguments[1]=u+'&in_stock=1'+c.map(function(x){return '&categories%5B%5D='+x}).join('')}}}catch(e){}return O.apply(this,arguments)};
 })();
+
+/* PGCC open search box on phones (Dec 2026): Square's own search box stays open under the logo instead of a small icon (phones only; computers and the cart are unchanged). The header space (143px) is kept from the start, so nothing jumps. The X only clears the box (Square's X opened a list of every product). */
+(function(){if(window.__pgccSBox)return;window.__pgccSBox=1;var D=document,B='header .search__wrap',s=D.createElement('style');s.id='pgcc-sbox';
+s.textContent='@media (max-width:767px){header:has(+ main){min-height:143px!important}header .header__content-container{padding-bottom:58px!important}'+B+'{visibility:visible!important;top:100%!important;height:48px!important;margin-top:8px;padding:0!important}header .search-bar__wrap{visibility:visible!important;opacity:1!important;transform:none!important;width:100%!important;max-width:none!important;margin:0!important;flex:0 0 100%!important}'+B+' .search-bar{width:100%!important;max-width:none!important}'+B+' .search-bar input{font-size:16px!important}header .search-bar__wrap~*{display:none!important}'+B+' .search-bar input:placeholder-shown~span:last-child{display:none!important}header .header__search{visibility:hidden!important}}';
+D.head.appendChild(s);
+function ph(){if(innerWidth<768)D.querySelectorAll(B+' input').forEach(function(i){if(i.placeholder==='Search')i.placeholder='Search Qurans, books, gifts'})}
+D.addEventListener('click',function(e){if(innerWidth>767||!e.target.closest)return;var x=e.target.closest(B+' .search-bar input~span:last-child');if(!x)return;var i=x.parentNode.querySelector('input');if(!i)return;e.stopPropagation();e.preventDefault();Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set.call(i,'');i.dispatchEvent(new Event('input',{bubbles:true}));i.focus()},true);
+ph();(window.__pgEvery||setInterval)(ph,300)})();
