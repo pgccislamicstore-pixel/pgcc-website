@@ -751,9 +751,9 @@ function money(n){return '$'+n.toFixed(2).replace(/\.00$/,'')}
 function note(){try{var I=items(),o=state().cartModel.order,c=v.$pinia._s.get('miniCart').order,n=0;I.forEach(function(i){n+=Number(i.quantity)||0});
 var all=n+(n===1?' item':' items')+' in total';
 if(v.$store.getters['shoppingCart/cartModelFulfillment']!=='shipping'||I.some(function(i){var f=i.fulfillment_options||[];return f.length&&f.indexOf('shipping')<0}))return all;
-/* Square's order_subtotal already has the discounts taken off */
-var net=parseFloat(o.order_subtotal),cut=c&&c.total_discount_money?c.total_discount_money.amount/100:0;
-if(!(net>0))return all;
+/* Square's order_subtotal already has the discounts taken off; now and then a coupon reaches it late, so the lower of Square's two totals is used */
+var net=parseFloat(o.order_subtotal),mt=c&&c.total_money?c.total_money.amount/100:0,cut=c&&c.total_discount_money?c.total_discount_money.amount/100:0;
+if(!(net>0))return all;if(mt>0&&mt<net)net=mt;
 if(net>=FREE)return 'You get free standard shipping';
 if(net+cut>=FREE)return all;
 return 'Spend '+money(FREE-net)+' more for free shipping'}catch(e){return ''}}
@@ -782,7 +782,7 @@ if(D.body)D.body.classList.toggle('pgcc-dlg',phone()&&[].some.call(D.querySelect
 var z=D.documentElement.style,x=Math.round(h)+'px',y=(bar&&bar.classList.contains('on')?bar.offsetHeight+10:0)+'px';
 if(z.getPropertyValue('--pgb')!==x)z.setProperty('--pgb',x);if(z.getPropertyValue('--pgc')!==y)z.setProperty('--pgc',y)}
 D.addEventListener('click',function(e){var b=e.target&&e.target.closest&&e.target.closest('button');if(b&&/add to cart/i.test(b.textContent))tap=Date.now()},true);
-function sig(){try{var c=v.$pinia._s.get('miniCart').order;return [state().isCartReady,JSON.stringify(count()),state().cartModel&&state().cartModel.order&&state().cartModel.order.order_subtotal,c&&c.total_discount_money&&c.total_discount_money.amount,v.$store.getters['shoppingCart/cartModelFulfillment']].join('|')}catch(e){return ''}}
+function sig(){try{var c=v.$pinia._s.get('miniCart').order;return [state().isCartReady,JSON.stringify(count()),state().cartModel&&state().cartModel.order&&state().cartModel.order.order_subtotal,c&&c.total_discount_money&&c.total_discount_money.amount,c&&c.total_money&&c.total_money.amount,v.$store.getters['shoppingCart/cartModelFulfillment']].join('|')}catch(e){return ''}}
 function start(){if(v)return;var a=D.querySelector('#app'),x=a&&a.__vue__;if(!x||!x.$store||!x.$store.state.shoppingCart||!x.$pinia||!x.$pinia._s.get('miniCart'))return;v=x;v.$store.watch(sig,function(){try{check()}catch(e){}},{immediate:true})}
 (window.__pgEvery||setInterval)(function(){start();if(phone()){low();if(v)paint()}},400);
 window.addEventListener('resize',function(){low()});
