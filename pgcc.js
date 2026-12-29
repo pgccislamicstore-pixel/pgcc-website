@@ -732,14 +732,14 @@ if(!done[p.id]){done[p.id]=1;better(p,(p.categoryIds||[]).filter(function(x){ret
 if(H.classList.contains(OK)!==ok)H.classList.toggle(OK,ok)}
 run();(window.__pgEvery||setInterval)(run,300);
 })();
-/* PGCC cart bar on phones (30 Dec 2026): after something goes in the cart, a small bar above Add to Cart says so, with a "View cart" button and how much more is needed for free shipping (the same sum as the cart, see 'PGCC cart shipping'). Pickup carts show the number of items instead. Stays until it is closed or the customer goes to another page. Under 768px wide only: computers have Square's own small cart. Where Square shows its own "View order" bar, ours leaves its button out. If free shipping changes, update FREE here too. Also keeps --pgb (the height of Square's own bottom bar), which the small sign-up box uses. */
+/* PGCC cart bar on phones (30 Dec 2026): after something goes in the cart, a small bar above Add to Cart says so, with a "View cart" button and how much more is needed for free shipping (the same sum as the cart, see 'PGCC cart shipping'). Pickup carts show the number of items instead. Steps aside while the menu or a pop-up is open. Stays until it is closed or the customer goes to another page. Under 768px wide only: computers have Square's own small cart. Where Square shows its own "View order" bar, ours leaves its button out. If free shipping changes, update FREE here too. Also keeps --pgb (the height of Square's own bottom bar), which the small sign-up box uses. */
 (function(){if(window.__pgCartBar)return;window.__pgCartBar=1;
 var FREE=250,ID='pgcc-cartbar',D=document,bar,v,was=null,tap=0,path='',due=0;
 var s=D.createElement('style');s.id='pgcc-cartbar-css';
 s.textContent='#'+ID+'{position:fixed;left:10px;right:10px;bottom:calc(var(--pgb,0px) + 10px);z-index:5;box-sizing:border-box;max-width:480px;margin:0 auto;padding:10px 4px 10px 14px;display:flex;align-items:center;gap:8px;background:#fbf8f1;color:#26312b;border:1px solid #d9c48f;border-radius:14px;box-shadow:0 6px 24px rgba(0,0,0,.3);font-family:Poppins,Arial,Helvetica,sans-serif;text-align:left;opacity:0;visibility:hidden;transform:translateY(20px);transition:opacity .25s,transform .25s,visibility .25s}'
 +'#'+ID+'.on{opacity:1;visibility:visible;transform:none}#'+ID+' div{flex:1;min-width:0}#'+ID+' b{display:block;font-size:14px;line-height:19px;font-weight:700;color:#1f3a2e}#'+ID+' span{display:block;font-size:13px;line-height:17px;color:#26312b}#'+ID+' span:empty{display:none}'
 +'#'+ID+' a{flex:none;box-sizing:border-box;height:44px;padding:0 15px;border-radius:9px;background:#1f3a2e;color:#fff!important;font-size:14px;font-weight:700;line-height:44px;text-decoration:none;white-space:nowrap}#'+ID+' button{flex:none;width:36px;height:44px;padding:0;border:0;background:none;color:#4a4a42;font:26px/44px Arial,sans-serif;cursor:pointer}'
-+'#'+ID+'.own a{display:none}@media (max-width:767px){body:has(#'+ID+'.on) #pgcc-app{display:none}body #pgcc-btt.on{bottom:calc(var(--pgb,0px) + var(--pgc,0px) + 20px)}body:has(#pgcc-app.show) #pgcc-btt.on{bottom:max(110px,calc(var(--pgb,0px) + var(--pgc,0px) + 20px))}}@media (min-width:768px){#'+ID+'{display:none}}@media (prefers-reduced-motion:reduce){#'+ID+'{transition:none}}';
++'#'+ID+'.own a{display:none}body[style*="overflow: hidden"] :is(#'+ID+',#pgcc-signup.pgs){visibility:hidden!important}@media (max-width:767px){body:has(#'+ID+'.on) #pgcc-app{display:none}body #pgcc-btt.on{bottom:calc(var(--pgb,0px) + var(--pgc,0px) + 20px)}body:has(#pgcc-app.show) #pgcc-btt.on{bottom:max(110px,calc(var(--pgb,0px) + var(--pgc,0px) + 20px))}}@media (min-width:768px){#'+ID+'{display:none}}@media (prefers-reduced-motion:reduce){#'+ID+'{transition:none}}';
 (D.head||D.documentElement).appendChild(s);
 function phone(){return window.innerWidth<768}
 function off(){return !phone()||/\/(checkout|cart)/i.test(location.pathname)}
@@ -749,7 +749,7 @@ function count(){var o={};items().forEach(function(i){if(i&&i.uid)o[i.uid]=Numbe
 function money(n){return '$'+n.toFixed(2).replace(/\.00$/,'')}
 /* the second line, or nothing when it can't be sure */
 function note(){try{var I=items(),o=state().cartModel.order,c=v.$pinia._s.get('miniCart').order,n=0;I.forEach(function(i){n+=Number(i.quantity)||0});
-var all=n+(n===1?' item':' items')+' in your cart';
+var all=n+(n===1?' item':' items')+' in total';
 if(v.$store.getters['shoppingCart/cartModelFulfillment']!=='shipping'||I.some(function(i){var f=i.fulfillment_options||[];return f.length&&f.indexOf('shipping')<0}))return all;
 /* Square's order_subtotal already has the discounts taken off */
 var net=parseFloat(o.order_subtotal),cut=c&&c.total_discount_money?c.total_discount_money.amount/100:0;
