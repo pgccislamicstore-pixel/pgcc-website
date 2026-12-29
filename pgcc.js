@@ -474,3 +474,33 @@ function is(e){return !e.children.length&&/^deen haus$/i.test(e.textContent.trim
 function run(){[].forEach.call(D.querySelectorAll('.'+C),function(n){if(![].some.call(n.parentNode.children,is))n.remove()});
 [].forEach.call(D.querySelectorAll('[role=dialog] p'),function(e){if(!is(e))return;var b=e.parentNode;if(b.querySelector('.'+C))return;var n=D.createElement('span');n.className=C;n.textContent=T;b.appendChild(n)})}
 (window.__pgEvery||setInterval)(run,300)})();
+
+/* PGCC green and cream product page (29 Dec 2026): cream page (#faf6ec) with the breadcrumb, buying box, title bars and Similar Items kept green (#1f3a2e). Product pages only. V = Square's own colour settings, turned dark for the parts that sit on cream. */
+(function(){if(document.getElementById('pgcc-product-cream'))return;
+var P='.w-block.w-background-dark:has(.product-detail-page)',B=P+' form.product-meta>:not(.pg-trust,.pg-share,.product-description)',T=P+' .product-description button:has(.form-label)',
+V='--text-color:#26312b!important;--text-color-10:#e5e2d9!important;--text-color-20:#d0cfc5!important;--text-color-30:#babbb2!important;--text-color-40:#a5a79f!important;--text-color-50:#90948c!important;--text-color-60:#7b8078!important;--text-color-70:#666c65!important;--text-color-80:#505852!important;--text-color-90:#3b453e!important;--text-color-alpha-10:rgba(38,49,43,.1)!important;--maker-color-background:#faf6ec!important;--maker-color-neutral-0:#faf6ec!important;--maker-color-neutral-10:#e1ded5!important;--maker-color-neutral-20:#c5c5bc!important;--maker-color-neutral-80:#5b625b!important;--maker-color-neutral-90:#353f39!important;--maker-color-neutral-100:#26312b!important;--maker-color-body:#26312b!important;--maker-color-heading:#1f3a2e!important;--divider-color:rgba(38,49,43,.18)!important';
+var s=document.createElement('style');s.id='pgcc-product-cream';
+s.textContent=P+'{background-color:#faf6ec!important}'
++P+' :is(.product-gallery,.pg-share,.product-description){color:#26312b;'+V+'}'
++P+' .product-description :is(.text-component,p,span,strong,b,h2,h3)[style*="color: rgb(255, 255, 255)"]{color:#26312b!important}'
++P+' .product-description :is(h2,h3)[style*=color]{color:#1f3a2e!important}'
++P+' .pg-share>b{color:#8a5a00!important}'
++P+' .pg-trust{background:#fff!important;border-color:#e6dcc4!important}'
++B+'{background:#1f3a2e!important;margin-inline:-24px;padding-inline:24px;width:auto!important;box-shadow:0 1px 0 #1f3a2e}'
++B+':not(:first-child){margin-top:-1px}'
++B+':first-child{padding-top:26px!important;border-radius:20px 20px 0 0}'
++P+' form.product-meta>section.add-to-cart__wrapper{box-shadow:none;padding-bottom:26px!important;border-radius:0 0 20px 20px}'
++P+' .pg-trust{margin-top:18px!important}'
++T+'{background:#1f3a2e!important;border-radius:12px;padding:13px 16px!important;--maker-color-neutral-100:#fff!important;--maker-color-body:#fff!important;--text-color:#fff!important;color:#fff!important}'
++T+' .form-label{color:#fff!important}'
++T+' .icon{color:#e9c46a!important}'
++T+' .form-label::before{filter:brightness(0) invert(1)}'
++'@media(max-width:840px){'+P+' .product-meta__wrapper{padding-bottom:28px}'
++'body:has(.product-detail-page) .featured-products-carousel{padding-top:24px!important}}'
++P+' .product-gallery .carousel__image img,body:has(.product-detail-page) .featured-products-carousel .figure__image img{border-radius:14px}'
++'@media(min-width:1101px){'+P+' form.product-meta.product-meta{margin-left:-48px}}'
++'@media(min-width:841px){'+P+' form.product-meta{margin-left:-24px}'
++P+' .breadcrumb-align{background:#1f3a2e;box-shadow:0 0 0 100vmax #1f3a2e;clip-path:inset(-32px -100vmax -20px)}'
++B+'{margin-inline:0}}';
+(document.head||document.documentElement).appendChild(s);
+})();
