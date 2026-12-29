@@ -442,6 +442,7 @@ tick();(window.__pgEvery||setInterval)(tick,500);
 var SALE=['G6Z7PSYIRN7Y6YSCKJDI4VBO','PKB7PYMFXBPM2O37QNUNQLWH'],
 SOFT=['A4PZM6WE33UEM3UMPXPL5RJM','TOJY7FNKLPLC7II2DHR6VNDP','XYEJZWN6AP2NR6L5FTAVE57Z','BX4U26JWZTY4UDOQBNO4X4SQ','646NP44CBMBWD7DN45DXKV6Q','AVZKNSNZIXYG5VP5FTFYI6U6','HCYB5QUYX3JRR4WZIIJSM7YR','KJYGHVGJ3F3SUNDSAFQLBVID','TPGYCLHG6W342S7TZERZN47G','2PZTOIXIKPIUVBDE6RXNREO7','HULNIWP2TZ6Y76XLCGORLQ6L'],
 S={},O=XMLHttpRequest.prototype.open;
+window.__pgMixed=SALE.concat(SOFT); /* also used by the back links block */
 function has(a){return function(c){return a.indexOf(c)>-1}}
 function not(a){return function(c){return a.indexOf(c)<0}}
 function pick(c){if(!c||!c.some(has(SALE)))return;c=c.filter(function(x){return /^[A-Z0-9]{24}$/.test(x)&&SALE.indexOf(x)<0});var h=c.filter(not(SOFT));if(h.length)c=h;return c.length&&c}
@@ -666,4 +667,31 @@ if(r.disabled){if(a)a.remove();if(b)b.remove();return}
 if(!a||!b){if(a)a.remove();if(b)b.remove();a=D.createElement('span');a.className=C;b=D.createElement('span');b.className=C+'-days';b.textContent=DAYS;var n=t.firstChild;while(n&&!(n.nodeType===3&&n.nodeValue.trim()))n=n.nextSibling;t.insertBefore(a,n?n.nextSibling:t.firstChild);t.appendChild(b)}
 if(b.hidden!==out)b.hidden=out;var w=' '+(price()>=FREE?'is free':LOW);if(a.textContent!==w)a.textContent=w}
 var q;new MutationObserver(function(){if(!q){q=1;Promise.resolve().then(function(){q=0;run()})}}).observe(D.documentElement,{childList:true,subtree:true,characterData:true});run();
+})();
+/* PGCC back links on phones (Dec 2026): on product pages, a small line above the photo such as "Hijabs > Jersey Hijabs". Square already builds this line and shows it on computers; phones hide it, so this shows and restyles Square's own line (under 840px only, computers unchanged). Its 40px is kept from the start, so nothing jumps. The line leads to the category page the customer came from, otherwise the product's own category. When Square picks a mixed group (sale, Ramadan Essentials, Online Only, a publisher: window.__pgMixed, set in the similar items block; or the PGCC and ASLA Maktab book lists, which also hold prayer caps), the product's proper category is used instead. A product in no category shows no line. */
+(function(){if(window.__pgBack)return;window.__pgBack=1;
+var D=document,H=D.documentElement,OK='pgcc-back',MIX=(window.__pgMixed||[]).concat(['H4IAGOEBL4KWEYLWSBQ7GQ6Q','RPAXGY7CXW54SLWCFKX3NELJ']),API='https://cdn5.editmysite.com/app/store/api/v28/editor/users/138073723/sites/207812685654432512/categories/',
+R='.w-block.w-background-dark .container:has(.product-detail-page)',B=R+' .breadcrumb-align',s=D.createElement('style'),done={};s.id='pgcc-back-css';
+s.textContent='@media(max-width:839.98px){'+R+'{padding-top:40px!important}'+R+' .product-meta__wrapper{padding-top:10px!important}'
++B+'{display:block!important;visibility:hidden;position:absolute;top:-40px;left:-4px;right:-4px;height:40px;margin:0!important;padding:0!important}'
++'html.'+OK+' '+B+':has(a.crumb[href^="/shop/"]){visibility:visible}'
++B+'>div{display:flex;height:40px;overflow:hidden;white-space:nowrap}'
++B+' .font--ui{color:#1f3a2e!important;flex:none;display:flex;align-items:center;font-size:14px!important;line-height:40px!important}'
++B+' .font--ui:last-child,'+B+' .font--ui:nth-last-child(2) .delimiter{display:none!important}'
++B+' .font--ui:nth-last-child(2){flex:0 1 auto;min-width:0}'+B+' .font--ui:nth-last-child(2)>span:first-child{min-width:0;overflow:hidden;text-overflow:ellipsis}'
++B+' a.crumb{padding:12px 8px;color:#1f3a2e!important;font-size:14px!important;font-weight:600!important;text-decoration:underline!important;text-decoration-color:#c9a24a!important;text-underline-offset:4px}'
++B+' .delimiter{color:#8a5a00!important}}';
+(D.head||H).appendChild(s);
+function detail(){var e=D.querySelector('.product-detail-page form.product-meta');while(e&&!e.__vue__)e=e.parentElement;for(var v=e&&e.__vue__;v;v=v.$parent)if(v.$options.name==='ProductDetail'&&v.product&&v.product.id)return v}
+function store(){try{return D.querySelector('#app').__vue__.$pinia._s.get('site/commerce')}catch(e){}}
+function mixed(c){return MIX.indexOf(c)>-1}
+/* the first proper category that is open to customers and has products in it */
+function better(p,ids){if(!ids.length)return Promise.resolve();return fetch(API+ids[0]).then(function(r){return r.ok?r.json():{}}).catch(function(){return {}}).then(function(j){var c=j.data;
+return c&&c.published&&!c.unpublished_ancestor&&c.ancestors&&(c.product_counts||{}).full_category_subtree>0?c:better(p,ids.slice(1))})}
+function run(){var ok=false,v=innerWidth<840&&/^\/product\//.test(location.pathname)&&detail(),p=v&&v.product,t=v&&store(),c=t&&t.category;
+if(c&&c.id&&c.ancestors){ok=true;var d=(p.category&&p.category.data)||{},f=(v.$store.state.route||{}).from||{};
+if(mixed(c.id)&&c.id===d.id&&f.name!=='category'&&done[p.id]!==2){ok=false;
+if(!done[p.id]){done[p.id]=1;better(p,(p.categoryIds||[]).filter(function(x){return /^[A-Z0-9]{24}$/.test(x)&&!mixed(x)})).then(function(b){if(b&&mixed(b.id))b=0;done[p.id]=b?0:2;var n=detail();if(b&&n&&n.product.id===p.id&&t.category===c)t.setCategory(b);run()})}}}
+if(H.classList.contains(OK)!==ok)H.classList.toggle(OK,ok)}
+run();(window.__pgEvery||setInterval)(run,300);
 })();
