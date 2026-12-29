@@ -507,3 +507,17 @@ s.textContent=P+'{background-color:#faf6ec!important}'
 +B+'{margin-inline:0}}';
 (document.head||document.documentElement).appendChild(s);
 })();
+/* PGCC description under the photo (29 Dec 2026): on computers (1000px and wider) Description and Shipping & Returns sit under the product photo, and the buying box stays on the right. CSS only. Phones and narrow tablets unchanged. --pgx = buying box width. */
+(function(){if(document.getElementById('pgcc-desc-under'))return;
+var P='.w-block.w-background-dark .product-detail-page',M=P+' form.product-meta';
+var s=document.createElement('style');s.id='pgcc-desc-under';
+s.textContent='@media(min-width:1000px){'
++P+'{display:flow-root!important}'
++P+'>.product-meta__wrapper,'+M+'{display:contents!important}'
++P+'>.product-gallery__wrapper{float:left;min-height:474px;width:calc(100% - var(--pgx,326px) - 24px)!important;max-width:none!important}'
++M+'>:not(.product-description){float:right;clear:right;box-sizing:border-box;width:var(--pgx,326px)!important}'
++M+'>.product-description{display:flow-root;clear:left;box-sizing:border-box;width:calc(100% - var(--pgx,326px) - 48px);padding-top:32px!important}'
++P+' .w-product-description__wrapper{max-width:760px}'
++'}@media(min-width:1101px){'+P+'{--pgx:350px}}';
+(document.head||document.documentElement).appendChild(s);
+})();
