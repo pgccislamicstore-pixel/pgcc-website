@@ -25,5 +25,5 @@ function asr(d){var h=Math.atan(1/(2+Math.tan(Math.abs(la*R-d))));return ang(-h/
 window.__pgccSalah=salah;
 function times(r){var k=new Intl.DateTimeFormat('en-CA',{timeZone:TZ}).format(new Date(now()));if(r.__k===k)return;r.__k=k;var o=salah(new Date(now()));each(r,'[data-s]',function(b){b.textContent=o[b.dataset.s]||''})}
 function fill(r){dates(r);times(r);ask(r);prices(r)}
-function run(){if(!home())return;hoist();var h=D.querySelector('.pgh');if(h)fill(h.shadowRoot)}
+function run(){if(!home())return;hoist();var h=D.querySelector('.pgh');if(!h)each(D,'main .pgu',function(x){if(x.shadowRoot.getElementById('hm')){x.classList.add('pgh');h=x}});if(h)fill(h.shadowRoot)}
 run();new MutationObserver(function(){if(home())hoist()}).observe(D.documentElement,{childList:true,subtree:true});(window.__pgEvery||setInterval)(run,150)})();
