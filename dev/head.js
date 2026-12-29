@@ -13,7 +13,7 @@ s.textContent='@media(min-width:1024px){header:has(+ main){min-height:146px!impo
 +'.pgcc-wa{display:none;align-items:center;gap:8px;height:44px;padding:0 20px;margin-right:14px;border:1.5px solid #1f3a2e;border-radius:24px;font:600 14px/20px Poppins,Arial,sans-serif;color:#1f3a2e!important;text-decoration:none!important;white-space:nowrap}.pgcc-wa:hover{background:#1f3a2e;color:#fff!important}'
 +T+' .pgcc-wa{display:inline-flex}'
 +'header .header__top:not(.header__sticky)+.w-cell{margin:0!important;padding:8px 0 10px!important}'
-+N+'{display:flex!important;justify-content:space-between;align-items:center}'+N+'>li{margin:0!important;font-size:14.5px!important}'+N+'>li.hidden{display:none!important}'
++N+'>li{margin-left:0!important;margin-right:22px!important}'+T+'+.w-cell .nav__main.ready{display:flex!important;justify-content:space-between;align-items:center}'+T+'+.w-cell .nav__main.ready>li{margin:0!important}'+T+'+.w-cell .nav__main>li.hidden,'+N+'>li.hidden{display:none!important}'
 +N+' a.nav__link{font-size:14.5px!important}'+N+' a.nav__link[href*="/barakah-deals/"]{background:#c9a227!important;color:#1f3a2e!important;font-weight:800!important;padding:5px 14px!important;border-radius:20px!important}'
 +'}@media(min-width:1024px) and (max-width:1279px){'+N+' a.nav__link{font-size:13px!important}}@media(max-width:1023px){.pgcc-wa{display:none}}';
 D.head.appendChild(s);
