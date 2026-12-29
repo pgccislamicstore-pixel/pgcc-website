@@ -521,3 +521,86 @@ s.textContent='@media(min-width:1000px){'
 +'}@media(min-width:1101px){'+P+'{--pgx:350px}}';
 (document.head||document.documentElement).appendChild(s);
 })();
+
+/* PGCC goes well with this (Dec 2026): a small box of up to 3 matching products under Add to Cart. Names, prices, pictures and stock are read live from Square's own product list (in stock only), so nothing needs updating by hand. PAIRS = [name, categories the product must be in, words its name must have, words it must not have, slots]; a slot = [category, name patterns, best first]. Only offers products that can be both shipped and picked up. The box is not shown on sold-out products or when nothing matches. "Add" uses Square's own cart call and keeps the cart's shipping or pickup choice. */
+(function(){if(window.__pgWith)return;window.__pgWith=1;
+var D=document,C='pgcc-with',A='https://cdn5.editmysite.com/app/store/api/v28/editor/users/138073723/sites/207812685654432512/products',
+CAP='NXOOPIWGSWVD4ZL3CAEZ6EII',PIN='KYKUP2JWX6YOAZJSVFFSNZYP',KUFI='ZGDR22BGLP6GASTCHZP773SZ',TASB='ZCYRBE2KES2GNAFQNRS76BUQ',MISW='XX2AWC7PIBFQD5BRWWNUAYIZ',STAND='WKY6VIVE5DYKX5WZUJAE6BDZ',CLIP='MOYEVMRPBZGH43N2Q7CCG4TH',BURN='KGDP5TZY4KFSTYAMZM3KBLI6',BAKH='X5EODHZX4R3RJDJADWINY43T',MAT='2AGRRJ4BCGYGTRZJGX5G63MD',HAJJ='6454UH6YOEVPLHNW4XK2XG64',
+beads=[TASB,/^Crystal Tasbih – 33/,/^Elegant Tasbih/,/^Crystal Bead Tasbih/],count=[TASB,/^Digital Finger Counter with LED Light$/,/^Digital Finger Counter/],
+under=[CAP,'colour',/^Tube Hijab Cap – Black/,/^Tube Hijab Cap/],magnet=[PIN,/Magnet – Round with Black Crystals/,/Magnet – (Peach Pearl|Round with Clear)/,/^No Snag Hijab Magnet –/],pins=[PIN,/^Hijab Pin Wheel/,/^Hijab Pins/],
+PAIRS=[
+['Hijabs',['RKYZ7YFLDIN53TKSXNSHKA6P','3TYICIR4M7H537WJGPC75VLF','7QSAML5SM3RCAGE3WBTLU2W2','VGKCLCYKMKCWNZHSJLBFQ6VM','GKERJE3UXAILE3RG3CZ7A2IN'],/./,/undercap/i,[under,magnet,pins]],
+['Hijabs that come with an under cap',['GKERJE3UXAILE3RG3CZ7A2IN'],/undercap/i,0,[magnet,pins]],
+['Two-loop hijabs (no pins needed)',['FWWVTLDVEN2OE5WVGTJX24T4'],/./,0,[under,[PIN,/^Hijab Crown/]]],
+['Thobes',['T7ZXUDR4XQPXUR57IZH24JUE'],/thobe/i,/pants/i,[[KUFI,/^Men’s Prayer Cap – White Mesh/,/^Men’s Prayer Cap/],beads,[MISW,/^Miswak Stick with Holder/,/Miswak/]]],
+['Ihram and Hajj clothing',[HAJJ],/ihram|jilbab|abaya/i,/kids|guide|book/i,[[HAJJ,/^Hajj & Umrah Belt/],[HAJJ,/^Hajj & Umrah – Pocket Guide/,/Pocket/],[HAJJ,/^Labbaik Umrah Dua Cards/]]],
+['Women’s prayer sets',['2I4EPTLDJ43ILHE352BTZ3D2'],/prayer set|jilbab/i,0,[[MAT,/^Prayer Mat – Black & Gold/,/^Velvet Prayer Mat/],beads,[CAP,/^Tube Hijab Cap – White/,/^Tube Hijab Cap – (Off White|Black)/]]],
+['Prayer mats',[MAT,'IXPS4MWYSKWALDTQ4KRL2IUI'],/mat/i,/tasb|kids|boy|my prayer|gift/i,[beads,count,[MISW,/^Miswak Stick with Holder/,/Miswak/]]],
+['Qurans',['VSC452MCAISGTRRT6E7TXHXH','DOX7USTBX6OGILVXJ42J7VB5','M2ZJVR7HKHYQCW5D6BXPX7YV','P6AGDIDMUG6BZBZBVLVTKQS5','MIGITY533DOJTMMMGFPVCHHA'],/qur.?an|mushaf/i,/pocket|mini|juz|para |part 30|\bset\b|volume|usb|kids|dictionary|tracing|journal|stand/i,[[STAND,/^Folding Wooden Quran Stand/,/Rehal/],[CLIP,/Clip/],count]],
+['Bakhoor',[BAKH],/bakhoor/i,/burner|charcoal|set/i,[[BURN,/^Traditional Bakhoor Incense Burner/,/^Floral Handle/],[BAKH,/Charcoal Discs – 1 Rol/,/Charcoal/],[BURN,/^Ornate Tower USB/,/Rechargeable/]]],
+['Bakhoor burners',[BURN],/burner/i,/backflow|quran/i,[[BAKH,/^Ard Al Zaafaran Dirham Gold/,/^Ard Al Zaafaran.*40g/],[BAKH,/^Ard Al Zaafaran Bint Hooran/,/^Ard Al Zaafaran (Pure Musk|Fazza)/],[BAKH,'charcoal']]]
+],
+/* hijab colour -> under cap colours, best first; the exact same colour always wins */
+COL=[[/hot pink|raspberry/,'hot pink'],[/dusty (pink|rose)/,'dusty rose|mauve|light pink'],[/pink|blush/,'light pink|dusty rose'],[/burgundy|maroon|crimson/,'burgundy|sumac maroon|deep maroon|red'],[/rust|orange|terracotta/,'rust'],[/navy/,'navy|charcoal'],[/royal/,'royal blue'],[/blue/,'sky blue|royal blue'],[/lavender/,'mauve|dusty purple'],[/purple/,'purple|dusty purple|plum'],[/platinum|silver/,'silver|light grey'],[/dark grey/,'dark grey|charcoal'],[/grey/,'grey tone 1|light grey|dark grey'],[/khaki/,'khaki'],[/teal|green|olive/,'forest green|khaki'],[/chocolate|coffee|mocha/,'coffee|chocolate|walnut|brownie'],[/gold|mustard/,'mustard|gold'],[/caramel|camel|brown/,'tan|brownie|walnut'],[/latte|nude|beige|cream|sand|peach|apricot/,'nude|beige|tan'],[/white/,'white|off white']],
+css=D.createElement('style');css.id='pgcc-with-css';
+var X='form.product-meta>.'+C+'.'+C+'.'+C+'.'+C+'.'+C+'.'+C+'.'+C;
+css.textContent=X+'{background:#fff!important;color:#26312b;border:1px solid #e6dcc4;border-radius:14px!important;box-shadow:none!important;box-sizing:border-box;margin:18px 0 0!important;padding:14px 14px 4px!important}'
++'.'+C+' h2{margin:0 0 4px!important;font-size:16px!important;line-height:22px!important;font-weight:700!important;color:#1f3a2e!important;text-transform:none!important}'
++'.'+C+' ul{list-style:none;margin:0;padding:0}.'+C+' li{display:flex;align-items:center;gap:12px;height:76px;margin:0;border-top:1px solid #efe8d8}.'+C+' li:first-child{border-top:0}'
++'.'+C+' a{color:inherit!important;text-decoration:none!important}.'+C+' a:hover span{text-decoration:underline}.'+C+' .pw-i{flex:none;width:60px;height:60px;border-radius:8px;overflow:hidden;background:#f6f1e6}.'+C+' img{display:block;width:60px;height:60px;object-fit:contain;background:#fff}'
++'.'+C+' .pw-t{flex:1;min-width:0;font-size:14px;line-height:18px}.'+C+' .pw-t span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.'+C+' .pw-d span{-webkit-line-clamp:1}.'+C+' .pw-t b{display:inline-block;margin-top:2px;font-weight:700;color:#1f3a2e}.'+C+' .pw-t i{margin-left:6px;padding:1px 7px;border-radius:9px;background:#c0342b;color:#fff;font-style:normal;font-size:11px;font-weight:700;white-space:nowrap}'
++'.'+C+' .pw-b{flex:none;box-sizing:border-box;min-width:76px;height:44px;padding:0 14px;border:1.5px solid #e9c46a;border-radius:10px;background:#e9c46a;color:#1f3a2e!important;font-family:inherit!important;font-size:14px!important;font-weight:700!important;line-height:41px!important;text-align:center;cursor:pointer}.'+C+' a.pw-b{background:#fff}.'+C+' .pw-b[disabled]{cursor:default;opacity:.75}.'+C+' .pw-e{margin:0 0 10px;font-size:13px;line-height:18px;color:#a3261d}.'+C+' .pw-e:empty{display:none}';
+(D.head||D.documentElement).appendChild(css);
+function up(e,ok){while(e&&!e.__vue__)e=e.parentElement;for(var v=e&&e.__vue__;v;v=v.$parent)if(ok(v))return v}
+function detail(){var f=D.querySelector('.product-detail-page form.product-meta');return f&&up(f,function(v){return v.$options.name==='ProductDetail'&&v.product&&v.product.id})}
+function sold(p){var i=p.inventory||{};return !!(i.all_variations_sold_out||i.marked_sold_out_at_all_existing_locations||(p.badges&&p.badges.out_of_stock))||p.fulfillable===false}
+function pair(p){var c=p.categoryIds||[];return PAIRS.filter(function(r){return r[1].some(function(x){return c.indexOf(x)>-1})&&r[2].test(p.name)&&!(r[3]&&r[3].test(p.name))})[0]}
+function last(n){return (n.split('–').pop()||'').split(/,| with /)[0].trim().toLowerCase()}
+/* everything in stock that fits one slot, best first */
+function fits(slot,p,all){var out=[],L=all.filter(function(x){return x.categoryIds.indexOf(slot[0])>-1&&x.id!==p.id&&!sold(x)&&x.thumbnail&&x.thumbnail.data});
+function add(t){L.forEach(function(x){if(out.indexOf(x)<0&&t(x))out.push(x)})}
+slot.slice(1).forEach(function(r){if(r==='colour'){var h=last(p.name);add(function(x){return last(x.name)===h});COL.some(function(k){if(!k[0].test(h))return;k[1].split('|').forEach(function(w){add(function(x){return last(x.name)===w})});return 1})}
+else if(r==='charcoal'){if(!/electric|usb|rechargeable|chargeable/i.test(p.name))add(function(x){return /Charcoal Discs – 1 Rol/.test(x.name)})}
+else add(function(x){return r.test(x.name)})});return out.slice(0,3)}
+/* the one option to add with a tap, or false when the customer has to choose. "Black" and "Black – Barcoded Packet" are the same cap, so the shop's packet options count as one. */
+function single(k){var B=k.filter(function(z){return !/packet$/i.test(z.name)}),a=B[0]||k[0];
+return (k.length===1||(B.length===1&&k.every(function(z){return JSON.stringify(z.price)===JSON.stringify(a.price)})))&&(a.sold_out?k.filter(function(z){return !z.sold_out})[0]:a)}
+var J={};function get(u){return J[u]||(J[u]=fetch(A+u).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){return j.data||[]}).catch(function(){delete J[u];return []}))}
+/* matching products for p: one list of the in-stock products, then a second look at the chosen few for stock, options and shipping */
+function choose(p,r){var cats=r[4].map(function(s){return s[0]}).filter(function(c,i,a){return a.indexOf(c)===i});
+return get('?page=1&per_page=200&in_stock=1&include=discounts'+cats.map(function(c){return '&categories[]='+c}).join('')).then(function(all){
+var S=r[4].map(function(s){return fits(s,p,all)}),ids=[];S.forEach(function(l){l.forEach(function(x){if(ids.indexOf(x.id)<0)ids.push(x.id)})});if(!ids.length)return [];
+return get('?include=skus,modifiers&ids[]='+ids.join('&ids[]=')).then(function(full){var F={},used=[];full.forEach(function(x){F[x.id]=x});
+return similar(p,Date.now()+(r[4].some(function(s){return p.categoryIds.indexOf(s[0])>-1})?2500:0)).then(function(sim){
+S.forEach(function(l){var x=l.filter(function(y){var f=F[y.id],k=f&&f.skus&&f.skus.data||[];return k.length&&!sold(f)&&k.some(function(z){return !z.sold_out&&z.fulfillment&&z.fulfillment.methods.shipping&&z.fulfillment.methods.pickup})&&used.indexOf(y)<0&&sim.indexOf(y.id)<0})[0];
+if(x){x.one=!((F[x.id].modifiers||{}).data||[]).length&&single(F[x.id].skus.data);used.push(x)}});return used})})})}
+function pinia(n){try{return D.querySelector('#app').__vue__.$pinia._s.get(n)}catch(e){}}
+function similar(p,end){return new Promise(function(ok){(function look(){var o=[],s=(pinia('site/similarItems')||{}).similarItems||{},k=Object.keys(s).filter(function(x){return x.indexOf(p.id)>-1});k.forEach(function(x){[].concat(s[x]).forEach(function(y){if(y&&y.id)o.push(y.id)})});if(k.length||Date.now()>=end)return ok(o);setTimeout(look,150)})()})}
+/* the cart's own shipping or pickup choice; with an empty cart, the choice made on this page */
+function how(){var v=D.querySelector('#app').__vue__,m=v.$store.state.shoppingCart.cartModel,i=(m&&m.order&&m.order.items)||[],f=pinia('site/fulfillment'),w=i.length&&v.$store.getters['shoppingCart/cartModelFulfillment'],r=D.querySelector('input[type=radio][value=pickup]');
+if(i.some(function(x){var o=x.fulfillment_options||[];return o.length&&o.indexOf('shipping')<0}))w='pickup';
+if(w!=='shipping'&&w!=='pickup')w=r&&r.checked?'pickup':'shipping';
+return {fulfillment_option:w,store_location_uuid:f.selectedLocationId,square_location_id:f.selectedLocationId,is_no_contact_delivery_enabled:false,set_primary_order:false,delivery_address:null,courier_quote_id:null}}
+function money(n){return 'A$'+Number(n).toFixed(2)}
+function add(x,b,box){var e=box.querySelector('.pw-e'),d=detail(),m=pinia('miniCart');if(b.disabled)return;b.disabled=true;b.textContent='Adding…';e.textContent='';
+Promise.resolve().then(function(){return d.rpcPostCall([x.id,x.one.id,1,{},[],null,how(),{source:'0',should_perform_fulfillment_validation:true},{square_item_id:x.square_id,square_item_variation_id:x.one.square_id}],'Checkout','addItemToCart')}).then(function(r){
+if(!r||!r.data||r.data.error||(r.data.result&&r.data.result.success===false))throw 0;return m.loadCart()}).then(function(){return D.querySelector('#app').__vue__.$store.dispatch('shoppingCart/fetchCartModel')}).then(function(){m.openMiniCartWithTimeout(5000);b.textContent='Added';setTimeout(function(){b.disabled=false;b.textContent='Add'},2500)}).catch(function(){b.disabled=false;b.textContent='Add';e.textContent='Sorry, that didn’t work. Tap the product to add it from its own page.'})}
+function el(t,c,x){var n=D.createElement(t);if(c)n.className=c;if(x!=null)n.textContent=x;return n}
+function deal(x){var d=((x.discounts||{}).data||[]).map(function(y){return (/^(\d+%|\$\d+) OFF$/i.exec(y.name)||[])[1]}).filter(Boolean)[0];return d&&d+' off in cart'}
+function fill(box,L){var u=box.querySelector('ul');u.textContent='';L.forEach(function(x){var li=el('li'),h='/'+x.site_link,a=el('a','pw-i'),i=el('img'),t=el('a','pw-t'),U=x.thumbnail.data.absolute_urls||{},lo=x.price.low,b;
+a.href=t.href=h;a.tabIndex=-1;a.setAttribute('aria-hidden','true');i.src=U['160']||x.thumbnail.data.absolute_url;i.alt='';i.width=i.height=60;a.appendChild(i);
+t.appendChild(el('span','',x.name));t.appendChild(el('b','',(x.price.high!==lo?'From ':'')+money(lo)));var o=deal(x);if(o){t.appendChild(el('i','',o));t.className+=' pw-d'}
+if(x.one){b=el('button','pw-b','Add');b.type='button';b.setAttribute('aria-label','Add '+x.name+' to cart');b.addEventListener('click',function(){add(x,b,box)})}else{b=el('a','pw-b','Choose');b.href=h;b.setAttribute('aria-label','Choose options for '+x.name)}
+li.appendChild(a);li.appendChild(t);li.appendChild(b);u.appendChild(li)})}
+function run(){var box=D.querySelector('.'+C),v=/^\/product\//.test(location.pathname)&&detail(),p=v&&v.product,w=p&&D.querySelector('.product-detail-page section.add-to-cart__wrapper'),r=w&&!sold(p)&&pair(p);
+if(box&&(!r||box.pid!==p.id)){box.remove();box=null}
+if(!r||run.none===p.id)return;
+if(box){if(box.previousElementSibling!==w)w.insertAdjacentElement('afterend',box);return}
+box=el('section',C);box.pid=p.id;box.setAttribute('aria-label','Goes well with this');box.appendChild(el('h2','','Goes well with this'));var u=el('ul');box.appendChild(u);var e=el('p','pw-e');e.setAttribute('role','status');box.appendChild(e);
+r[4].forEach(function(s){if(s[1]==='charcoal'&&/electric|usb|rechargeable/i.test(p.name))return;u.appendChild(el('li'))}); /* holds the space, so the page doesn't move when the products arrive */
+w.insertAdjacentElement('afterend',box);
+var go=function(){choose(p,r).then(function(L){if(!box.isConnected||box.pid!==p.id)return;if(!L.length){run.none=p.id;box.remove();return}fill(box,L)}).catch(function(){run.none=p.id;box.remove()})};
+/* asks Square only when the customer is about a screen away from the box */
+if(!window.IntersectionObserver)return go();var io=new IntersectionObserver(function(n){if(n.some(function(z){return z.isIntersecting})){io.disconnect();go()}},{rootMargin:'700px 0px'});io.observe(box)}
+run();(window.__pgEvery||setInterval)(run,300);
+})();
