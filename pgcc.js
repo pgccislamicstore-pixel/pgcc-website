@@ -44,8 +44,45 @@ var s=document.createElement('style');s.textContent='.store-policy--margin-top .
 (function(){if(document.getElementById("pgnav"))return;var s=document.createElement("style");s.id="pgnav";s.textContent=".category__sidebar .sidebar-heading{font-size:13px!important;letter-spacing:.12em;text-transform:uppercase;color:#1F3A2E!important;font-weight:600!important;margin-bottom:10px!important}nav.sidebar__categories>ul{border:1px solid #e6e2d8;border-radius:12px;padding:6px 8px;background:#fbfaf6;margin:0;list-style:none}nav.sidebar__categories>ul>li{border-bottom:1px solid #ece8de;margin:0!important;padding:0!important;font-size:15px!important;line-height:1.35!important}nav.sidebar__categories>ul>li:last-child{border-bottom:0}nav.sidebar__categories>ul>li>a,nav.sidebar__categories>ul>li>span{display:block;padding:9px 10px;color:#222!important;text-decoration:none!important;font-weight:500}nav.sidebar__categories>ul>li>a:after{content:'\\203A';float:right;color:#aaa}nav.sidebar__categories>ul>li>span{color:#1F3A2E!important;font-weight:700}.category-sidebar--sub{margin:0 0 8px 8px;border-left:2px solid #C9A227;padding-left:6px}.category-sidebar--sub ul{list-style:none;padding:0!important;margin:0!important}.category-sidebar--sub li{border:0!important;font-size:13.5px!important;margin:0!important;padding:0!important}.category-sidebar--sub a,.category-sidebar--sub span{display:block;padding:6px 10px;color:#555!important;font-weight:400!important;text-decoration:none!important;border-radius:8px}.category-sidebar--sub span{background:#1F3A2E;color:#fff!important;font-weight:500!important}nav.sidebar__categories a:hover{background:#f1ede2;border-radius:8px}";document.head.appendChild(s)})();
 
 
-/* PGCC email sign-up pop-up (Brevo form) */
-!function(){var t="pgcc_signup_popup_seen";function e(){try{localStorage.setItem(t,String(Date.now()))}catch(t){}}(function(){try{var e=parseInt(localStorage.getItem(t)||"0",10);return e&&Date.now()-e<12096e5}catch(t){return!1}})()||/\/(checkout|cart)/i.test(location.pathname)||setTimeout((function(){if(!document.getElementById("pgcc-signup")){var t=document.createElement("div");t.id="pgcc-signup",t.setAttribute("role","dialog"),t.setAttribute("aria-label","Join our mailing list"),t.style.cssText="position:fixed;inset:0;z-index:99999;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:16px;",t.innerHTML='<div style="position:relative;width:100%;max-width:540px;background:#fff;border-top:6px solid #0F3D2E;box-shadow:0 10px 40px rgba(0,0,0,.3);"><button type="button" aria-label="Close" id="pgcc-signup-x" style="position:absolute;top:6px;right:10px;border:0;background:none;font-size:28px;line-height:1;cursor:pointer;color:#555;">&times;</button><iframe src="https://63082bf9.sibforms.com/serve/MUIFAJ9lzuKiVaNHS8KmwOW8Ed5KdUbAN2bflRDMkyHJB-lXQxtNRaSEE5SR5SOuVocxHhgq0qFnO7BiQUrm-iL2iQBqYnYdVH3Xm7dJOgVKdZC-CEQw6WiRFWdzouhLnw1ebzhGhwJYYXIpQT5O_EADeyRtEyKyH58ru00-ifg8TRXUBnYdDzqknCdArcrLYbPEg1Wv12uMHTHCAw==" title="Join our mailing list" style="display:block;width:100%;height:420px;border:0;"></iframe><p style="margin:0;padding:10px 24px 14px;font:13px/1.5 Arial,Helvetica,sans-serif;color:#444;text-align:center;">Your 5% code, WELCOME5, can\u2019t be used with other offers.</p></div>',t.addEventListener("click",(function(e){e.target===t&&n()})),document.body.appendChild(t),document.getElementById("pgcc-signup-x").addEventListener("click",n),document.addEventListener("keydown",(function t(e){"Escape"===e.key&&(n(),document.removeEventListener("keydown",t))})),e()}function n(){e(),t.remove()}}),8e3)}();
+/* PGCC email sign-up pop-up (Brevo form). Computers only since 30 Dec 2026; phones get the small box in the next block. */
+!function(){var t="pgcc_signup_popup_seen";function e(){try{localStorage.setItem(t,String(Date.now()))}catch(t){}}(function(){try{var e=parseInt(localStorage.getItem(t)||"0",10);return e&&Date.now()-e<12096e5}catch(t){return!1}})()||/\/(checkout|cart)/i.test(location.pathname)||setTimeout((function(){if(window.innerWidth>=768&&!document.getElementById("pgcc-signup")){var t=document.createElement("div");t.id="pgcc-signup",t.setAttribute("role","dialog"),t.setAttribute("aria-label","Join our mailing list"),t.style.cssText="position:fixed;inset:0;z-index:99999;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:16px;",t.innerHTML='<div style="position:relative;width:100%;max-width:540px;background:#fff;border-top:6px solid #0F3D2E;box-shadow:0 10px 40px rgba(0,0,0,.3);"><button type="button" aria-label="Close" id="pgcc-signup-x" style="position:absolute;top:6px;right:10px;border:0;background:none;font-size:28px;line-height:1;cursor:pointer;color:#555;">&times;</button><iframe src="https://63082bf9.sibforms.com/serve/MUIFAJ9lzuKiVaNHS8KmwOW8Ed5KdUbAN2bflRDMkyHJB-lXQxtNRaSEE5SR5SOuVocxHhgq0qFnO7BiQUrm-iL2iQBqYnYdVH3Xm7dJOgVKdZC-CEQw6WiRFWdzouhLnw1ebzhGhwJYYXIpQT5O_EADeyRtEyKyH58ru00-ifg8TRXUBnYdDzqknCdArcrLYbPEg1Wv12uMHTHCAw==" title="Join our mailing list" style="display:block;width:100%;height:420px;border:0;"></iframe><p style="margin:0;padding:10px 24px 14px;font:13px/1.5 Arial,Helvetica,sans-serif;color:#444;text-align:center;">Your 5% code, WELCOME5, can\u2019t be used with other offers.</p></div>',t.addEventListener("click",(function(e){e.target===t&&n()})),document.body.appendChild(t),document.getElementById("pgcc-signup-x").addEventListener("click",n),document.addEventListener("keydown",(function t(e){"Escape"===e.key&&(n(),document.removeEventListener("keydown",t))})),e()}function n(){e(),t.remove()}}),8e3)}();
+
+/* PGCC small sign-up box on phones (30 Dec 2026): under 768px wide the sign-up is a small card at the bottom instead of a box over the whole screen. Same offer (WELCOME5), same Brevo form and list, same "seen" note (shown once every 14 days; never again after joining). Computers keep the pop-up above. Waits while the cart bar is up or someone is typing, and never shows on the cart. */
+(function(){if(window.__pgSmallSign)return;window.__pgSmallSign=1;
+var K='pgcc_signup_popup_seen',ID='pgcc-signup',D=document,box,
+U='https://63082bf9.sibforms.com/serve/MUIFAJ9lzuKiVaNHS8KmwOW8Ed5KdUbAN2bflRDMkyHJB-lXQxtNRaSEE5SR5SOuVocxHhgq0qFnO7BiQUrm-iL2iQBqYnYdVH3Xm7dJOgVKdZC-CEQw6WiRFWdzouhLnw1ebzhGhwJYYXIpQT5O_EADeyRtEyKyH58ru00-ifg8TRXUBnYdDzqknCdArcrLYbPEg1Wv12uMHTHCAw==?isAjax=1';
+function save(t){try{localStorage.setItem(K,String(t))}catch(e){}}
+function seen(){try{var t=parseInt(localStorage.getItem(K)||'0',10);return t&&Date.now()-t<14*864e5}catch(e){return false}}
+function phone(){return window.innerWidth<768}
+function cart(){return /\/(checkout|cart)/i.test(location.pathname)}
+if(!phone()||seen())return;
+window.__pgSignWait=1; /* the app banner waits for this box, so the two never sit on top of each other */
+var s=D.createElement('style');s.id='pgcc-sign-css';
+s.textContent='#'+ID+'.pgs{position:fixed;left:10px;right:10px;bottom:calc(var(--pgb,0px) + 10px);z-index:5;box-sizing:border-box;max-width:480px;margin:0 auto;padding:14px 16px 12px;background:#fbf8f1;color:#26312b;border:1px solid #d9c48f;border-top:4px solid #e9c46a;border-radius:14px;box-shadow:0 6px 24px rgba(0,0,0,.3);font-family:Poppins,Arial,Helvetica,sans-serif;text-align:left;opacity:0;transform:translateY(20px);transition:opacity .25s,transform .25s}'
++'#'+ID+'.pgs.on{opacity:1;transform:none}#'+ID+'.pgs b{display:block;padding-right:34px;font-size:16px;line-height:22px;font-weight:700;color:#1f3a2e}#'+ID+'.pgs p{margin:2px 0 10px;font-size:13px;line-height:18px;color:#26312b}#'+ID+'.pgs form{display:flex;gap:8px;margin:0}'
++'#'+ID+'.pgs input{flex:1;min-width:0;box-sizing:border-box;height:44px;padding:0 12px;border:1px solid #8a8f88;border-radius:9px;background:#fff;color:#000;font:16px/20px Poppins,Arial,sans-serif}#'+ID+'.pgs form button{flex:none;height:44px;padding:0 18px;border:0;border-radius:9px;background:#1f3a2e;color:#fff;font:700 15px/20px Poppins,Arial,sans-serif;cursor:pointer}#'+ID+'.pgs form button[disabled]{opacity:.7}'
++'#'+ID+'.pgs small{display:block;margin-top:8px;font-size:12px;line-height:16px;color:#5a5445}#'+ID+'.pgs small.bad{color:#a3261d;font-weight:600}'
++'#'+ID+'.pgs .x{position:absolute;top:2px;right:2px;width:44px;height:44px;padding:0;border:0;background:none;color:#4a4a42;font:26px/44px Arial,sans-serif;cursor:pointer}'
++'@media (prefers-reduced-motion:reduce){#'+ID+'.pgs{transition:none}}';
+D.head.appendChild(s);
+function close(){save(Math.max(Date.now(),+(box&&box.t)||0));if(box)box.remove();box=null;window.__pgSignWait=0}
+function join(e){e.preventDefault();var i=box.querySelector('input'),b=box.querySelector('form button'),n=box.querySelector('small'),m=i.value.trim(),me=box;
+function say(t){n.textContent=t;n.className='bad';b.disabled=false;b.textContent='Join'}
+if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(m)){say('Please check your email address.');i.focus();return}
+b.disabled=true;b.textContent='Joining…';
+fetch(U,{method:'POST',body:new URLSearchParams({EMAIL:m,email_address_check:'',locale:'en'})}).then(function(r){return r.json().then(function(j){if(r.ok&&j&&j.success!==false){me.t=Date.now()+3650*864e5;save(me.t);
+me.querySelector('b').textContent='JazakAllahu khairan!';me.querySelector('p').textContent='Check your inbox for your 5% off code (WELCOME5).';me.querySelector('p').style.marginBottom='0';me.querySelector('form').remove();n.remove()}
+else say(j&&j.errors&&j.errors.EMAIL?'Please check your email address.':'Sorry, that didn’t work. Please try again.')})}).catch(function(){say('Sorry, that didn’t work. Please try again.')})}
+function open(){if(box||seen())return;var a=D.activeElement;
+if(!phone()){window.__pgSignWait=0;return}
+if(cart()||D.querySelector('#pgcc-cartbar.on')||(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))||D.hidden){setTimeout(open,3000);return}
+box=D.createElement('div');box.id=ID;box.className='pgs';box.setAttribute('role','region');box.setAttribute('aria-label','Join our mailing list');
+box.innerHTML='<button type="button" class="x" aria-label="Close">&times;</button><b>Get 5% off your first online order</b><p>Join our mailing list for offers, new arrivals and Ramadan &amp; Eid gift ideas.</p><form novalidate><input type="email" name="email" autocomplete="email" inputmode="email" placeholder="Your email" aria-label="Your email"><button type="submit">Join</button></form><small role="status">Code WELCOME5. Can’t be used with other offers.</small>';
+D.body.appendChild(box);box.querySelector('.x').addEventListener('click',close);box.querySelector('form').addEventListener('submit',join);save(Date.now());
+requestAnimationFrame(function(){requestAnimationFrame(function(){if(box)box.classList.add('on')})})}
+setTimeout(open,8000);
+(window.__pgEvery||setInterval)(function(){if(box&&cart())close()},500);
+})();
 
 /* PGCC app banner (phones only): links to app.pgccislamicstore.com.au */
 (function () {
@@ -72,7 +109,7 @@ var s=document.createElement('style');s.textContent='.store-policy--margin-top .
   function hide() { if (bar) { bar.classList.remove('show'); setTimeout(function () { bar && bar.remove(); }, 450); } }
   function show() {
     if (document.getElementById('pgcc-app')) return;
-    if (document.getElementById('pgcc-signup')) { setTimeout(show, 3000); return; }
+    if (window.__pgSignWait || document.getElementById('pgcc-signup')) { setTimeout(show, 3000); return; }
     var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
     bar = document.createElement('div');
     bar.id = 'pgcc-app';
@@ -694,4 +731,56 @@ if(mixed(c.id)&&c.id===d.id&&f.name!=='category'&&done[p.id]!==2){ok=false;
 if(!done[p.id]){done[p.id]=1;better(p,(p.categoryIds||[]).filter(function(x){return /^[A-Z0-9]{24}$/.test(x)&&!mixed(x)})).then(function(b){if(b&&mixed(b.id))b=0;done[p.id]=b?0:2;var n=detail();if(b&&n&&n.product.id===p.id&&t.category===c)t.setCategory(b);run()})}}}
 if(H.classList.contains(OK)!==ok)H.classList.toggle(OK,ok)}
 run();(window.__pgEvery||setInterval)(run,300);
+})();
+/* PGCC cart bar on phones (30 Dec 2026): after something goes in the cart, a small bar above Add to Cart says so, with a "View cart" button and how much more is needed for free shipping (the same sum as the cart, see 'PGCC cart shipping'). Pickup carts show the number of items instead. Stays until it is closed or the customer goes to another page. Under 768px wide only: computers have Square's own small cart. If free shipping changes, update FREE here too. Also keeps --pgb (the height of Square's own bottom bar), which the small sign-up box uses. */
+(function(){if(window.__pgCartBar)return;window.__pgCartBar=1;
+var FREE=250,ID='pgcc-cartbar',D=document,bar,v,was=null,tap=0,path='',due=0;
+var s=D.createElement('style');s.id='pgcc-cartbar-css';
+s.textContent='#'+ID+'{position:fixed;left:10px;right:10px;bottom:calc(var(--pgb,0px) + 10px);z-index:5;box-sizing:border-box;max-width:480px;margin:0 auto;padding:10px 4px 10px 14px;display:flex;align-items:center;gap:8px;background:#fbf8f1;color:#26312b;border:1px solid #d9c48f;border-radius:14px;box-shadow:0 6px 24px rgba(0,0,0,.3);font-family:Poppins,Arial,Helvetica,sans-serif;text-align:left;opacity:0;visibility:hidden;transform:translateY(20px);transition:opacity .25s,transform .25s,visibility .25s}'
++'#'+ID+'.on{opacity:1;visibility:visible;transform:none}#'+ID+' div{flex:1;min-width:0}#'+ID+' b{display:block;font-size:14px;line-height:19px;font-weight:700;color:#1f3a2e}#'+ID+' span{display:block;font-size:13px;line-height:17px;color:#26312b}#'+ID+' span:empty{display:none}'
++'#'+ID+' a{flex:none;box-sizing:border-box;height:44px;padding:0 15px;border-radius:9px;background:#1f3a2e;color:#fff!important;font-size:14px;font-weight:700;line-height:44px;text-decoration:none;white-space:nowrap}#'+ID+' button{flex:none;width:36px;height:44px;padding:0;border:0;background:none;color:#4a4a42;font:26px/44px Arial,sans-serif;cursor:pointer}'
++'@media (max-width:767px){body:has(#'+ID+'.on) #pgcc-app{display:none}body #pgcc-btt.on{bottom:calc(var(--pgb,0px) + var(--pgc,0px) + 20px)}body:has(#pgcc-app.show) #pgcc-btt.on{bottom:max(110px,calc(var(--pgb,0px) + var(--pgc,0px) + 20px))}}@media (min-width:768px){#'+ID+'{display:none}}@media (prefers-reduced-motion:reduce){#'+ID+'{transition:none}}';
+(D.head||D.documentElement).appendChild(s);
+function phone(){return window.innerWidth<768}
+function off(){return !phone()||/\/(checkout|cart)/i.test(location.pathname)}
+function state(){return v.$store.state.shoppingCart}
+function items(){var m=state().cartModel;return (m&&m.order&&m.order.items)||[]}
+function count(){var o={};items().forEach(function(i){if(i&&i.uid)o[i.uid]=Number(i.quantity)||0});return o}
+function money(n){return '$'+n.toFixed(2).replace(/\.00$/,'')}
+/* the second line, or nothing when it can't be sure */
+function note(){try{var I=items(),o=state().cartModel.order,c=v.$pinia._s.get('miniCart').order,n=0;I.forEach(function(i){n+=Number(i.quantity)||0});
+var all=n+(n===1?' item':' items')+' in your cart';
+if(v.$store.getters['shoppingCart/cartModelFulfillment']!=='shipping'||I.some(function(i){var f=i.fulfillment_options||[];return f.length&&f.indexOf('shipping')<0}))return all;
+var sub=parseFloat(o.order_subtotal),cut=c&&c.total_discount_money?c.total_discount_money.amount/100:NaN,net=sub-cut;
+if(!(sub>0)||!(net>=0))return all;
+if(net>=FREE)return 'You get free standard shipping';
+if(sub>=FREE)return all;
+return 'Spend '+money(FREE-net)+' more for free shipping'}catch(e){return ''}}
+function hide(){if(bar)bar.classList.remove('on')}
+function paint(){if(!bar||!bar.classList.contains('on'))return;if(!items().length||off()||location.pathname!==path){hide();return}
+var e=bar.querySelector('span'),t=note();if(e.textContent!==t)e.textContent=t}
+function show(){if(off()||!items().length)return;var g=D.getElementById('pgcc-signup');
+if(g&&g.classList.contains('pgs')){var x=g.querySelector('.x');if(x)x.click()}
+if(!bar){bar=D.createElement('div');bar.id=ID;bar.setAttribute('role','region');bar.setAttribute('aria-label','Your cart');
+bar.innerHTML='<div role="status"><b></b><span></span></div><a href="/cart">View cart</a><button type="button" aria-label="Close">&times;</button>';
+bar.querySelector('button').addEventListener('click',hide);
+bar.querySelector('a').addEventListener('click',function(e){if(e.metaKey||e.ctrlKey||e.shiftKey||e.button)return;try{var r=v.$router;if(!r)return;r.push('/cart',function(){},function(){});e.preventDefault()}catch(x){}hide()});
+D.body.appendChild(bar)}
+path=location.pathname;bar.querySelector('b').textContent='Added to your cart';bar.querySelector('span').textContent=note();low();
+requestAnimationFrame(function(){requestAnimationFrame(function(){bar.classList.add('on');low()})})}
+/* an item is new, or there is more of it than before */
+function check(){if(!state().isCartReady)return;var now=count(),k,up=false;
+if(was)for(k in now)if(now[k]>(was[k]||0))up=true;
+if(!was&&tap&&Date.now()-tap<20000&&items().length)up=true;
+was=now;if(up){clearTimeout(due);due=setTimeout(show,500)}else paint()}
+/* how much of the bottom Square's own bar takes up */
+function low(){var h=0,a=D.getElementById('app');if(phone()&&a)[].forEach.call(a.children,function(e){var c=getComputedStyle(e),r;if(c.position!=='fixed'||c.display==='none'||c.visibility==='hidden')return;r=e.getBoundingClientRect();
+if(r.height<20||r.height>220||r.width<innerWidth*.6||r.bottom<innerHeight-30||r.top>=innerHeight)return;var t=r.top;[].forEach.call(e.querySelectorAll('button'),function(b,i){var q=b.getBoundingClientRect();if(q.height>20)t=t===r.top?q.top:Math.min(t,q.top)});h=Math.max(h,innerHeight-t)});
+var z=D.documentElement.style,x=Math.round(h)+'px',y=(bar&&bar.classList.contains('on')?bar.offsetHeight+10:0)+'px';
+if(z.getPropertyValue('--pgb')!==x)z.setProperty('--pgb',x);if(z.getPropertyValue('--pgc')!==y)z.setProperty('--pgc',y)}
+D.addEventListener('click',function(e){var b=e.target&&e.target.closest&&e.target.closest('button');if(b&&/add to cart/i.test(b.textContent))tap=Date.now()},true);
+function sig(){try{var c=v.$pinia._s.get('miniCart').order;return [state().isCartReady,JSON.stringify(count()),state().cartModel&&state().cartModel.order&&state().cartModel.order.order_subtotal,c&&c.total_discount_money&&c.total_discount_money.amount,v.$store.getters['shoppingCart/cartModelFulfillment']].join('|')}catch(e){return ''}}
+function start(){if(v)return;var a=D.querySelector('#app'),x=a&&a.__vue__;if(!x||!x.$store||!x.$store.state.shoppingCart||!x.$pinia||!x.$pinia._s.get('miniCart'))return;v=x;v.$store.watch(sig,function(){try{check()}catch(e){}},{immediate:true})}
+(window.__pgEvery||setInterval)(function(){start();if(phone()){low();if(v)paint()}},400);
+window.addEventListener('resize',function(){low()});
 })();
