@@ -732,14 +732,14 @@ if(!done[p.id]){done[p.id]=1;better(p,(p.categoryIds||[]).filter(function(x){ret
 if(H.classList.contains(OK)!==ok)H.classList.toggle(OK,ok)}
 run();(window.__pgEvery||setInterval)(run,300);
 })();
-/* PGCC cart bar on phones (30 Dec 2026): after something goes in the cart, a small bar above Add to Cart says so, with a "View cart" button and how much more is needed for free shipping (the same sum as the cart, see 'PGCC cart shipping'). Pickup carts show the number of items instead. Stays until it is closed or the customer goes to another page. Under 768px wide only: computers have Square's own small cart. If free shipping changes, update FREE here too. Also keeps --pgb (the height of Square's own bottom bar), which the small sign-up box uses. */
+/* PGCC cart bar on phones (30 Dec 2026): after something goes in the cart, a small bar above Add to Cart says so, with a "View cart" button and how much more is needed for free shipping (the same sum as the cart, see 'PGCC cart shipping'). Pickup carts show the number of items instead. Stays until it is closed or the customer goes to another page. Under 768px wide only: computers have Square's own small cart. Where Square shows its own "View order" bar, ours leaves its button out. If free shipping changes, update FREE here too. Also keeps --pgb (the height of Square's own bottom bar), which the small sign-up box uses. */
 (function(){if(window.__pgCartBar)return;window.__pgCartBar=1;
 var FREE=250,ID='pgcc-cartbar',D=document,bar,v,was=null,tap=0,path='',due=0;
 var s=D.createElement('style');s.id='pgcc-cartbar-css';
 s.textContent='#'+ID+'{position:fixed;left:10px;right:10px;bottom:calc(var(--pgb,0px) + 10px);z-index:5;box-sizing:border-box;max-width:480px;margin:0 auto;padding:10px 4px 10px 14px;display:flex;align-items:center;gap:8px;background:#fbf8f1;color:#26312b;border:1px solid #d9c48f;border-radius:14px;box-shadow:0 6px 24px rgba(0,0,0,.3);font-family:Poppins,Arial,Helvetica,sans-serif;text-align:left;opacity:0;visibility:hidden;transform:translateY(20px);transition:opacity .25s,transform .25s,visibility .25s}'
 +'#'+ID+'.on{opacity:1;visibility:visible;transform:none}#'+ID+' div{flex:1;min-width:0}#'+ID+' b{display:block;font-size:14px;line-height:19px;font-weight:700;color:#1f3a2e}#'+ID+' span{display:block;font-size:13px;line-height:17px;color:#26312b}#'+ID+' span:empty{display:none}'
 +'#'+ID+' a{flex:none;box-sizing:border-box;height:44px;padding:0 15px;border-radius:9px;background:#1f3a2e;color:#fff!important;font-size:14px;font-weight:700;line-height:44px;text-decoration:none;white-space:nowrap}#'+ID+' button{flex:none;width:36px;height:44px;padding:0;border:0;background:none;color:#4a4a42;font:26px/44px Arial,sans-serif;cursor:pointer}'
-+'@media (max-width:767px){body:has(#'+ID+'.on) #pgcc-app{display:none}body #pgcc-btt.on{bottom:calc(var(--pgb,0px) + var(--pgc,0px) + 20px)}body:has(#pgcc-app.show) #pgcc-btt.on{bottom:max(110px,calc(var(--pgb,0px) + var(--pgc,0px) + 20px))}}@media (min-width:768px){#'+ID+'{display:none}}@media (prefers-reduced-motion:reduce){#'+ID+'{transition:none}}';
++'#'+ID+'.own a{display:none}@media (max-width:767px){body:has(#'+ID+'.on) #pgcc-app{display:none}body #pgcc-btt.on{bottom:calc(var(--pgb,0px) + var(--pgc,0px) + 20px)}body:has(#pgcc-app.show) #pgcc-btt.on{bottom:max(110px,calc(var(--pgb,0px) + var(--pgc,0px) + 20px))}}@media (min-width:768px){#'+ID+'{display:none}}@media (prefers-reduced-motion:reduce){#'+ID+'{transition:none}}';
 (D.head||D.documentElement).appendChild(s);
 function phone(){return window.innerWidth<768}
 function off(){return !phone()||/\/(checkout|cart)/i.test(location.pathname)}
@@ -774,9 +774,9 @@ if(was)for(k in now)if(now[k]>(was[k]||0))up=true;
 if(!was&&tap&&Date.now()-tap<20000&&items().length)up=true;
 was=now;if(up){clearTimeout(due);due=setTimeout(show,500)}else paint()}
 /* how much of the bottom Square's own bar takes up */
-function low(){var h=0,a=D.getElementById('app');if(phone()&&a)[].forEach.call(a.children,function(e){var c=getComputedStyle(e),r;if(c.position!=='fixed'||c.display==='none'||c.visibility==='hidden')return;r=e.getBoundingClientRect();
-if(r.height<20||r.height>220||r.width<innerWidth*.6||r.bottom<innerHeight-30||r.top>=innerHeight)return;var t=r.top;[].forEach.call(e.querySelectorAll('button'),function(b,i){var q=b.getBoundingClientRect();if(q.height>20)t=t===r.top?q.top:Math.min(t,q.top)});h=Math.max(h,innerHeight-t)});
-var z=D.documentElement.style,x=Math.round(h)+'px',y=(bar&&bar.classList.contains('on')?bar.offsetHeight+10:0)+'px';
+function low(){var h=0,own=false,a=D.getElementById('app');if(phone()&&a)[].forEach.call(a.children,function(e){var c=getComputedStyle(e),r;if(c.position!=='fixed'||c.display==='none'||c.visibility==='hidden')return;r=e.getBoundingClientRect();
+if(r.height<20||r.height>220||r.width<innerWidth*.6||r.bottom<innerHeight-30||r.top>=innerHeight)return;var t=r.top;[].forEach.call(e.querySelectorAll('button'),function(b,i){var q=b.getBoundingClientRect();if(q.height>20&&/view order/i.test(b.textContent))own=true;if(q.height>20)t=t===r.top?q.top:Math.min(t,q.top)});h=Math.max(h,innerHeight-t)});
+if(bar)bar.classList.toggle('own',own);var z=D.documentElement.style,x=Math.round(h)+'px',y=(bar&&bar.classList.contains('on')?bar.offsetHeight+10:0)+'px';
 if(z.getPropertyValue('--pgb')!==x)z.setProperty('--pgb',x);if(z.getPropertyValue('--pgc')!==y)z.setProperty('--pgc',y)}
 D.addEventListener('click',function(e){var b=e.target&&e.target.closest&&e.target.closest('button');if(b&&/add to cart/i.test(b.textContent))tap=Date.now()},true);
 function sig(){try{var c=v.$pinia._s.get('miniCart').order;return [state().isCartReady,JSON.stringify(count()),state().cartModel&&state().cartModel.order&&state().cartModel.order.order_subtotal,c&&c.total_discount_money&&c.total_discount_money.amount,v.$store.getters['shoppingCart/cartModelFulfillment']].join('|')}catch(e){return ''}}
