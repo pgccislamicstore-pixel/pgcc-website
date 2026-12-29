@@ -38,18 +38,6 @@ var s=document.createElement('style');s.textContent='.store-policy--margin-top .
 /* block 9 */ function(MutationObserver){
 (function(){var s=document.createElement('style');s.textContent=".pg-share{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:14px 0 6px}.pg-share b{font-size:13px;color:#5c4a2e}.pg-share a,.pg-share button{display:inline-flex;align-items:center;gap:7px;border:0;cursor:pointer;font:600 14px/1 inherit;padding:10px 16px;border-radius:30px;text-decoration:none}.pg-share a{background:#1fa855;color:#fff}.pg-share button{background:#fff;color:#8a5a00;border:1.5px solid #c99a2e}.pg-share svg{width:18px;height:18px;fill:#fff}";document.head.appendChild(s);var I='<svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/><path fill="#1fa855" d="M9 7c.5 0 .7 1 1 1.8.2.5-.6 1-.5 1.3a6 6 0 0 0 3.4 3.4c.3.1.8-.7 1.3-.5.8.3 1.8.5 1.8 1 0 1-1 1.8-2 1.8A7 7 0 0 1 7 8.9C7 7.9 8 7 9 7z"/></svg>';function a(){var p=location.pathname;if(p.indexOf('/product/')||document.getElementById('pg-share'))return;var w=document.querySelector('section.add-to-cart__wrapper');if(!w)return;var n=document.querySelector('.pg-trust')||w,h=document.querySelector('h1.w-product-title'),t=h?h.textContent.trim():document.title,u=location.origin+p,d=document.createElement('div');d.id='pg-share';d.className='pg-share';d.innerHTML='<b>Share:</b><a target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent('Have a look at this from PGCC Islamic Store: '+t+' '+u)+'">'+I+'WhatsApp</a><button type="button">More</button>';d.querySelector('button').onclick=function(){var b=this;navigator.share?navigator.share({title:t,url:u}).catch(function(){}):navigator.clipboard.writeText(u).then(function(){b.textContent='Link copied'})};n.parentNode.insertBefore(d,n.nextSibling)}var l='';window.__pgEvery(function(){if(location.pathname!=l){l=location.pathname;var o=document.getElementById('pg-share');o&&o.remove()}a()},800)})();
 },
-/* block 10 */ function(MutationObserver){
-(function(){
-/* PGCC shipping price on phone product pages (Dec 2026): in the "How to get it" row, the word "Required" becomes "Shipping from $15" (lowest standard rate; see Shipping Policy). Phones only, only where shipping is offered and the item is under $250 (free shipping from $250). Same row height, so nothing moves. If shipping rates change, change P here too. */
-var P='Shipping from $15',MAX=250;
-function run(){if(window.innerWidth>767||!/^\/product\//.test(location.pathname))return;var r=document.querySelector('input[type=radio][value=shipping]'),h=r&&r.closest('section');h=h&&h.querySelector('header');if(!h)return;
-var p=[].filter.call(h.querySelectorAll('p'),function(e){return e.pgShip||/^\s*Required\s*$/.test(e.textContent)})[0],t=p&&p.firstChild;if(!t||t.nodeType!==3)return;
-var m=document.querySelector('.product__price'),v=((m&&m.textContent.match(/[\d,]+\.\d\d/g))||[]).map(function(x){return parseFloat(x.replace(/,/g,''))}),ok=v.length&&Math.max.apply(null,v)<MAX,w=ok?P:'Required';
-if(t.nodeValue.trim()===w)return;if(!p.pgShip){p.pgShip=1;p.style.setProperty('height',p.offsetHeight+'px')}
-t.nodeValue=w;p.style.setProperty('color',ok?'#E9C46A':'#FF7566');p.style.whiteSpace='nowrap'}
-new MutationObserver(run).observe(document.documentElement,{childList:true,subtree:true});run();
-})();
-}
 ];B.forEach(function(b){try{b(M)}catch(e){console.error('PGCC block',e)}});})();
 
 /* PGCC category menu style */
@@ -662,4 +650,20 @@ if(box&&box.done===p.id)return;
 if(!box){box=el('div');box.className=C;box.pid=p.id;box.st=s;box.setAttribute('role','group');box.setAttribute('aria-label','Colours');var t=el('p'),a=el('span','Colour: ');a.appendChild(el('b',parts(p.name).colour));t.appendChild(a);t.appendChild(el('span'));box.appendChild(t);var u=el('ul');u.style.setProperty('--r',s[2]);box.appendChild(u);at.insertAdjacentElement('afterend',box)}
 box.done=p.id;list(s[0]).then(function(all){if(!box.isConnected||box.pid!==p.id)return;var L=colours(p,s,all);if(L.length<2){none=p.id;box.remove();return}fill(box,p,s,L)}).catch(function(){none=p.id;box.remove()})}
 run();(window.__pgEvery||setInterval)(run,300);
+})();
+/* PGCC delivery line (Dec 2026): on product pages, beside and under the "Shipping" choice, what delivery costs and about when it arrives. Cost: lowest standard rate, or Free when the item alone reaches FREE. Days, counted from the day of the order = our 1-2 business days to pack and post + Australia Post's 2-4 (VIC) or 3-6 (other states), all from the Shipping page and FAQ. If shipping prices, packing time or delivery times change (e.g. the 3-4 day packing time before Ramadan and Eid), change LOW, FREE and DAYS here too. Sold-out products show the cost but not the days; nothing shows where the item can't be shipped. Replaced the phone-only "Shipping from $15" text (old block 10). */
+(function(){if(window.__pgShipLine)return;window.__pgShipLine=1;
+var LOW='from $15',FREE=250,DAYS='Usually arrives in 3–6 business days in Victoria, 4–8 in other states.',D=document,C='pgcc-ship';
+var s=D.createElement('style');s.id='pgcc-ship-css';
+s.textContent='.'+C+'-days[hidden]{display:none!important}.'+C+'{color:#e9c46a;font-weight:600}.'+C+'-days{display:block;margin:2px 0 4px;font-size:13px;line-height:19px;color:#fff;opacity:.85;text-wrap:balance}'
++'@media(max-width:767px){section:has(.'+C+')>header>div:last-child{visibility:hidden}}';
+(D.head||D.documentElement).appendChild(s);
+function price(){var v=[];D.querySelectorAll('.product-detail-page .product__header .product__price,.product-detail-page .pg-cartprice').forEach(function(e){(e.textContent.match(/[\d,]+\.\d\d/g)||[]).forEach(function(x){v.push(parseFloat(x.replace(/,/g,'')))})});return v.length?Math.min.apply(null,v):0}
+function run(){if(!/^\/product\//.test(location.pathname))return;
+var r=D.querySelector('.product-detail-page input[type=radio][value=shipping]'),l=r&&r.closest('label'),t=l&&l.lastElementChild;if(!t||t.contains(r))return;
+var o=D.querySelector('.product-inventory__wrapper'),out=!!o&&/out of stock/i.test(o.textContent),a=t.querySelector('.'+C),b=t.querySelector('.'+C+'-days');
+if(r.disabled){if(a)a.remove();if(b)b.remove();return}
+if(!a||!b){if(a)a.remove();if(b)b.remove();a=D.createElement('span');a.className=C;b=D.createElement('span');b.className=C+'-days';b.textContent=DAYS;var n=t.firstChild;while(n&&!(n.nodeType===3&&n.nodeValue.trim()))n=n.nextSibling;t.insertBefore(a,n?n.nextSibling:t.firstChild);t.appendChild(b)}
+if(b.hidden!==out)b.hidden=out;var w=' '+(price()>=FREE?'is free':LOW);if(a.textContent!==w)a.textContent=w}
+var q;new MutationObserver(function(){if(!q){q=1;Promise.resolve().then(function(){q=0;run()})}}).observe(D.documentElement,{childList:true,subtree:true,characterData:true});run();
 })();
