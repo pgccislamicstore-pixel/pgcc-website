@@ -44,45 +44,8 @@ var s=document.createElement('style');s.textContent='.store-policy--margin-top .
 (function(){if(document.getElementById("pgnav"))return;var s=document.createElement("style");s.id="pgnav";s.textContent=".category__sidebar .sidebar-heading{font-size:13px!important;letter-spacing:.12em;text-transform:uppercase;color:#1F3A2E!important;font-weight:600!important;margin-bottom:10px!important}nav.sidebar__categories>ul{border:1px solid #e6e2d8;border-radius:12px;padding:6px 8px;background:#fbfaf6;margin:0;list-style:none}nav.sidebar__categories>ul>li{border-bottom:1px solid #ece8de;margin:0!important;padding:0!important;font-size:15px!important;line-height:1.35!important}nav.sidebar__categories>ul>li:last-child{border-bottom:0}nav.sidebar__categories>ul>li>a,nav.sidebar__categories>ul>li>span{display:block;padding:9px 10px;color:#222!important;text-decoration:none!important;font-weight:500}nav.sidebar__categories>ul>li>a:after{content:'\\203A';float:right;color:#aaa}nav.sidebar__categories>ul>li>span{color:#1F3A2E!important;font-weight:700}.category-sidebar--sub{margin:0 0 8px 8px;border-left:2px solid #C9A227;padding-left:6px}.category-sidebar--sub ul{list-style:none;padding:0!important;margin:0!important}.category-sidebar--sub li{border:0!important;font-size:13.5px!important;margin:0!important;padding:0!important}.category-sidebar--sub a,.category-sidebar--sub span{display:block;padding:6px 10px;color:#555!important;font-weight:400!important;text-decoration:none!important;border-radius:8px}.category-sidebar--sub span{background:#1F3A2E;color:#fff!important;font-weight:500!important}nav.sidebar__categories a:hover{background:#f1ede2;border-radius:8px}";document.head.appendChild(s)})();
 
 
-/* PGCC email sign-up pop-up (Brevo form). Computers only since 30 Dec 2026; phones get the small box in the next block. */
-!function(){var t="pgcc_signup_popup_seen";function e(){try{localStorage.setItem(t,String(Date.now()))}catch(t){}}(function(){try{var e=parseInt(localStorage.getItem(t)||"0",10);return e&&Date.now()-e<12096e5}catch(t){return!1}})()||/\/(checkout|cart)/i.test(location.pathname)||setTimeout((function(){if(window.innerWidth>=768&&!document.getElementById("pgcc-signup")){var t=document.createElement("div");t.id="pgcc-signup",t.setAttribute("role","dialog"),t.setAttribute("aria-label","Join our mailing list"),t.style.cssText="position:fixed;inset:0;z-index:99999;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:16px;",t.innerHTML='<div style="position:relative;width:100%;max-width:540px;background:#fff;border-top:6px solid #0F3D2E;box-shadow:0 10px 40px rgba(0,0,0,.3);"><button type="button" aria-label="Close" id="pgcc-signup-x" style="position:absolute;top:6px;right:10px;border:0;background:none;font-size:28px;line-height:1;cursor:pointer;color:#555;">&times;</button><iframe src="https://63082bf9.sibforms.com/serve/MUIFAJ9lzuKiVaNHS8KmwOW8Ed5KdUbAN2bflRDMkyHJB-lXQxtNRaSEE5SR5SOuVocxHhgq0qFnO7BiQUrm-iL2iQBqYnYdVH3Xm7dJOgVKdZC-CEQw6WiRFWdzouhLnw1ebzhGhwJYYXIpQT5O_EADeyRtEyKyH58ru00-ifg8TRXUBnYdDzqknCdArcrLYbPEg1Wv12uMHTHCAw==" title="Join our mailing list" style="display:block;width:100%;height:420px;border:0;"></iframe><p style="margin:0;padding:10px 24px 14px;font:13px/1.5 Arial,Helvetica,sans-serif;color:#444;text-align:center;">Your 5% code, WELCOME5, can\u2019t be used with other offers.</p></div>',t.addEventListener("click",(function(e){e.target===t&&n()})),document.body.appendChild(t),document.getElementById("pgcc-signup-x").addEventListener("click",n),document.addEventListener("keydown",(function t(e){"Escape"===e.key&&(n(),document.removeEventListener("keydown",t))})),e()}function n(){e(),t.remove()}}),8e3)}();
-
-/* PGCC small sign-up box on phones (30 Dec 2026): under 768px wide the sign-up is a small card at the bottom instead of a box over the whole screen. Same offer (WELCOME5), same Brevo form and list, same "seen" note (shown once every 14 days; never again after joining). Computers keep the pop-up above. Waits while the cart bar is up or someone is typing, and never shows on the cart. */
-(function(){if(window.__pgSmallSign)return;window.__pgSmallSign=1;
-var K='pgcc_signup_popup_seen',ID='pgcc-signup',D=document,box,
-U='https://63082bf9.sibforms.com/serve/MUIFAJ9lzuKiVaNHS8KmwOW8Ed5KdUbAN2bflRDMkyHJB-lXQxtNRaSEE5SR5SOuVocxHhgq0qFnO7BiQUrm-iL2iQBqYnYdVH3Xm7dJOgVKdZC-CEQw6WiRFWdzouhLnw1ebzhGhwJYYXIpQT5O_EADeyRtEyKyH58ru00-ifg8TRXUBnYdDzqknCdArcrLYbPEg1Wv12uMHTHCAw==?isAjax=1';
-function save(t){try{localStorage.setItem(K,String(t))}catch(e){}}
-function seen(){try{var t=parseInt(localStorage.getItem(K)||'0',10);return t&&Date.now()-t<14*864e5}catch(e){return false}}
-function phone(){return window.innerWidth<768}
-function cart(){return /\/(checkout|cart)/i.test(location.pathname)}
-if(!phone()||seen())return;
-window.__pgSignWait=1; /* the app banner waits for this box, so the two never sit on top of each other */
-var s=D.createElement('style');s.id='pgcc-sign-css';
-s.textContent='#'+ID+'.pgs{position:fixed;left:10px;right:10px;bottom:calc(var(--pgb,0px) + 10px);z-index:5;box-sizing:border-box;max-width:480px;margin:0 auto;padding:14px 16px 12px;background:#fbf8f1;color:#26312b;border:1px solid #d9c48f;border-top:4px solid #e9c46a;border-radius:14px;box-shadow:0 6px 24px rgba(0,0,0,.3);font-family:Poppins,Arial,Helvetica,sans-serif;text-align:left;opacity:0;transform:translateY(20px);transition:opacity .25s,transform .25s}'
-+'#'+ID+'.pgs.on{opacity:1;transform:none}#'+ID+'.pgs b{display:block;padding-right:34px;font-size:16px;line-height:22px;font-weight:700;color:#1f3a2e}#'+ID+'.pgs p{margin:2px 0 10px;font-size:13px;line-height:18px;color:#26312b}#'+ID+'.pgs form{display:flex;gap:8px;margin:0}'
-+'#'+ID+'.pgs input{flex:1;min-width:0;box-sizing:border-box;height:44px;padding:0 12px;border:1px solid #8a8f88;border-radius:9px;background:#fff;color:#000;font:16px/20px Poppins,Arial,sans-serif}#'+ID+'.pgs form button{flex:none;height:44px;padding:0 18px;border:0;border-radius:9px;background:#1f3a2e;color:#fff;font:700 15px/20px Poppins,Arial,sans-serif;cursor:pointer}#'+ID+'.pgs form button[disabled]{opacity:.7}'
-+'#'+ID+'.pgs small{display:block;margin-top:8px;font-size:12px;line-height:16px;color:#5a5445}#'+ID+'.pgs small.bad{color:#a3261d;font-weight:600}'
-+'#'+ID+'.pgs .x{position:absolute;top:2px;right:2px;width:44px;height:44px;padding:0;border:0;background:none;color:#4a4a42;font:26px/44px Arial,sans-serif;cursor:pointer}'
-+'@media (prefers-reduced-motion:reduce){#'+ID+'.pgs{transition:none}}';
-D.head.appendChild(s);
-function close(){save(Math.max(Date.now(),+(box&&box.t)||0));if(box)box.remove();box=null;window.__pgSignWait=0}
-function join(e){e.preventDefault();var i=box.querySelector('input'),b=box.querySelector('form button'),n=box.querySelector('small'),m=i.value.trim(),me=box;
-function say(t){n.textContent=t;n.className='bad';b.disabled=false;b.textContent='Join'}
-if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(m)){say('Please check your email address.');i.focus();return}
-b.disabled=true;b.textContent='Joining…';
-fetch(U,{method:'POST',body:new URLSearchParams({EMAIL:m,email_address_check:'',locale:'en'})}).then(function(r){return r.json().then(function(j){if(r.ok&&j&&j.success!==false){me.t=Date.now()+3650*864e5;save(me.t);
-me.querySelector('b').textContent='JazakAllahu khairan!';me.querySelector('p').textContent='Check your inbox for your 5% off code (WELCOME5).';me.querySelector('p').style.marginBottom='0';me.querySelector('form').remove();n.remove()}
-else say(j&&j.errors&&j.errors.EMAIL?'Please check your email address.':'Sorry, that didn’t work. Please try again.')})}).catch(function(){say('Sorry, that didn’t work. Please try again.')})}
-function open(){if(box||seen())return;var a=D.activeElement;
-if(!phone()){window.__pgSignWait=0;return}
-if(cart()||D.querySelector('#pgcc-cartbar.on')||(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))||D.hidden){setTimeout(open,3000);return}
-box=D.createElement('div');box.id=ID;box.className='pgs';box.setAttribute('role','region');box.setAttribute('aria-label','Join our mailing list');
-box.innerHTML='<button type="button" class="x" aria-label="Close">&times;</button><b>Get 5% off your first online order</b><p>Join our mailing list for offers, new arrivals and Ramadan &amp; Eid gift ideas.</p><form novalidate><input type="email" name="email" autocomplete="email" inputmode="email" placeholder="Your email" aria-label="Your email"><button type="submit">Join</button></form><small role="status">Code WELCOME5. Can’t be used with other offers.</small>';
-D.body.appendChild(box);box.querySelector('.x').addEventListener('click',close);box.querySelector('form').addEventListener('submit',join);save(Date.now());
-requestAnimationFrame(function(){requestAnimationFrame(function(){if(box)box.classList.add('on')})})}
-setTimeout(open,8000);
-(window.__pgEvery||setInterval)(function(){if(box&&cart())close()},500);
-})();
+/* PGCC email sign-up pop-up (Brevo form) */
+!function(){var t="pgcc_signup_popup_seen";function e(){try{localStorage.setItem(t,String(Date.now()))}catch(t){}}(function(){try{var e=parseInt(localStorage.getItem(t)||"0",10);return e&&Date.now()-e<12096e5}catch(t){return!1}})()||/\/(checkout|cart)/i.test(location.pathname)||setTimeout((function(){if(!document.getElementById("pgcc-signup")){var t=document.createElement("div");t.id="pgcc-signup",t.setAttribute("role","dialog"),t.setAttribute("aria-label","Join our mailing list"),t.style.cssText="position:fixed;inset:0;z-index:99999;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:16px;",t.innerHTML='<div style="position:relative;width:100%;max-width:540px;background:#fff;border-top:6px solid #0F3D2E;box-shadow:0 10px 40px rgba(0,0,0,.3);"><button type="button" aria-label="Close" id="pgcc-signup-x" style="position:absolute;top:6px;right:10px;border:0;background:none;font-size:28px;line-height:1;cursor:pointer;color:#555;">&times;</button><iframe src="https://63082bf9.sibforms.com/serve/MUIFAJ9lzuKiVaNHS8KmwOW8Ed5KdUbAN2bflRDMkyHJB-lXQxtNRaSEE5SR5SOuVocxHhgq0qFnO7BiQUrm-iL2iQBqYnYdVH3Xm7dJOgVKdZC-CEQw6WiRFWdzouhLnw1ebzhGhwJYYXIpQT5O_EADeyRtEyKyH58ru00-ifg8TRXUBnYdDzqknCdArcrLYbPEg1Wv12uMHTHCAw==" title="Join our mailing list" style="display:block;width:100%;height:420px;border:0;"></iframe><p style="margin:0;padding:10px 24px 14px;font:13px/1.5 Arial,Helvetica,sans-serif;color:#444;text-align:center;">Your 5% code, WELCOME5, can\u2019t be used with other offers.</p></div>',t.addEventListener("click",(function(e){e.target===t&&n()})),document.body.appendChild(t),document.getElementById("pgcc-signup-x").addEventListener("click",n),document.addEventListener("keydown",(function t(e){"Escape"===e.key&&(n(),document.removeEventListener("keydown",t))})),e()}function n(){e(),t.remove()}}),8e3)}();
 
 /* PGCC app banner (phones only): links to app.pgccislamicstore.com.au */
 (function () {
@@ -109,7 +72,7 @@ setTimeout(open,8000);
   function hide() { if (bar) { bar.classList.remove('show'); setTimeout(function () { bar && bar.remove(); }, 450); } }
   function show() {
     if (document.getElementById('pgcc-app')) return;
-    if (window.__pgSignWait || document.getElementById('pgcc-signup')) { setTimeout(show, 3000); return; }
+    if (document.getElementById('pgcc-signup')) { setTimeout(show, 3000); return; }
     var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
     bar = document.createElement('div');
     bar.id = 'pgcc-app';
@@ -144,8 +107,62 @@ setTimeout(open,8000);
 /* PGCC product photos on phones: hide green side strips and peeking photos */
 (function(){if(document.getElementById('pgcc-gallery-fix'))return;var s=document.createElement('style');s.id='pgcc-gallery-fix';s.textContent='@media (max-width:767px){.product-gallery .carousel__container{clip-path:inset(0 24px)}}';document.head.appendChild(s)})();
 
-/* PGCC no-jump homepage (Nov 2026, updated 12 Dec 2026). THE COPY THAT RUNS is the inline Tracking tools code 'PGCC no-jump homepage (inline)' (it runs earlier, in the head, and sets __pgccNoJump so this copy is skipped); keep both the same, inline max 2000 characters. Reserves the header and holds the 9 homepage embed boxes by their Square embed id (first 6 characters) with CSS from the first paint, so nothing shows at 300px and then grows (Bundle & save made Lighthouse CLS 0.16). Also keeps space for the empty section rows (main>*>*>div, by nth-of-type; pgcc inserts a section.pgx-br after row 3) until Square fills them: row 1 58px, embed rows = box height +64 (phones) or +96 (desktop); on a slow phone the product carousels used to appear first and then get pushed down (Lighthouse CLS 0.785, 12 Dec). A box is let go once pgcc has moved it into its shadow box (.pgu), or for embeds with scripts once Square's height stays the same 1.5 s; all let go after 25 s. Heights measured 12 Dec 2026 at 360/375/390/412/430px (interpolated) and 1280px (desktop >=1200px). If homepage embeds are added, removed or changed, update I, H and the desktop row in BOTH copies. */
-!function(){if(window.__pgccNoJump)return;window.__pgccNoJump=1;if(!/^\/(home)?\/?$/.test(location.pathname))return;var D=document,C=D.documentElement.classList,s=D.createElement("style");s.textContent="@media(max-width:480px){header{min-height:85px}}@media(min-width:1024px){header{min-height:199px}}main{min-height:100vh}.marquee{height:58px;overflow:hidden}";D.head.append(s);var sh=()=>{C.add("pg-fonts");clearInterval(fi)},fi=setInterval(()=>{try{var li=D.querySelector(".marquee li");if(li&&D.fonts.status=="loaded"&&D.fonts.check(getComputedStyle(li).fontWeight+" 16px Poppins"))setTimeout(sh,80)}catch{sh()}},100);setTimeout(sh,4500);var I="fbb560 7be252 d20b5a 3ec392 72dbcb be2373 8fa91e 3516ce a0ae2d".split(" "),O=[2,3,6,7,9,10,11,14,15],W=[360,375,390,412,430],H=[[211,450,449,368,325,831,413,1084,752],[211,450,435,344,305,838,422,1065,758],[211,410,422,344,305,844,430,1026,764],[211,410,422,344,305,828,442,1000,716],[211,414,422,344,305,788,452,986,723]],w=innerWidth,T,S="html.pgnj main>*>*>div",X=":not(:has(.w-block))";if(w<600){var j=0;while(j<3&&w>W[j+1])j++;var k=Math.max(0,Math.min(1,(w-W[j])/(W[j+1]-W[j])));T=H[j].map((a,i)=>a+(H[j+1][i]-a)*k+.5|0)}else if(w>=1200)T=[219,375,424,388,269,699,350,582,763];if(T){s.textContent+=S+":first-child"+X+"{min-height:58px}";T.forEach((h,i)=>s.textContent+=`html.pgnj [id^="${I[i]}"] .frame-container:not([data-pgok]){height:${h}px!important}${S}:nth-of-type(${O[i]})${X}{min-height:${h+(w<600?64:96)}px}`);C.add("pgnj")}var N=Date.now,z=N(),q={},iv=setInterval(()=>{for(var i=0;i<9;i++){var e=D.querySelector('[id^="'+I[i]+'"] .frame-container');if(!e||e.dataset.pgok)continue;if(e.querySelector(".pgu")){e.dataset.pgok=1;continue}var d=(e.querySelector("iframe")||0).contentDocument;if(d&&d.readyState=="complete"&&d.querySelector("script")){var h=e.style.height;if(h&&h!="300px"){if(q[i]!=h)q[i]=h,e.__s=N();else if(N()-e.__s>1500)e.dataset.pgok=1}}}if(N()-z>25e3){clearInterval(iv);C.remove("pgnj")}},100)}();
+/* PGCC no-jump homepage (30 Dec 2026). THE COPY THAT RUNS is the inline Tracking tools code 'PGCC no-jump homepage (inline)' (it runs earlier, in the head, and sets __pgccNoJump so this copy is skipped); keep both the same. The homepage is one Embed code box (id starts fbb560): its height is kept from the start, by screen width, until the PGCC homepage block has moved it into the page. Heights measured 30 Dec 2026. If the homepage gets a lot longer or shorter, measure again and change the numbers in BOTH copies. */
+!function(){if(window.__pgccNoJump)return;window.__pgccNoJump=1;var D=document,C=D.documentElement.classList,s=D.createElement("style"),w=innerWidth,h=w<344?3299:w<360?3205:w<400?3169:w<768?3135:w<1200?2650:2130,B='[id^="fbb560"]';C.add("pg-fonts");s.textContent=B+" .container{padding:0!important}@media(max-width:767px){header:has(+ main){min-height:143px!important}}@media(min-width:1024px){header:has(+ main){min-height:140px!important}}"+(/^\/(home)?\/?$/.test(location.pathname)?"main{min-height:100vh}main>*>*>div:first-child{min-height:"+h+"px}"+B+" .frame-container:not(:has(.pgh)),"+B+" .frame-container:not(:has(.pgh))>iframe{height:"+h+"px!important}":"");D.head.append(s)}();
+/* PGCC homepage (30 Dec 2026): the homepage is one Square "Embed code" box (#hm, no script in it). This block moves it into the page as soon as Square has built it, then fills in what changes: data-from / data-to = shown only between those times; .g[data-n] = the first n products in stock are shown, with live prices (the rest of the row are spares); data-set + data-off = a bundle's live price; data-s = today's adhan times for Doveton. Wording, products, deals and dates are edited in the Square box, not here. To test a date: ?hmnow=2027-01-05T12:00 */
+(function(){if(window.__pgccHome)return;window.__pgccHome=1;
+var D=document,A='https://cdn5.editmysite.com/app/store/api/v28/editor/users/138073723/sites/207812685654432512/products',TZ='Australia/Melbourne',P=null,asked=0,q=(location.search.match(/[?&]hmnow=([\dT:-]+)/)||[])[1];
+function now(){return q?Date.parse(q+(/T/.test(q)?'':'T12:00')+':00+11:00'):Date.now()}
+function each(r,s,f){[].forEach.call(r.querySelectorAll(s),f)}
+function home(){return /^\/(home)?\/?$/.test(location.pathname)}
+function hoist(){each(D,'main .frame-container>iframe',function(f){if(f.dataset.u)return;var d;try{d=f.contentDocument}catch(e){}
+if(!d||d.readyState==='loading'||!d.getElementById('hm'))return;f.dataset.u=1;var h=D.createElement('div'),r=h.attachShadow({mode:'open'}),c='';h.className='pgu pgh';each(d,'style',function(s){c+=s.textContent});
+r.innerHTML='<style>:host{display:block}'+c+'</style>'+d.getElementById('hm').outerHTML;each(r,'a[target=_top]',function(a){a.removeAttribute('target');if(a.host!==location.host){a.target='_blank';a.rel='noopener'}});f.before(h);f.style.display='none';fill(r)})}
+function dates(r){var n=now();each(r,'[data-from],[data-to]',function(e){var a=e.dataset.from,b=e.dataset.to,x=!!(a&&n<Date.parse(a)||b&&n>=Date.parse(b));if(e.hidden!==x)e.hidden=x})}
+function ok(x){var i=x&&x.inventory||{};return !!x&&!i.all_variations_sold_out&&!i.marked_sold_out_at_all_existing_locations&&!(x.badges&&x.badges.out_of_stock)&&x.fulfillable!==false}
+function $(v){v=Number(v);return '$'+(v%1?v.toFixed(2):v)}
+function prices(r){if(!P)return;each(r,'.g[data-n]',function(g){var n=+g.dataset.n,l=[].slice.call(g.children),s=l.filter(function(a){return ok(P[a.dataset.p])});if(s.length<n)l.forEach(function(a){if(s.length<n&&s.indexOf(a)<0)s.push(a)});s=s.slice(0,n);
+l.forEach(function(a){var x=P[a.dataset.p],h=s.indexOf(a)<0,t=!x?'':!ok(x)?'Sold out':(x.price.high!==x.price.low?'from ':'')+$(x.price.low),b=a.querySelector('b');if(a.hidden!==h)a.hidden=h;if(b.textContent!==t)b.textContent=t})});
+each(r,'[data-set]',function(e){var t=0,all=e.dataset.set.split(',').every(function(i){if(ok(P[i])){t+=Number(P[i].price.low);return 1}}),u=e.closest('.up'),w=u.nextElementSibling;u.hidden=!all;w.hidden=all;if(all){var h='<s>'+$(t)+'</s>'+$(Math.round(t*(100-e.dataset.off))/100);if(e.dataset.h!==h){e.dataset.h=h;e.innerHTML=h}}})}
+function ask(r){if(asked)return;asked=1;var i=[];each(r,'[data-p]',function(a){i.push(a.dataset.p)});each(r,'[data-set]',function(a){i=i.concat(a.dataset.set.split(','))});i=i.filter(function(x,k){return i.indexOf(x)===k});
+fetch(A+'?per_page='+i.length+'&ids[]='+i.join('&ids[]=')).then(function(x){return x.json()}).then(function(j){P={};j.data.forEach(function(x){P[x.id]=x});fill(r)}).catch(function(){if(asked<3)setTimeout(function(){var k=asked;asked=0;ask(r);asked=k+1},4000)})}
+/* adhan times, worked out in the page: Fajr 18, Isha 17, Asr shadow 2, Maghrib 1 minute after sunset, Doveton */
+function salah(d){var p=new Intl.DateTimeFormat('en-CA',{timeZone:TZ}).format(d).split('-').map(Number),R=Math.PI/180,la=-37.9935,ln=145.2366,t0=Date.UTC(p[0],p[1]-1,p[2]),o={};
+function sun(t){var n=t/864e5+2440587.5-2451545,g=(357.529+.98560028*n)*R,m=280.459+.98564736*n,L=(m+1.915*Math.sin(g)+.02*Math.sin(2*g))*R,e=(23.439-36e-8*n)*R,a=Math.atan2(Math.cos(e)*Math.sin(L),Math.cos(L))/R,q=((m-a)%360+540)%360-180;return [Math.asin(Math.sin(e)*Math.sin(L)),q*4]}
+function at(f,g){var t=t0+g*36e5,k=5;while(k--){var s=sun(t),noon=t0+(720-ln*4-s[1])*6e4;t=noon+f(s[0])}return t}
+function ang(a,sg){return function(d){var c=(-Math.sin(a*R)-Math.sin(la*R)*Math.sin(d))/(Math.cos(la*R)*Math.cos(d));return sg*Math.acos(Math.max(-1,Math.min(1,c)))/R*24e4}}
+function asr(d){var h=Math.atan(1/(2+Math.tan(Math.abs(la*R-d))));return ang(-h/R,1)(d)}
+[['Fajr',ang(18,-1),-6],['Dhuhr',function(){return 0},2],['Asr',asr,6],['Maghrib',ang(.833,1),9],['Isha',ang(17,1),11]].forEach(function(x){o[x[0]]=new Intl.DateTimeFormat('en-US',{timeZone:TZ,hour:'numeric',minute:'2-digit'}).format(new Date(Math.round(at(x[1],x[2])/6e4+(x[0]==='Maghrib'?1:0))*6e4)).replace(/\s?[AP]M/,'')});return o}
+window.__pgccSalah=salah;
+function times(r){var k=new Intl.DateTimeFormat('en-CA',{timeZone:TZ}).format(new Date(now()));if(r.__k===k)return;r.__k=k;var o=salah(new Date(now()));each(r,'[data-s]',function(b){b.textContent=o[b.dataset.s]||''})}
+function fill(r){dates(r);times(r);ask(r);prices(r)}
+function run(){if(!home())return;hoist();var h=D.querySelector('.pgh');if(!h)each(D,'main .pgu',function(x){if(x.shadowRoot.getElementById('hm')){x.classList.add('pgh');h=x}});if(h)fill(h.shadowRoot)}
+run();new MutationObserver(function(){if(home())hoist()}).observe(D.documentElement,{childList:true,subtree:true});(window.__pgEvery||setInterval)(run,150)})();
+
+/* PGCC computer header (30 Dec 2026): on computers (1024px and wider) the logo sits on the left with Square's own search box open beside it, a WhatsApp button and the cart, and the menu row is set closer together so Hijabs, Women, Men, Prayer and Gifts fit in front of "More". Once the page is scrolled, Square's small green bar shows as before. Phones have their own block ("open search box on phones"). The header space (140px) is kept from the start, so nothing jumps; the inline Tracking tools codes hold the same number. */
+(function(){if(window.__pgccHead)return;window.__pgccHead=1;var D=document,T='header .header__top:not(.header__sticky)',N='header .nav--desktop .nav__main',s=D.createElement('style');s.id='pgcc-head';
+s.textContent='.nav--desktop a[href*="/shop/barakah-deals/"].nav__link{background:#c9a227!important;color:#1f3a2e!important;font-weight:800!important;padding:5px 14px!important;border-radius:20px!important}@media(min-width:1024px){header:has(+ main){min-height:140px!important}'
++T+'{padding:14px 0 0!important;margin:0!important;align-items:center!important;flex-wrap:nowrap!important;gap:28px}'
++T+' .header__hamburger{display:none!important}'
++T+' .header__logo{flex:0 0 auto!important;width:auto!important;order:0}'+T+' .header__logo img{width:80px!important;height:80px!important;max-width:none!important;max-height:none!important}'
++T+' .search__wrap{position:static!important;visibility:visible!important;opacity:1!important;transform:none!important;order:1;flex:1 1 auto!important;width:auto!important;height:48px!important;padding:0!important;display:flex!important;justify-content:center!important;align-items:center}'
++T+' .search-bar__wrap{visibility:visible!important;opacity:1!important;transform:none!important;width:100%!important;max-width:700px!important;margin:0!important;flex:0 1 700px!important}'
++T+' .search-bar{width:100%!important;max-width:none!important}'+T+' .search-bar input:placeholder-shown~span:last-child{display:none!important}'
++T+' .search-bar__icon--close,'+T+' .header__search{display:none!important}'
++T+' .header__icons{order:2;flex:0 0 auto!important;width:auto!important;visibility:visible!important;opacity:1!important}'
++T+' .header__cart{visibility:visible!important;opacity:1!important;transform:none!important}'
++'.pgcc-wa{display:none;align-items:center;gap:8px;height:44px;padding:0 20px;margin-right:14px;border:1.5px solid #1f3a2e;border-radius:24px;font:600 14px/20px Poppins,Arial,sans-serif;color:#1f3a2e!important;text-decoration:none!important;white-space:nowrap}.pgcc-wa:hover{background:#1f3a2e;color:#fff!important}'
++T+' .pgcc-wa{display:inline-flex}'
++'header .header__top:not(.header__sticky)+.w-cell{margin:0!important;padding:8px 0 10px!important}'
++N+'>li{margin-left:0!important;margin-right:18px!important}'+T+'+.w-cell .nav__main{text-align:center;--s:766px}'+T+'+.w-cell .nav__main>li{margin-right:calc((min(100vw,1371px) - 75px - var(--s))/12 - 9px)!important}'
++N+' a.nav__link{font-size:14.5px!important}'+N+' a.nav__link[href*="/barakah-deals/"]{background:#c9a227!important;color:#1f3a2e!important;font-weight:800!important;padding:5px 14px!important;border-radius:20px!important}'
++'}@media(min-width:1024px) and (max-width:1279px){'+N+' a.nav__link{font-size:13px!important}'+T+'+.w-cell .nav__main{--s:694px}}@media(max-width:1023px){.pgcc-wa{display:none}}';
+D.head.appendChild(s);
+function run(){if(innerWidth<1024)return;D.querySelectorAll('header .search__wrap input').forEach(function(i){if(i.placeholder==='Search')i.placeholder='Search Qurans, books, gifts'});
+var c=D.querySelector('header .header__icons .icons');if(c&&!c.querySelector('.pgcc-wa')){var a=D.createElement('a');a.className='pgcc-wa';a.href='https://wa.me/61402301235';a.target='_blank';a.rel='noopener';a.textContent='WhatsApp us';c.insertBefore(a,c.firstChild)}}
+D.addEventListener('click',function(e){if(innerWidth<1024||!e.target.closest)return;var x=e.target.closest(T+' .search-bar input~span:last-child');if(!x)return;var i=x.parentNode.querySelector('input');if(!i)return;e.stopPropagation();e.preventDefault();Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set.call(i,'');i.dispatchEvent(new Event('input',{bubbles:true}));i.focus()},true);
+run();(window.__pgEvery||setInterval)(run,300)})();
+
 /* PGCC accessibility: readable text on dark sections, frame titles, pinch zoom (14 Nov 2026) */
 (function(){if(window.__pgccA11y)return;window.__pgccA11y=1;var D=document;
 function rgb(s){return (s.match(/[\d.]+/g)||[0,0,0]).map(Number)}
@@ -158,46 +175,6 @@ function run(){var m=D.querySelector('meta[name=viewport]');if(m&&/maximum-scale
 D.querySelectorAll('iframe').forEach(function(f){var d;try{d=f.contentDocument}catch(e){}if(!f.title){var h=d&&d.querySelector('h1,h2,h3');f.title=h?h.textContent.trim().slice(0,60):'PGCC Islamic Store'}if(d&&d.body&&f.offsetHeight)fix(d.body,f.contentWindow,secBg(f.parentElement))});
 D.querySelectorAll('.pgu').forEach(function(h){if(h.shadowRoot)fix(h.shadowRoot,window,secBg(h.parentElement))})}
 [0,1000,2000,3500,5000,7000,10000,14000,20000].forEach(function(d){setTimeout(run,d)})})();
-
-/* PGCC homepage extras (20 Nov 2026): moving gold sale banner (date-limited) above Shop by category, and a sliding "Brands we stock" strip after Barakah Deals. Inserted by a MutationObserver as soon as Square builds the page (before paint, so no jump). Change SALE to reuse the banner for Ramadan/Eid; it hides itself after the end date. */
-(function(){if(window.__pgccHomeX)return;window.__pgccHomeX=1;
-var p=location.pathname.replace(/\/+$/,'');if(p!==''&&p!=='/home')return;
-var SALE={start:'2026-11-27T00:00:00+11:00',end:'2026-12-01T00:00:00+11:00',title:'Blessed Friday Sale',dates:'27 to 30 November, in store and online',before:'Starts Friday 27 November',during:'On now, ends Monday night',btn:'See the deals',href:'/shop/blessed-friday-sale/PKB7PYMFXBPM2O37QNUNQLWH'};
-var BRANDS=['Darussalam','Kube Publishing','Hab Shifa','Al Haramain','Goodword','Learning Roots','Osmani Fragrances','Oh So Halal','Sweet Sunnah','IIPH','Ard Al Zaafaran','Lawung'];
-var now=Date.now(),showSale=now<Date.parse(SALE.end);
-var css='.pgx-ban{position:relative;margin:14px 0 6px;border-radius:14px;padding:30px 18px 28px;text-align:center;overflow:hidden;background:linear-gradient(120deg,#0f2a1f,#1f3a2e,#6b5320,#c9a24a,#1f3a2e,#0f2a1f);background-size:400% 400%;animation:pgxg 12s ease infinite;color:#fff;font-family:Poppins,system-ui,sans-serif}'
-+'.pgx-ban .k{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:#F3EBD8}'
-+'.pgx-ban h2{font-size:30px;line-height:1.15;margin:8px 0 6px;color:#fff;font-weight:600;text-shadow:0 2px 12px rgba(0,0,0,.4)}'
-+'.pgx-ban p{font-size:15px;margin:0;color:#F3EBD8}'
-+'.pgx-ban a{display:inline-block;margin-top:14px;background:#E9C46A;color:#1f3a2e;font-weight:600;font-size:15px;padding:10px 22px;border-radius:24px;text-decoration:none}'
-+'@keyframes pgxg{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}'
-+'.pgx-br{margin:18px 0;background:#16291f;border-top:1px solid rgba(233,196,106,.35);border-bottom:1px solid rgba(233,196,106,.35);padding:16px 0 18px;font-family:Poppins,system-ui,sans-serif}'
-+'.pgx-br h2{text-align:center;color:#E9C46A;font-size:12px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;margin:0 0 12px}'
-+'.pgx-mq{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}'
-+'.pgx-tr{display:flex;width:max-content;animation:pgxs 40s linear infinite}.pgx-mq:hover .pgx-tr{animation-play-state:paused}'
-+'.pgx-it{display:flex;align-items:center;gap:10px;padding:0 22px;white-space:nowrap;color:#F3EBD8;font-size:17px;font-weight:600}'
-+'.pgx-it i{width:6px;height:6px;transform:rotate(45deg);background:#E9C46A;opacity:.8;display:inline-block}'
-+'.pgx-it:nth-child(3n+2){font-style:italic;font-weight:500;font-family:Georgia,serif}'
-+'@keyframes pgxs{to{transform:translateX(-50%)}}'
-+'@media (min-width:768px){.pgx-ban{padding:38px 24px 34px}.pgx-ban h2{font-size:40px}.pgx-it{font-size:19px}}'
-+'@media (prefers-reduced-motion:reduce){.pgx-ban,.pgx-tr{animation:none}}';
-var st=document.createElement('style');st.id='pgcc-homex';st.textContent=css;(document.head||document.documentElement).appendChild(st);
-function ban(){var d=document.createElement('section');d.className='pgx-ban';d.setAttribute('aria-label',SALE.title);
- var k=now<Date.parse(SALE.start)?SALE.before:SALE.during;
- d.innerHTML='<div class="k"></div><h2></h2><p></p><a></a>';d.querySelector('.k').textContent=k;d.querySelector('h2').textContent=SALE.title;d.querySelector('p').textContent=SALE.dates;var a=d.querySelector('a');a.textContent=SALE.btn;a.href=SALE.href;return d}
-function strip(){var d=document.createElement('section');d.className='pgx-br';d.setAttribute('aria-label','Brands we stock');
- var one=BRANDS.map(function(b){return '<span class="pgx-it"><i></i>'+b+'</span>'}).join('');
- d.innerHTML='<h2>Brands we stock</h2><div class="pgx-mq"><div class="pgx-tr">'+one+'<span aria-hidden="true" style="display:contents">'+one+'</span></div></div>';return d}
-function place(){var cc=document.querySelectorAll('main .custom-code-container');if(cc.length<2)return false;
- var c0=cc[0].closest('.w-block-wrapper'),c1=cc[1].closest('.w-block-wrapper');if(!c0||!c1)return false;
- c0=c0.parentElement;c1=c1.parentElement;
- if(showSale&&!document.querySelector('.pgx-ban'))c0.parentElement.insertBefore(ban(),c0);
- if(!document.querySelector('.pgx-br'))c1.parentElement.insertBefore(strip(),c1.nextSibling);
- return true}
-if(!place()){var mo=new MutationObserver(function(){if(place())mo.disconnect()});mo.observe(document.documentElement,{childList:true,subtree:true});setTimeout(function(){mo.disconnect()},20000)}
-// if Square re-renders and drops them, put them back (first 15 s)
-var rk=0,ri=setInterval(function(){if((showSale&&!document.querySelector('.pgx-ban'))||!document.querySelector('.pgx-br'))place();if(++rk>30)clearInterval(ri)},500);
-})();
 
 /* PGCC white behind product pictures (27 Nov 2026): pictures with see-through backgrounds (e.g. Purityfic) showed black on dark backgrounds. */
 (function(){if(document.getElementById('pgcc-img-white'))return;var st=document.createElement('style');st.id='pgcc-img-white';st.textContent='.figure__image img,.carousel__image img,.product-gallery img{background:#fff}';(document.head||document.documentElement).appendChild(st)})();
@@ -318,24 +295,12 @@ chk();window.__pgEvery(chk,500)})();
   },true);
 })();
 
-/* PGCC January Deals 2027 (24 Dec 2026): switches by itself at 12 AM Melbourne time on 1 Jan 2027; does nothing before then. 1 to 31 Jan: slide 1 of the homepage slider becomes January Deals and "December Deals" (menu, category list, page title) reads "January Deals". From 1 Jan the two Hab Shifa packs leave Bundle & save (their discounts end 31 Dec). From 1 Feb the old slide is back and the name reads "Barakah Deals". Delete this block and home/jan27-*.webp once the slider, menu and Bundle & save boxes are updated in the Square Online editor. */
+/* PGCC January Deals 2027 (24 Dec 2026, shortened 30 Dec): from 12 AM Melbourne time on 1 Jan 2027 "December Deals" (category list, page title, menus) reads "January Deals", and from 1 Feb "Barakah Deals". The homepage's own deal card changes by its data-from / data-to dates in the homepage box. Delete this block once the category is renamed in Square. */
 (function(){if(window.__pgccJan)return;window.__pgccJan=1;
-var S=Date.parse('2027-01-01T00:00:00+11:00'),E=Date.parse('2027-02-01T00:00:00+11:00'),I='https://cdn.jsdelivr.net/gh/pgccislamicstore-pixel/pgcc-website@dc52474868072ce65ba11e6d1e7cb41d5bf3af37/home/jan27-',D=document;
+var S=Date.parse('2027-01-01T00:00:00+11:00'),E=Date.parse('2027-02-01T00:00:00+11:00'),D=document;
 if(Date.now()>E+2592e6)return;
-var CSS='.pgs .sl.jd{display:flex;align-items:center;gap:28px;padding:20px 62px;border:2px solid #D4AF37;border-radius:18px;background:linear-gradient(120deg,#14523D,#0B2C21);color:#fff;text-decoration:none}'
-+'.jd-t{flex:0 0 330px}.jd-b{display:inline-block;background:#C0342B;color:#fff;font-size:14px;font-weight:700;letter-spacing:.04em;padding:6px 12px;border-radius:5px}'
-+'.pgs .jd .jd-t h3{margin:10px 0 8px;font-size:42px;line-height:1.1;color:#F6DC8E}.pgs .jd .jd-t p{margin:0 0 16px;font-size:16px;line-height:1.4;color:#F3EBD8}'
-+'.jd-c{display:inline-block;background:#F2D98B;color:#17382B;font-weight:700;font-size:15px;padding:11px 25px;border-radius:22px}'
-+'.jd-g{flex:1 1 0;display:flex;gap:12px}.jd-g div{flex:1 1 0;text-align:center}.jd-g img{display:block;width:100%;height:auto;aspect-ratio:1}.jd-g b{display:block;margin-top:8px;font-size:20px;line-height:1.1;color:#F6DC8E}.jd-g i{display:block;margin-top:4px;font-style:normal;font-size:14px;line-height:1.25;color:#fff}'
-+'@media (max-width:767px){.pgs .sl.jd{display:block;padding:18px 16px}.pgs .jd .jd-t h3{font-size:31px;margin:8px 0 4px}.pgs .jd .jd-t p{font-size:14px;margin:0 0 12px}.jd-b{font-size:12px;padding:5px 10px}.jd-c{font-size:14px;padding:10px 22px}.jd-g{gap:8px;margin-top:18px}.jd-g b{font-size:15px;margin-top:5px}.jd-g i{font-size:12px;margin-top:2px}}';
-var T=[['zikr-ring','20','iQibla Zikr Rings'],['salah-mat','15','My Salah Mat'],['goodword-qurans','15','Goodword Qurans'],['ramadan-gifts','10','Selected Ramadan gifts']];
-function home(){return /^\/(home)?\/?$/.test(location.pathname)}
-function slide(){var f=D.querySelector('[id^="7be252a1"] .frame-container iframe'),d=f&&f.contentDocument,s=d&&d.querySelector('.sl.s1');if(!s||s.classList.contains('jd'))return;var h=s.querySelector('h3');if(!h||h.textContent.trim()!=='Barakah Deals')return;
-var c=d.createElement('style');c.textContent=CSS;d.head.appendChild(c);
-s.innerHTML='<div class="jd-t"><span class="jd-b">UP TO 20% OFF</span><h3>January Deals</h3><p>1 to 31 January, in store and online.<br>While stocks last.</p><span class="jd-c">Shop January deals</span></div><div class="jd-g">'+T.map(function(t){return '<div><img src="'+I+t[0]+'.webp" alt="'+t[2]+', '+t[1]+'% off"><b>'+t[1]+'% off</b><i>'+t[2]+'</i></div>'}).join('')+'</div>';s.classList.add('jd')}
-function packs(){var u=D.querySelector('[id^="d20b5aa1"] .pgu'),r=u&&u.shadowRoot;if(!r)return;var n=0,w;r.querySelectorAll('.cd').forEach(function(c){var h=c.querySelector('h3');if(h&&/^(Daily Wellness Duo|Family Pack)$/.test(h.textContent.trim()))c.style.display='none';else{n++;w=c}});if(n===1&&w.parentNode.style.gridTemplateColumns!=='minmax(0px, 460px)'){w.parentNode.style.gridTemplateColumns='minmax(0,460px)';w.parentNode.style.justifyContent='center'}}
 function names(to){if(D.title.indexOf('December Deals')>-1)D.title=D.title.replace('December Deals',to);if(!D.body)return;var w=D.createTreeWalker(D.body,4),t;while(t=w.nextNode())if(t.data.trim()==='December Deals')t.data=t.data.replace('December Deals',to)}
-function run(){var n=Date.now();if(n<S)return;names(n<E?'January Deals':'Barakah Deals');if(home()){packs();if(n<E)slide()}}
+function run(){var n=Date.now();if(n<S)return;names(n<E?'January Deals':'Barakah Deals')}
 var k=0,q=setInterval(function(){try{run()}catch(e){}if(++k>150)clearInterval(q)},100);
 (window.__pgEvery||setInterval)(run,1000);
 })();
@@ -731,59 +696,4 @@ if(mixed(c.id)&&c.id===d.id&&f.name!=='category'&&done[p.id]!==2){ok=false;
 if(!done[p.id]){done[p.id]=1;better(p,(p.categoryIds||[]).filter(function(x){return /^[A-Z0-9]{24}$/.test(x)&&!mixed(x)})).then(function(b){if(b&&mixed(b.id))b=0;done[p.id]=b?0:2;var n=detail();if(b&&n&&n.product.id===p.id&&t.category===c)t.setCategory(b);run()})}}}
 if(H.classList.contains(OK)!==ok)H.classList.toggle(OK,ok)}
 run();(window.__pgEvery||setInterval)(run,300);
-})();
-/* PGCC cart bar on phones (30 Dec 2026): after something goes in the cart, a small bar above Add to Cart says so, with a "View cart" button and how much more is needed for free shipping (the same sum as the cart, see 'PGCC cart shipping'). Pickup carts show the number of items instead. Steps aside while the menu or a pop-up is open. Stays until it is closed or the customer goes to another page. Under 768px wide only: computers have Square's own small cart. Where Square shows its own "View order" bar, ours leaves its button out. If free shipping changes, update FREE here too. Also keeps --pgb (the height of Square's own bottom bar), which the small sign-up box uses. */
-(function(){if(window.__pgCartBar)return;window.__pgCartBar=1;
-var FREE=250,ID='pgcc-cartbar',D=document,bar,v,was=null,tap=0,path='',due=0;
-var s=D.createElement('style');s.id='pgcc-cartbar-css';
-s.textContent='#'+ID+'{position:fixed;left:10px;right:10px;bottom:calc(var(--pgb,0px) + 10px);z-index:5;box-sizing:border-box;max-width:480px;margin:0 auto;padding:10px 4px 10px 14px;display:flex;align-items:center;gap:8px;background:#fbf8f1;color:#26312b;border:1px solid #d9c48f;border-radius:14px;box-shadow:0 6px 24px rgba(0,0,0,.3);font-family:Poppins,Arial,Helvetica,sans-serif;text-align:left;opacity:0;visibility:hidden;transform:translateY(20px);transition:opacity .25s,transform .25s,visibility .25s}'
-+'#'+ID+'.on{opacity:1;visibility:visible;transform:none}#'+ID+' div{flex:1;min-width:0}#'+ID+' b{display:block;font-size:14px;line-height:19px;font-weight:700;color:#1f3a2e}#'+ID+' span{display:block;font-size:13px;line-height:17px;color:#26312b}#'+ID+' span:empty{display:none}'
-+'#'+ID+' a{flex:none;box-sizing:border-box;height:44px;padding:0 15px;border-radius:9px;background:#1f3a2e;color:#fff!important;font-size:14px;font-weight:700;line-height:44px;text-decoration:none;white-space:nowrap}#'+ID+' button{flex:none;width:36px;height:44px;padding:0;border:0;background:none;color:#4a4a42;font:26px/44px Arial,sans-serif;cursor:pointer}'
-+'#'+ID+'.own a{display:none}body:is([style*="overflow: hidden"],.pgcc-dlg) :is(#'+ID+',#pgcc-signup.pgs){visibility:hidden!important}@media (max-width:767px){body:has(#'+ID+'.on) #pgcc-app{display:none}body #pgcc-btt.on{bottom:calc(var(--pgb,0px) + var(--pgc,0px) + 20px)}body:has(#pgcc-app.show) #pgcc-btt.on{bottom:max(110px,calc(var(--pgb,0px) + var(--pgc,0px) + 20px))}}@media (min-width:768px){#'+ID+'{display:none}}@media (prefers-reduced-motion:reduce){#'+ID+'{transition:none}}';
-(D.head||D.documentElement).appendChild(s);
-function phone(){return window.innerWidth<768}
-function off(){return !phone()||/\/(checkout|cart)/i.test(location.pathname)}
-function state(){return v.$store.state.shoppingCart}
-function items(){var m=state().cartModel;return (m&&m.order&&m.order.items)||[]}
-function count(){var o={};items().forEach(function(i){if(i&&i.uid)o[i.uid]=Number(i.quantity)||0});return o}
-function money(n){return '$'+n.toFixed(2).replace(/\.00$/,'')}
-/* the second line, or nothing when it can't be sure */
-function note(){try{var I=items(),o=state().cartModel.order,c=v.$pinia._s.get('miniCart').order,n=0;I.forEach(function(i){n+=Number(i.quantity)||0});
-var all=n+(n===1?' item':' items')+' in total';
-if(v.$store.getters['shoppingCart/cartModelFulfillment']!=='shipping'||I.some(function(i){var f=i.fulfillment_options||[];return f.length&&f.indexOf('shipping')<0}))return all;
-/* Square's order_subtotal already has the discounts taken off; now and then a coupon reaches it late, so the lower of Square's two totals is used */
-var net=parseFloat(o.order_subtotal),mt=c&&c.total_money?c.total_money.amount/100:0,cut=c&&c.total_discount_money?c.total_discount_money.amount/100:0;
-if(!(net>0))return all;if(mt>0&&mt<net)net=mt;
-if(net>=FREE)return 'You get free standard shipping';
-if(net+cut>=FREE)return all;
-return 'Spend '+money(FREE-net)+' more for free shipping'}catch(e){return ''}}
-function hide(){if(bar)bar.classList.remove('on')}
-function paint(){if(!bar||!bar.classList.contains('on'))return;if(!items().length||off()||location.pathname!==path){hide();return}
-var e=bar.querySelector('span'),t=note();if(e.textContent!==t)e.textContent=t}
-function show(){if(off()||!items().length)return;var g=D.getElementById('pgcc-signup');
-if(g&&g.classList.contains('pgs')){var x=g.querySelector('.x');if(x)x.click()}
-if(!bar){bar=D.createElement('div');bar.id=ID;bar.setAttribute('role','region');bar.setAttribute('aria-label','Your cart');
-bar.innerHTML='<div role="status"><b></b><span></span></div><a href="/s/cart">View cart</a><button type="button" aria-label="Close">&times;</button>';
-bar.querySelector('button').addEventListener('click',hide);
-bar.querySelector('a').addEventListener('click',function(e){if(e.metaKey||e.ctrlKey||e.shiftKey||e.button)return;try{var r=v.$router;if(!r)return;r.push('/s/cart',function(){},function(){});e.preventDefault()}catch(x){}hide()});
-D.body.appendChild(bar)}
-path=location.pathname;bar.querySelector('b').textContent='Added to your cart';bar.querySelector('span').textContent=note();low();
-requestAnimationFrame(function(){requestAnimationFrame(function(){bar.classList.add('on');low()})})}
-/* an item is new, or there is more of it than before */
-function check(){if(!state().isCartReady)return;var now=count(),k,up=false;
-if(was)for(k in now)if(now[k]>(was[k]||0))up=true;
-if(!was&&tap&&Date.now()-tap<20000&&items().length)up=true;
-was=now;if(up){clearTimeout(due);due=setTimeout(show,500)}else paint()}
-/* how much of the bottom Square's own bar takes up */
-function low(){var h=0,own=false,a=D.getElementById('app');if(phone()&&a)[].forEach.call(a.children,function(e){var c=getComputedStyle(e),r;if(c.position!=='fixed'||c.display==='none'||c.visibility==='hidden')return;r=e.getBoundingClientRect();
-if(r.height<20||r.height>220||r.width<innerWidth*.6||r.bottom<innerHeight-30||r.top>=innerHeight)return;var t=r.top;[].forEach.call(e.querySelectorAll('button'),function(b,i){var q=b.getBoundingClientRect();if(q.height>20&&/view order/i.test(b.textContent))own=true;if(q.height>20)t=t===r.top?q.top:Math.min(t,q.top)});h=Math.max(h,innerHeight-t)});
-if(bar)bar.classList.toggle('own',own);
-if(D.body)D.body.classList.toggle('pgcc-dlg',phone()&&[].some.call(D.querySelectorAll('[role=dialog]'),function(e){var r=e.getBoundingClientRect();return e.id.indexOf('pgcc')<0&&r.width>innerWidth*.6&&r.height>200&&r.left<innerWidth*.5&&r.right>innerWidth*.5&&r.top<innerHeight*.8&&getComputedStyle(e).visibility!=='hidden'}));
-var z=D.documentElement.style,x=Math.round(h)+'px',y=(bar&&bar.classList.contains('on')?bar.offsetHeight+10:0)+'px';
-if(z.getPropertyValue('--pgb')!==x)z.setProperty('--pgb',x);if(z.getPropertyValue('--pgc')!==y)z.setProperty('--pgc',y)}
-D.addEventListener('click',function(e){var b=e.target&&e.target.closest&&e.target.closest('button');if(b&&/add to cart/i.test(b.textContent))tap=Date.now()},true);
-function sig(){try{var c=v.$pinia._s.get('miniCart').order;return [state().isCartReady,JSON.stringify(count()),state().cartModel&&state().cartModel.order&&state().cartModel.order.order_subtotal,c&&c.total_discount_money&&c.total_discount_money.amount,c&&c.total_money&&c.total_money.amount,v.$store.getters['shoppingCart/cartModelFulfillment']].join('|')}catch(e){return ''}}
-function start(){if(v)return;var a=D.querySelector('#app'),x=a&&a.__vue__;if(!x||!x.$store||!x.$store.state.shoppingCart||!x.$pinia||!x.$pinia._s.get('miniCart'))return;v=x;v.$store.watch(sig,function(){try{check()}catch(e){}},{immediate:true})}
-(window.__pgEvery||setInterval)(function(){start();if(phone()){low();if(v)paint()}},400);
-window.addEventListener('resize',function(){low()});
 })();
