@@ -423,7 +423,11 @@ s.textContent='.'+C+'{margin-top:20px}.'+C+' button{display:block;box-sizing:bor
 function sq(){try{var a=D.querySelector('#app'),v=a&&a.__vue__,f=v&&v.$pinia&&v.$pinia._s.get('site/fulfillment'),m=v&&v.$store&&v.$store.state.shoppingCart.cartModel;
 return f&&typeof f.updateFulfillmentSelection=='function'&&m&&m.order?{f:f,v:v,m:m}:null}catch(e){return null}}
 function mode(q){return q.v.$store.getters['shoppingCart/cartModelFulfillment']}
-function can(q){var i=q.m.order.items||[];return mode(q)==='pickup'&&!!q.m.shipping_store_location_id&&i.length>0&&i.every(function(x){return(x.fulfillment_options||[]).indexOf('shipping')>-1})}
+/* Square keeps removed items in its cart model until the page reloads, so only count the items the cart still shows (by uid). */
+function left(q){var i=q.m.order.items||[],e=D.querySelector('.cart-items'),L=e&&e.__vue__&&e.__vue__.items;
+if(!Array.isArray(L)||!L.length||!L.every(function(x){return x&&x.uid}))return i;
+var r=L.map(function(x){return i.filter(function(y){return y.uid===x.uid})[0]});return r.every(Boolean)?r:i}
+function can(q){var i=left(q);return mode(q)==='pickup'&&!!q.m.shipping_store_location_id&&i.length>0&&i.every(function(x){return(x.fulfillment_options||[]).indexOf('shipping')>-1})}
 function paint(w){var b=w.firstChild,p=w.lastChild,t=busy?'Changing to shipping...':'Change to shipping';
 if(b.textContent!==t)b.textContent=t;if(b.disabled!==busy)b.disabled=busy;if(p.textContent!==msg)p.textContent=msg}
 function go(){var q=sq();if(busy||!q||!can(q))return;busy=true;msg='';run();
