@@ -15,13 +15,13 @@ l.forEach(function(a){var x=P[a.dataset.p],h=s.indexOf(a)<0,t=!x?'':!ok(x)?'Sold
 each(r,'[data-set]',function(e){var t=0,all=e.dataset.set.split(',').every(function(i){if(ok(P[i])){t+=Number(P[i].price.low);return 1}}),u=e.closest('.up'),w=u.nextElementSibling;u.hidden=!all;w.hidden=all;if(all){var h='<s>'+$(t)+'</s>'+$(Math.round(t*(100-e.dataset.off))/100);if(e.dataset.h!==h){e.dataset.h=h;e.innerHTML=h}}})}
 function ask(r){if(asked)return;asked=1;var i=[];each(r,'[data-p]',function(a){i.push(a.dataset.p)});each(r,'[data-set]',function(a){i=i.concat(a.dataset.set.split(','))});i=i.filter(function(x,k){return i.indexOf(x)===k});
 fetch(A+'?per_page='+i.length+'&ids[]='+i.join('&ids[]=')).then(function(x){return x.json()}).then(function(j){P={};j.data.forEach(function(x){P[x.id]=x});fill(r)}).catch(function(){if(asked<3)setTimeout(function(){var k=asked;asked=0;ask(r);asked=k+1},4000)})}
-/* adhan times, worked out in the page: Fajr 18, Isha 17, Asr shadow 2, Doveton */
+/* adhan times, worked out in the page: Fajr 18, Isha 17, Asr shadow 2, Maghrib 1 minute after sunset, Doveton */
 function salah(d){var p=new Intl.DateTimeFormat('en-CA',{timeZone:TZ}).format(d).split('-').map(Number),R=Math.PI/180,la=-37.9935,ln=145.2366,t0=Date.UTC(p[0],p[1]-1,p[2]),o={};
 function sun(t){var n=t/864e5+2440587.5-2451545,g=(357.529+.98560028*n)*R,m=280.459+.98564736*n,L=(m+1.915*Math.sin(g)+.02*Math.sin(2*g))*R,e=(23.439-36e-8*n)*R,a=Math.atan2(Math.cos(e)*Math.sin(L),Math.cos(L))/R,q=((m-a)%360+540)%360-180;return [Math.asin(Math.sin(e)*Math.sin(L)),q*4]}
 function at(f,g){var t=t0+g*36e5,k=5;while(k--){var s=sun(t),noon=t0+(720-ln*4-s[1])*6e4;t=noon+f(s[0])}return t}
 function ang(a,sg){return function(d){var c=(-Math.sin(a*R)-Math.sin(la*R)*Math.sin(d))/(Math.cos(la*R)*Math.cos(d));return sg*Math.acos(Math.max(-1,Math.min(1,c)))/R*24e4}}
 function asr(d){var h=Math.atan(1/(2+Math.tan(Math.abs(la*R-d))));return ang(-h/R,1)(d)}
-[['Fajr',ang(18,-1),-6],['Dhuhr',function(){return 0},2],['Asr',asr,6],['Maghrib',ang(.833,1),9],['Isha',ang(17,1),11]].forEach(function(x){o[x[0]]=new Intl.DateTimeFormat('en-US',{timeZone:TZ,hour:'numeric',minute:'2-digit'}).format(new Date(Math.round(at(x[1],x[2])/6e4)*6e4)).replace(/\s?[AP]M/,'')});return o}
+[['Fajr',ang(18,-1),-6],['Dhuhr',function(){return 0},2],['Asr',asr,6],['Maghrib',ang(.833,1),9],['Isha',ang(17,1),11]].forEach(function(x){o[x[0]]=new Intl.DateTimeFormat('en-US',{timeZone:TZ,hour:'numeric',minute:'2-digit'}).format(new Date(Math.round(at(x[1],x[2])/6e4+(x[0]==='Maghrib'?1:0))*6e4)).replace(/\s?[AP]M/,'')});return o}
 window.__pgccSalah=salah;
 function times(r){var k=new Intl.DateTimeFormat('en-CA',{timeZone:TZ}).format(new Date(now()));if(r.__k===k)return;r.__k=k;var o=salah(new Date(now()));each(r,'[data-s]',function(b){b.textContent=o[b.dataset.s]||''})}
 function fill(r){dates(r);times(r);ask(r);prices(r)}
