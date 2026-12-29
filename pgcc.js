@@ -604,3 +604,62 @@ var go=function(){choose(p,r).then(function(L){if(!box.isConnected||box.pid!==p.
 if(!window.IntersectionObserver)return go();var io=new IntersectionObserver(function(n){if(n.some(function(z){return z.isIntersecting})){io.disconnect();go()}},{rootMargin:'700px 0px'});io.observe(box)}
 run();(window.__pgEvery||setInterval)(run,300);
 })();
+/* PGCC colour circles (Dec 2026): on hijab and hijab cap pages, a row of round swatches under the price, one for each other colour of the same style that is in stock. Colours, stock, photos and links are read live from Square's own product list, so new colours show up and sold-out ones leave by themselves. A swatch is a small round piece of that colour's own photo. Works from the product name: "Style – Colour, size". STYLES = [Square category id, how the name starts, rows of space to hold, which part of the photo to show: across, down, zoom]. Not for products whose colours are options on one page (girls' slip-ons), or that have only one colour. */
+(function(){if(window.__pgCols)return;window.__pgCols=1;
+var D=document,C='pgcc-cols',A='https://cdn5.editmysite.com/app/store/api/v28/editor/users/138073723/sites/207812685654432512/products',CAP='NXOOPIWGSWVD4ZL3CAEZ6EII',
+STYLES=[
+['RKYZ7YFLDIN53TKSXNSHKA6P',/^Jersey Hijab –/,2,'50% 82%/520%'],
+['3TYICIR4M7H537WJGPC75VLF',/^Modal Hijab –/,2,'50% 78%/520%'],
+['7QSAML5SM3RCAGE3WBTLU2W2',/^Pleated Hijab –/,2,'46% 76%/560%'],
+['VGKCLCYKMKCWNZHSJLBFQ6VM',/^Shimmer Hijab –/,2,'50% 72%/520%'],
+['FWWVTLDVEN2OE5WVGTJX24T4',/^Instant Two Loop Pinless Hijab –/,2,'56% 71%/580%'],
+['GKERJE3UXAILE3RG3CZ7A2IN',/^Keffiyeh Print Chiffon Hijab –/,1,'50% 6%/260%'],
+['GHBED77GFSH6BBGXQSZNCIT3',/^Ultra Sports Hijab –/,1,'50% 62%/620%'],
+[CAP,/^Tube Hijab Cap –/,2,'56% 22%/620%'],
+[CAP,/^Criss Cross Tube Hijab Cap –/,2,'50% 16%/620%']],
+/* colour families in the order they are shown; a name that fits none goes last */
+FAM=[/black/,/charcoal|grey|gray|silver|platinum/,/white|ivory/,/cream|beige|almond|wheat|nude|latte|apricot|sand/,/brown|camel|tan\b|coffee|mocha|chocolate|walnut|caramel(?! gold)/,/gold|mustard|yellow/,/orange|rust|terracotta/,/\bred|maroon|burgundy|crimson/,/raspberry|pink|rose|peach|magenta/,/purple|lavender|mauve|plum|lilac/,/teal|turquoise/,/blue|navy|denim/,/green|olive|khaki/],
+css=D.createElement('style');css.id='pgcc-cols-css';
+css.textContent='.'+C+'{box-sizing:border-box;width:100%;--c:44px;margin:0;color:#fff}'
++'.'+C+' p{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:0 0 4px!important;height:24px;font-size:15px!important;line-height:24px!important;color:#fff!important}.'+C+' p b{font-weight:700}.'+C+' p>span:first-child{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.'+C+' p>span+span{flex:none;font-size:13px;color:#e9c46a}'
++'.'+C+' ul{display:grid;grid-template-columns:repeat(auto-fill,var(--c));justify-content:space-between;list-style:none;margin:0 -5px;padding:0;min-height:calc(var(--r)*var(--c))}.'+C+' li{margin:0;height:var(--c)}'
++'.'+C+' li>*{display:block;box-sizing:border-box;width:var(--c);height:var(--c);padding:5px;border:0;margin:0;background:none;border-radius:50%;cursor:pointer;-webkit-tap-highlight-color:transparent}'
++'.'+C+' i{display:block;box-sizing:border-box;width:100%;height:100%;border-radius:50%;background-color:#33503f;background-repeat:no-repeat;box-shadow:0 0 0 1.5px rgba(255,255,255,.6)}'
++'.'+C+' a:hover i{box-shadow:0 0 0 2px #fff}.'+C+' [aria-current] i{box-shadow:0 0 0 2px #1f3a2e,0 0 0 4.5px #e9c46a!important}'
++'.'+C+' li>:focus-visible{outline:2px solid #fff;outline-offset:-1px}'
++'.'+C+' button i{background:none;font-family:inherit;font-size:13px;font-weight:700;font-style:normal;line-height:34px;color:#fff;text-align:center}'
++'@media(min-width:841px){.'+C+'{--c:43px}}';
+(D.head||D.documentElement).appendChild(css);
+function up(e,ok){while(e&&!e.__vue__)e=e.parentElement;for(var v=e&&e.__vue__;v;v=v.$parent)if(ok(v))return v}
+function product(){var f=/^\/product\//.test(location.pathname)&&D.querySelector('.product-detail-page form.product-meta'),v=f&&up(f,function(v){return v.$options.name==='ProductDetail'&&v.product&&v.product.id});return v&&v.product}
+function sold(p){var i=p.inventory||{};return !!(i.all_variations_sold_out||i.marked_sold_out_at_all_existing_locations||(p.badges&&p.badges.out_of_stock))||p.fulfillable===false}
+function style(p){return STYLES.filter(function(s){return (p.categoryIds||[]).indexOf(s[0])>-1&&s[1].test(p.name)})[0]}
+/* "Jersey Hijab – Light Grey, 85 × 185 cm" -> colour "Light Grey", size "85x185cm" */
+function parts(n){var t=n.slice(n.indexOf(' – ')+3).split(',');return {colour:t[0].trim(),size:t.slice(1).join(',').toLowerCase().replace(/×/g,'x').replace(/\s/g,'')}}
+function rank(c){c=c.toLowerCase();var f=-1;FAM.forEach(function(r,i){if(f<0&&r.test(c))f=i});return (f<0?99:f)*10+(/dark|navy|deep|charcoal|forest|army/.test(c)?7:/light|blush|mint|sky|off/.test(c)?2:5)}
+var J={};function list(cat){return J[cat]||(J[cat]=fetch(A+'?page=1&per_page=200&in_stock=1&categories[]='+cat).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){return j.data||[]}).catch(function(e){delete J[cat];throw e}))}
+/* every in-stock colour in the same style and size, plus the one on this page */
+function colours(p,s,all){var me=parts(p.name),seen={},o=[];[p].concat(all).forEach(function(x){if(x.id!==p.id&&(sold(x)||!s[1].test(x.name)))return;var q=parts(x.name),k=q.colour.toLowerCase();if(q.size!==me.size||seen[k]||!x.site_link&&x.id!==p.id)return;var t=x.thumbnail&&x.thumbnail.data;if(!t){t=all.filter(function(y){return y.id===x.id&&y.thumbnail})[0];t=t&&t.thumbnail.data}
+if(!t&&x.id!==p.id)return;seen[k]=1;o.push({id:x.id,name:q.colour,href:x.site_link?'/'+x.site_link:location.pathname,img:t?(t.absolute_urls||{})['160']||t.absolute_url:mine(p)})});
+return o.sort(function(a,b){return rank(a.name)-rank(b.name)||(a.name<b.name?-1:1)})}
+function mine(p){var i=D.querySelector('.product-gallery img');return i?i.currentSrc||i.src:''}
+function el(t,x){var n=D.createElement(t);if(x!=null)n.textContent=x;return n}
+var open='';
+function go(e){if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button)return;var r=D.querySelector('#app');r=r&&r.__vue__&&r.__vue__.$router;if(!r)return;e.preventDefault();var h=this.getAttribute('href');if(h!==location.pathname)r.push(h)}
+function fill(box,p,s,L){var u=box.querySelector('ul'),nm=box.querySelector('p b'),w=Math.max(1,getComputedStyle(u).gridTemplateColumns.split(' ').length),max=w*s[2],cur=L.filter(function(x){return x.id===p.id})[0];
+box.querySelector('p span+span').textContent=L.length+' colours';
+var show=L;if(open!==String(s[1])&&L.length>max){show=L.slice(0,max-1);if(show.indexOf(cur)<0)show=show.slice(0,-1).concat(cur)}
+u.textContent='';nm.textContent=cur.name;u.style.setProperty('--r',Math.ceil(Math.min(L.length,open===String(s[1])?1e3:max)/w));
+show.forEach(function(x){var li=el('li'),a=el('a'),i=el('i');a.href=x.href;a.title=x.name;a.setAttribute('aria-label',x.name);if(x===cur)a.setAttribute('aria-current','true');i.style.background='#33503f url("'+x.img+'") '+s[3]+' no-repeat';a.appendChild(i);
+a.addEventListener('click',go);['mouseenter','focus'].forEach(function(n){a.addEventListener(n,function(){nm.textContent=x.name})});['mouseleave','blur'].forEach(function(n){a.addEventListener(n,function(){nm.textContent=cur.name})});li.appendChild(a);u.appendChild(li)});
+if(show!==L){var li=el('li'),b=el('button'),n=L.length-show.length;b.type='button';b.setAttribute('aria-label','Show '+n+' more colours');b.appendChild(el('i','+'+n));b.addEventListener('click',function(){open=String(s[1]);fill(box,p,s,L);var f=L.filter(function(x){return show.indexOf(x)<0})[0],a=u.children[L.indexOf(f)];if(a)a.firstChild.focus({preventScroll:true})});li.appendChild(b);u.appendChild(li)}}
+var none='';
+function run(){var box=D.querySelector('.'+C),p=product(),s=p&&style(p),h=s&&D.querySelector('.product-detail-page form.product-meta>section:first-of-type'),at=h&&h.firstElementChild;
+if(box&&(!at||box.pid!==p.id)){if(at&&box.st===s){/* same style, new colour: keep the row, so nothing moves */box.pid=p.id;box.querySelector('p b').textContent=parts(p.name).colour}else{box.remove();box=null}}
+if(!at||none===p.id)return;
+if(box&&box.previousElementSibling!==at)at.insertAdjacentElement('afterend',box);
+if(box&&box.done===p.id)return;
+if(!box){box=el('div');box.className=C;box.pid=p.id;box.st=s;box.setAttribute('role','group');box.setAttribute('aria-label','Colours');var t=el('p'),a=el('span','Colour: ');a.appendChild(el('b',parts(p.name).colour));t.appendChild(a);t.appendChild(el('span'));box.appendChild(t);var u=el('ul');u.style.setProperty('--r',s[2]);box.appendChild(u);at.insertAdjacentElement('afterend',box)}
+box.done=p.id;list(s[0]).then(function(all){if(!box.isConnected||box.pid!==p.id)return;var L=colours(p,s,all);if(L.length<2){none=p.id;box.remove();return}fill(box,p,s,L)}).catch(function(){none=p.id;box.remove()})}
+run();(window.__pgEvery||setInterval)(run,300);
+})();
