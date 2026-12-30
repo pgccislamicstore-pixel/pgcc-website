@@ -789,3 +789,14 @@ function start(){if(v)return;var a=D.querySelector('#app'),x=a&&a.__vue__;if(!x|
 (window.__pgEvery||setInterval)(function(){start();if(phone()){low();if(v)paint()}},400);
 window.addEventListener('resize',function(){low()});
 })();
+/* PGCC whole photos on phones (Dec 2026): product pages under 840px only, computers unchanged. 1) Square's photo box is taller than wide and "fills" it, so the sides were cut; here the box is square and the whole photo shows. Products with ONE photo were cut by our own 'pgcc-gallery-fix' clip; they get a 24px margin instead. 2) Keeps the photo's place (photo + dots) and, on the first load, the product's place, so the page doesn't jump while it loads. */
+(function(){if(window.__pgPhoto)return;window.__pgPhoto=1;
+var D=document,H=D.documentElement,K='pgcc-hold',W='.product-detail-page>.product-gallery__wrapper',M='html.'+K+' main .w-container.sticky-content>.w-cell:first-child:not(:has(.product-detail-page))',s=D.createElement('style');s.id='pgcc-phone-photo';
+s.textContent='@media(max-width:839.98px){'+W+' .carousel__slide--infinite-sides.aspect-ratio--1_1{padding-top:calc(100% - 48px)!important}'+W+' .carousel__image img{object-fit:contain!important}'
++M+'{min-height:100vh}}'
++'@media(max-width:767.98px){'+W+' .carousel__container:not(:has(.carousel__slide--infinite-sides)){clip-path:none!important;margin:0 24px}}'
++'@media(max-width:599.98px){'+W+'{min-height:calc(100vw - 16px)}}';
+(D.head||H).appendChild(s);
+if(innerWidth<840&&/^\/product\//.test(location.pathname)){var p=location.pathname,t=Date.now();H.classList.add(K);
+var h=setInterval(function(){if(D.querySelector('.product-detail-page')||location.pathname!==p||Date.now()-t>15000){clearInterval(h);H.classList.remove(K)}},300)}
+})();
