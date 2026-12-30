@@ -88,6 +88,36 @@
  ],
  "newArrivals": [
   {
+   "name": "Raw C Coconut Water Lemon & Lime Flavour - 325ml",
+   "price": 4.0,
+   "img": "https://items-images-production.s3.us-west-2.amazonaws.com/files/cbb09a2ae5ce9fbcaad69423e91c3c12f28ce190/original.jpeg",
+   "link": "https://www.pgccislamicstore.com.au/product/raw-c-coconut-water-lemon-lime-flavour-325ml/665EY7Q6FTM6VV64KBO5EUQN"
+  },
+  {
+   "name": "Raw C Coconut Water Pineapple Flavour - 325ml",
+   "price": 4.0,
+   "img": "https://items-images-production.s3.us-west-2.amazonaws.com/files/e1980ceacee88ba1db5b09cb28c414574e13b8a2/original.jpeg",
+   "link": "https://www.pgccislamicstore.com.au/product/raw-c-coconut-water-pineapple-flavour-325ml/YTZ5X5YMJQY2OW75V3Q6Z5IT"
+  },
+  {
+   "name": "Raw C Coconut Water Watermelon Flavour - 325ml",
+   "price": 4.0,
+   "img": "https://items-images-production.s3.us-west-2.amazonaws.com/files/8d2288a41066e7197800cf2f34bb07dcb2d7bff1/original.jpeg",
+   "link": "https://www.pgccislamicstore.com.au/product/raw-c-coconut-water-watermelon-flavour-325ml/62VGR5YIS64QMYTAB5LOWLFW"
+  },
+  {
+   "name": "Raw C Coconut Water Lychee Flavour - 325ml",
+   "price": 4.0,
+   "img": "https://items-images-production.s3.us-west-2.amazonaws.com/files/a0d3c76c8db0ad37073de110950364bf07b45e8e/original.jpeg",
+   "link": "https://www.pgccislamicstore.com.au/product/raw-c-coconut-water-lychee-flavour-325ml/GU3ECXNTFBWT52UZROAHE2P7"
+  },
+  {
+   "name": "Otoki Concentrated Beef Bone Extract 495g",
+   "price": 35.0,
+   "img": "https://items-images-production.s3.us-west-2.amazonaws.com/files/13ca5f18172a0ec0aa4310da71faebedefa32e62/original.jpeg",
+   "link": "https://www.pgccislamicstore.com.au/product/otoki-concentrated-beef-bone-extract-495g/76CKVL273HFNP36QRALS2KR2"
+  },
+  {
    "name": "Kids Prayer Mat – Arch Design, Green, Grey or Blue, 38 × 85 cm",
    "price": 10.0,
    "img": "https://items-images-production.s3.us-west-2.amazonaws.com/files/af036be03aabb6154f022c1cd91e93cec94f8c9c/original.jpeg",
@@ -128,36 +158,6 @@
    "price": 10.0,
    "img": "https://items-images-production.s3.us-west-2.amazonaws.com/files/ef37c6c68be1890c0daa6edb11e0617faf3d9bdb/original.jpeg",
    "link": "https://www.pgccislamicstore.com.au/product/ard-al-zaafaran-bakhoor-oud-mood-40g/2IDNL2SII6E5XJ6PV6YQPBD2"
-  },
-  {
-   "name": "Ard Al Zaafaran Sheikha Mozah Bakhoor 40g",
-   "price": 10.0,
-   "img": "https://items-images-production.s3.us-west-2.amazonaws.com/files/3ef2ebabe50cc90fa9479241b2f11281623cab7c/original.jpeg",
-   "link": "https://www.pgccislamicstore.com.au/product/ard-al-zaafaran-bakhoor-sheikha-mozah-40g/7V7TBWQEPAMT3NS7DDX7QAD5"
-  },
-  {
-   "name": "Ard Al Zaafaran Yara Bakhoor 40g",
-   "price": 10.0,
-   "img": "https://items-images-production.s3.us-west-2.amazonaws.com/files/692a8213aba8495fd810ab73f923f100c3fd9b69/original.jpeg",
-   "link": "https://www.pgccislamicstore.com.au/product/ard-al-zaafaran-bakhoor-yara-40g/NKRYZVR3ZUTM7ZBALYA5RYOB"
-  },
-  {
-   "name": "Ard Al Zaafaran Turab Al Dhahab Bakhoor 40g",
-   "price": 10.0,
-   "img": "https://items-images-production.s3.us-west-2.amazonaws.com/files/1e5c6584755c8ff95bad2933017203ce8f61c54b/original.jpeg",
-   "link": "https://www.pgccislamicstore.com.au/product/ard-al-zaafaran-bakhoor-turab-al-dhahab-40g/KZA5VDTY5BNINODYGB7VTYOH"
-  },
-  {
-   "name": "Ard Al Zaafaran Heibah Bakhoor 40g",
-   "price": 10.0,
-   "img": "https://items-images-production.s3.us-west-2.amazonaws.com/files/846d197644c47c7d9dc4e4c42e2a5e5b1e5a9926/original.jpeg",
-   "link": "https://www.pgccislamicstore.com.au/product/ard-al-zaafaran-bakhoor-heibah-40g/UC6RHS66GPSOPKNAZXTDZRUC"
-  },
-  {
-   "name": "Ard Al Zaafaran Oud Abyad Bakhoor 40g",
-   "price": 10.0,
-   "img": "https://items-images-production.s3.us-west-2.amazonaws.com/files/9284a344709ca689e2d40dee54f7bc7a5169eb41/original.jpeg",
-   "link": "https://www.pgccislamicstore.com.au/product/ard-al-zaafaran-bakhoor-oud-abyad-40g/7ESFBIMBJN35NR2H4VXZG4XI"
   }
  ],
  "categories": [
