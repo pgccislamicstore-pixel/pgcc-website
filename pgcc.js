@@ -800,3 +800,21 @@ s.textContent='@media(max-width:839.98px){'+W+' .carousel__slide--infinite-sides
 if(innerWidth<840&&/^\/product\//.test(location.pathname)){var p=location.pathname,t=Date.now();H.classList.add(K);
 var h=setInterval(function(){if(D.querySelector('.product-detail-page')||location.pathname!==p||Date.now()-t>15000){clearInterval(h);H.classList.remove(K)}},300)}
 })();
+/* PGCC product tags (30 Dec 2026): a small "Best seller" or "New" tag on product photos (category pages, search, Similar Items) and above the name on the product page. Square's own badges can only say Sale, Low stock or Out of stock. BEST = Square ids (and the short number some addresses end with), shown until BEST_END. NEW = date added: ids, each comes off by itself DAYS days later. No tag on anything out of stock. The homepage has its own Best sellers row, so no tags there. To test a date: ?tagnow=2027-02-10 */
+(function(){if(window.__pgTags)return;window.__pgTags=1;
+var D=document,DAYS=45,BEST_END='2027-04-01',
+BEST='RONMJGDJAV5OX3JHSPRBB3DL',
+NEW={},
+K={},q=(location.search.match(/[?&]tagnow=([\d-]+)/)||[])[1],t=q?Date.parse(q+'T12:00:00+11:00'):Date.now();
+for(var d in NEW)if(t<Date.parse(d+'T00:00:00+11:00')+DAYS*864e5)NEW[d].split(' ').forEach(function(i){K[i]='New'});
+if(t<Date.parse(BEST_END+'T00:00:00+11:00'))BEST.split(' ').forEach(function(i){K[i]='Best seller'});
+if(!Object.keys(K).length)return;
+var st=D.createElement('style'),pill='content:attr(data-pgtag);box-sizing:border-box;padding:0 9px;height:22px;border-radius:11px;background:#e9c46a;color:#1f3a2e;font:600 12px/22px Poppins,Arial,sans-serif;letter-spacing:0;white-space:nowrap;text-transform:none;pointer-events:none;',
+css='div[data-pgtag]{position:relative}div[data-pgtag]::before{'+pill+'position:absolute;top:8px;left:8px;z-index:2}div[data-pgtag=New]::before{background:#1f3a2e;color:#fff}h1[data-pgtag]::before{'+pill+'display:table;margin:0 0 10px}';
+st.id='pgcc-tags-css';st.textContent=css;(D.head||D.documentElement).appendChild(st);
+function key(h){var m=/\/product\/[^?#]*\/([^\/?#]+)/.exec(h||'');return m&&m[1]}
+function set(e,v){if((e.dataset.pgtag||'')===v)return;if(v)e.dataset.pgtag=v;else delete e.dataset.pgtag}
+function out(e){return !!e&&/out of stock|sold out/i.test(e.textContent)}
+function run(){[].forEach.call(D.querySelectorAll('.product-group'),function(g){var a=g.querySelector('a.product-image__link'),b=a&&a.closest('.badge-on');if(!b)return;var v=K[key(a.getAttribute('href'))]||'';set(b,v&&!out(g.querySelector('.badge-row'))?v:'')});
+var h=D.querySelector('.product-detail-page h1');if(h){var v=K[key(location.pathname)]||'',f=h.closest('form');set(h,v&&!out(f&&f.querySelector('.product-inventory__wrapper'))?v:'')}}
+run();(window.__pgEvery||setInterval)(run,150)})();
