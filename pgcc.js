@@ -803,8 +803,14 @@ var h=setInterval(function(){if(D.querySelector('.product-detail-page')||locatio
 /* PGCC product tags (30 Dec 2026): a small "Best seller" or "New" tag on product photos (category pages, search, Similar Items) and above the name on the product page. Square's own badges can only say Sale, Low stock or Out of stock. BEST = Square ids (and the short number some addresses end with), shown until BEST_END. NEW = date added: ids, each comes off by itself DAYS days later. No tag on anything out of stock. The homepage has its own Best sellers row, so no tags there. To test a date: ?tagnow=2027-02-10 */
 (function(){if(window.__pgTags)return;window.__pgTags=1;
 var D=document,DAYS=45,BEST_END='2027-04-01',
-BEST='RONMJGDJAV5OX3JHSPRBB3DL',
-NEW={},
+BEST='XEYP2BGI3WJWXC6URYBBO2IQ 3043 4LBY4OIKYZ365ZKDUEH3HIKF SPTLVAJ4JBAXMRRODSBOQ4YN 649 D4LQIJRF56YTYUOYVGRF6YVN 1167 2AEU5BJIWBB5VHYGSM2H55A2 3272 PL2RH2VT5JZOADSTGBCGFOUB W6ZMIJA72LUNNWXERISKNDZP 983 OG7TRDNU5HJVNLP3FKSKBP7R 1117 NRPS23IKAE7JV2CNMN6IOQQF 1253 WEDMHBB55LWTDGAXB6DR3ZKB 1254 RONMJGDJAV5OX3JHSPRBB3DL LEKPI5VNZUW2MCCYZULSHEEJ 6ZJFK26EGQKARXSYEB7O7TIV CJB6S2B54JUW5QRXNZ6YLGWQ 363 Q23FNWBXRAYFKZRRM7K52HTI 2371 LIXMS2NCTNSJVDRGRLOG2SFT 214 J5JOY62WGQCNOZQYBXP2QSDJ 177 BPIOUQR7Z4BYQ2QWBZA33VG5 3512 TZL7B7CRP27PHN4NS3JLU3TW 3487 22CTCCCHAYVSSWXIGCDJ4X4D 2614 7KIBJN4GEUPBV3OQNDNZ6EQI QQQHUUHIH7LLFEPMS27E4PHB 3034 QX6MED5K6IN4SVPIHEPM2C5Y 1781 GQ3BMCYOR7CJIOOL7XPU7CLT 353 G3ZYN7QBI3EXPQ73L4Y7YHJB 2256 AEJ5XRI6DY4WZ2VVLEJDM4GD 2795 LLQ5LYS3S4GXABKUPQ3ZZPJH LHCCM4VJ7JRECXNPSYMBBHGD S7363FFRNA67SV4CJDVWGNXM 2527 YDUUEBUVKFP2FDH5S7WN34RG 1232 IID4NQGNLIBGHJKSW6W35GFU WUWWXB6HUCJAANCNLE7XRP6H 258',
+NEW={'2026-12-23':'FLRLH3GT7E7W25AKFRVZEIV2 ZEVW2LERNPRBU2OGM7FQFD2T',
+'2026-12-22':'QVHXA7FHVGIK44W3MTO53U4P',
+'2026-12-16':'UC6RHS66GPSOPKNAZXTDZRUC 7V7TBWQEPAMT3NS7DDX7QAD5 7ESFBIMBJN35NR2H4VXZG4XI NKRYZVR3ZUTM7ZBALYA5RYOB L4I37HWSXRIS4XOQRRWQEYPW 2IDNL2SII6E5XJ6PV6YQPBD2 KZA5VDTY5BNINODYGB7VTYOH WLIN44FROQHO3GUAQNTGDIIR',
+'2026-12-15':'XNSWSWYDTTCGY4NZBVYEDSDZ ULWS5P3S5I62ZJS5OZD6K5GR 5YXNIZMBRTX2RZ6PQQY53ZJ6 2OAZVJ5ALCC2XV2P3A5AJLMR TROVPQIBQHSYH7NPO4P2RFBE 7U54MX3CBJWIOPLLPBBQSTYR U5GYITCQOVX3M37DFRO2R5RX',
+'2026-12-11':'H6OF7OGUNXGI2P564EQZ3RGF',
+'2026-12-09':'AIHR3IMRDYZ4RJ63UY3YG4EM KXJTQ6OCPTSVKYH36ANSD2XD YYBCHTXVBKWH7BRCTMOPOMS3 VGWADL46CND3UD6ELGEVUNWV QG73I3HLZZ5PKNW5VG3Y3BT4 KDHHFB3ITPZR6CKECWWZ6B6B J2TO33EJTH375KFQB42K7VDQ JOPX76BBR2FERJK5FTULHEIT RWYSPHDHBKZ5TKUXFIF4RZL4 SYQJAKS37XZBNOJYKC6M3HQD KGBBEDNQ574VZRXFVN3OAXK7 IF3RIN4QQ3J4TRI6AM46I2T6 F34M7OSLTSHI2FBGXINXHXHJ',
+'2026-12-08':'H7QXIK2FUEGOSTQ66FZZNT6J 6QMHMAA4Z2KOFPVHDO4COGNK EGKIPBMDKNCD5DIJYGEF5NP5 MP76QITM72OBKMG3Q5NI7QUU SPBJP2RV6JNCLAJ7XWGCLO7C'},
 K={},q=(location.search.match(/[?&]tagnow=([\d-]+)/)||[])[1],t=q?Date.parse(q+'T12:00:00+11:00'):Date.now();
 for(var d in NEW)if(t<Date.parse(d+'T00:00:00+11:00')+DAYS*864e5)NEW[d].split(' ').forEach(function(i){K[i]='New'});
 if(t<Date.parse(BEST_END+'T00:00:00+11:00'))BEST.split(' ').forEach(function(i){K[i]='Best seller'});
@@ -815,6 +821,6 @@ st.id='pgcc-tags-css';st.textContent=css;(D.head||D.documentElement).appendChild
 function key(h){var m=/\/product\/[^?#]*\/([^\/?#]+)/.exec(h||'');return m&&m[1]}
 function set(e,v){if((e.dataset.pgtag||'')===v)return;if(v)e.dataset.pgtag=v;else delete e.dataset.pgtag}
 function out(e){return !!e&&/out of stock|sold out/i.test(e.textContent)}
-function run(){[].forEach.call(D.querySelectorAll('.product-group'),function(g){var a=g.querySelector('a.product-image__link'),b=a&&a.closest('.badge-on');if(!b)return;var v=K[key(a.getAttribute('href'))]||'';set(b,v&&!out(g.querySelector('.badge-row'))?v:'')});
+function run(){[].forEach.call(D.querySelectorAll('.badge-on a.product-image__link'),function(a){var g=a.closest('.product-group,.fluid-carousel--item');if(!g)return;var v=K[key(a.getAttribute('href'))]||'';set(a.closest('.badge-on'),v&&!out(g.querySelector('.badge-row'))?v:'')});
 var h=D.querySelector('.product-detail-page h1');if(h){var v=K[key(location.pathname)]||'',f=h.closest('form');set(h,v&&!out(f&&f.querySelector('.product-inventory__wrapper'))?v:'')}}
 run();(window.__pgEvery||setInterval)(run,150)})();
