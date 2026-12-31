@@ -345,15 +345,15 @@ var k=0,q=setInterval(function(){try{run()}catch(e){}if(++k>150)clearInterval(q)
 (window.__pgEvery||setInterval)(run,1000);
 })();
 
-/* pgcc-closed-30dec (26 Dec 2026): Contact, FAQ and About pages show Wednesday as closed for 30 December 2026 only, and the open/closed sign says closed that day. Stops by itself at midnight on 31 December (Melbourne time); delete afterwards. */
-(function(){if(window.__pgccCl30)return;window.__pgccCl30=1;
-var E=Date.parse('2026-12-31T00:00:00+11:00'),S=E-864e5,W='Closed 30 December';if(Date.now()>=E)return;
-function fix(d){if(!d||!d.body)return;var w=d.createTreeWalker(d.body,4),a=[],t,i;while(t=w.nextNode())if(t.data.trim())a.push(t);
-for(i=0;i<a.length-1;i++){if(a[i].data.trim()!=='Wednesday')continue;var x=a[i+1].data.trim();
-if(x==='5:30pm – 8:30pm')a[i+1].data=W;
-else if(x==='5:30 pm'&&a[i+3]&&a[i+2].data.trim()==='-'&&a[i+3].data.trim()==='8:30 pm'){a[i+1].data=W;a[i+2].data='';a[i+3].data=''}}
-if(Date.now()>=S&&d.getElementById('hrs')){var b=d.getElementById('st'),y=d.getElementById('stt');if(b&&b.classList.contains('open'))b.classList.remove('open');if(y&&y.textContent!=='Closed now')y.textContent='Closed now'}}
-function run(){if(Date.now()>=E||!/^\/(contact-us|faq|about)\/?$/.test(location.pathname))return;fix(document);
+/* pgcc-late-1jan (1 Jan 2027): Contact, FAQ and About pages show Friday closing at 10:30 pm for 1 January 2027 only, and the open/closed sign stays open until 10:30 pm. Stops by itself at midnight (Melbourne time); delete afterwards. */
+(function(){if(window.__pgccLate1)return;window.__pgccLate1=1;
+var S=Date.parse('2027-01-01T00:00:00+11:00'),E=S+864e5,X=S+21.5*36e5,C=S+22.5*36e5;if(Date.now()>=E)return;
+function fix(d){if(!d||!d.body)return;var w=d.createTreeWalker(d.body,4),a=[],t,i,n=Date.now();while(t=w.nextNode())if(t.data.trim())a.push(t);
+for(i=0;i<a.length-1;i++){if(a[i].data.trim()!=='Friday')continue;var x=a[i+1].data.trim();
+if(x==='12pm – 9:30pm')a[i+1].data='12pm – 10:30pm';
+else if(x==='12:00 pm'&&a[i+3]&&a[i+2].data.trim()==='-'&&a[i+3].data.trim()==='9:30 pm')a[i+3].data=a[i+3].data.replace('9:30 pm','10:30 pm')}
+if(n>=X&&d.getElementById('hrs')){var b=d.getElementById('st'),y=d.getElementById('stt'),o=n<C,m=o?'Open now':'Closed now';if(b&&b.classList.contains('open')!==o)b.classList.toggle('open',o);if(y&&y.textContent!==m)y.textContent=m}}
+function run(){var n=Date.now();if(n<S||n>=E||!/^\/(contact-us|faq|about)\/?$/.test(location.pathname))return;fix(document);
 document.querySelectorAll('iframe').forEach(function(f){try{fix(f.contentDocument)}catch(e){}})}
 run();(window.__pgEvery||setInterval)(run,1000);
 })();
