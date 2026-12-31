@@ -84,7 +84,7 @@ setTimeout(open,8000);
 (window.__pgEvery||setInterval)(function(){if(box&&cart())close()},500);
 })();
 
-/* PGCC app banner (phones only): links to app.pgccislamicstore.com.au */
+/* PGCC app banner (phones only): links to app.pgccislamicstore.com.au. Since 1 Jan 2027 it sits above Square's Add to Cart bar on product pages: --pgb is the height of that bar, kept by 'PGCC cart bar on phones' (0 where there is no bar). --pga is the banner's own height, so the back-to-top button stays above it. */
 (function () {
   var KEY = 'pgcc_app_banner2';
   var APP = 'https://app.pgccislamicstore.com.au/?src=site';
@@ -100,12 +100,14 @@ setTimeout(open,8000);
   if (s === 'opened') return;
   if (/^\d+$/.test(s) && Date.now() - parseInt(s, 10) < 30 * 864e5) return;
 
-  var css = '#pgcc-app{position:fixed;left:10px;right:10px;bottom:10px;z-index:99998;background:#0F3D2E;color:#fff;border-radius:14px;box-shadow:0 6px 24px rgba(0,0,0,.35);font-family:Arial,Helvetica,sans-serif;padding:12px;display:flex;align-items:center;gap:12px;transform:translateY(140%);transition:transform .4s ease}' +
+  var css = '#pgcc-app{position:fixed;left:10px;right:10px;bottom:calc(var(--pgb,0px) + 10px);z-index:99998;background:#0F3D2E;color:#fff;border-radius:14px;box-shadow:0 6px 24px rgba(0,0,0,.35);font-family:Arial,Helvetica,sans-serif;padding:12px;display:flex;align-items:center;gap:12px;transform:translateY(calc(100% + var(--pgb,0px) + 30px));transition:transform .4s ease,bottom .3s ease}' +
+    'body:is([style*="overflow: hidden"],.pgcc-dlg) #pgcc-app{bottom:10px}' +
     '#pgcc-app.show{transform:none}#pgcc-app img{width:48px;height:48px;border-radius:11px;flex:none}' +
     '#pgcc-app .t{flex:1;min-width:0}#pgcc-app b{display:block;font-size:15px;color:#D4AF37}#pgcc-app span{display:block;font-size:12.5px;line-height:1.3;opacity:.92}' +
     '#pgcc-app .add{flex:none;background:#D4AF37;color:#0F3D2E;border:0;border-radius:20px;padding:9px 16px;font-weight:bold;font-size:14px;text-decoration:none}' +
     '#pgcc-app .x{flex:none;background:none;border:0;color:#fff;font-size:22px;line-height:1;padding:0 2px;cursor:pointer;opacity:.8}';
   var bar;
+  function size() { if (bar && bar.offsetHeight) document.documentElement.style.setProperty('--pga', bar.offsetHeight + 'px'); }
   function hide() { if (bar) { bar.classList.remove('show'); setTimeout(function () { bar && bar.remove(); }, 450); } }
   function show() {
     if (document.getElementById('pgcc-app')) return;
@@ -118,6 +120,7 @@ setTimeout(open,8000);
     bar.innerHTML = '<img src="' + ICON + '" alt=""><div class="t"><b>Get the free PGCC Islamic Store app</b><span>Prayer times, Qibla, tasbih and our latest offers</span></div>' +
       '<a class="add" href="' + APP + '">Get app</a><button type="button" class="x" aria-label="Close">&times;</button>';
     document.body.appendChild(bar);
+    size(); window.addEventListener('resize', size);
     requestAnimationFrame(function () { requestAnimationFrame(function () { bar.classList.add('show'); }); });
     bar.querySelector('.x').addEventListener('click', function () { store(String(Date.now())); hide(); });
     bar.querySelector('.add').addEventListener('click', function () { store('opened'); });
@@ -264,7 +267,7 @@ var s=document.createElement('style');s.id='pgcc-btt-css';
 s.textContent='@media (hover:hover) and (pointer:fine){.content-grid .product-group{transition:transform .2s ease,box-shadow .2s ease;border-radius:10px}.content-grid .product-group:hover{transform:translateY(-5px);box-shadow:0 12px 26px rgba(31,58,46,.16)}}'
 +'#pgcc-btt{position:fixed;right:16px;bottom:20px;z-index:99990;width:46px;height:46px;border-radius:50%;border:0;padding:0;background:#1F3A2E;color:#E9C46A;box-shadow:0 4px 14px rgba(0,0,0,.25);display:flex;align-items:center;justify-content:center;cursor:pointer;opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .25s,transform .25s,visibility .25s,bottom .3s}'
 +'#pgcc-btt.on{opacity:1;visibility:visible;transform:none}#pgcc-btt:hover{background:#2c5241}'
-+'body:has(#pgcc-app.show) #pgcc-btt{bottom:110px}'
++'body:has(#pgcc-app.show):not(:has(#pgcc-cartbar.on)) #pgcc-btt{bottom:calc(var(--pgb,0px) + var(--pga,80px) + 20px)}'
 +'@media (prefers-reduced-motion:reduce){#pgcc-btt,.content-grid .product-group{transition:none}}';
 document.head.appendChild(s);
 function add(){if(!document.body||document.getElementById('pgcc-btt'))return;
@@ -734,14 +737,14 @@ if(!done[p.id]){done[p.id]=1;better(p,(p.categoryIds||[]).filter(function(x){ret
 if(H.classList.contains(OK)!==ok)H.classList.toggle(OK,ok)}
 run();(window.__pgEvery||setInterval)(run,300);
 })();
-/* PGCC cart bar on phones (30 Dec 2026): after something goes in the cart, a small bar above Add to Cart says so, with a "View cart" button and how much more is needed for free shipping (the same sum as the cart, see 'PGCC cart shipping'). Pickup carts show the number of items instead. Steps aside while the menu or a pop-up is open. Stays until it is closed or the customer goes to another page. Under 768px wide only: computers have Square's own small cart. Where Square shows its own "View order" bar, ours leaves its button out. If free shipping changes, update FREE here too. Also keeps --pgb (the height of Square's own bottom bar), which the small sign-up box uses. */
+/* PGCC cart bar on phones (30 Dec 2026): after something goes in the cart, a small bar above Add to Cart says so, with a "View cart" button and how much more is needed for free shipping (the same sum as the cart, see 'PGCC cart shipping'). Pickup carts show the number of items instead. Steps aside while the menu or a pop-up is open. Stays until it is closed or the customer goes to another page. Under 768px wide only: computers have Square's own small cart. Where Square shows its own "View order" bar, ours leaves its button out. If free shipping changes, update FREE here too. Also keeps --pgb (the height of Square's own bottom bar), which the small sign-up box and the app banner use (measured under 840px, as small tablets have that bar too). */
 (function(){if(window.__pgCartBar)return;window.__pgCartBar=1;
 var FREE=250,ID='pgcc-cartbar',D=document,bar,v,was=null,tap=0,path='',due=0;
 var s=D.createElement('style');s.id='pgcc-cartbar-css';
 s.textContent='#'+ID+'{position:fixed;left:10px;right:10px;bottom:calc(var(--pgb,0px) + 10px);z-index:5;box-sizing:border-box;max-width:480px;margin:0 auto;padding:10px 4px 10px 14px;display:flex;align-items:center;gap:8px;background:#fbf8f1;color:#26312b;border:1px solid #d9c48f;border-radius:14px;box-shadow:0 6px 24px rgba(0,0,0,.3);font-family:Poppins,Arial,Helvetica,sans-serif;text-align:left;opacity:0;visibility:hidden;transform:translateY(20px);transition:opacity .25s,transform .25s,visibility .25s}'
 +'#'+ID+'.on{opacity:1;visibility:visible;transform:none}#'+ID+' div{flex:1;min-width:0}#'+ID+' b{display:block;font-size:14px;line-height:19px;font-weight:700;color:#1f3a2e}#'+ID+' span{display:block;font-size:13px;line-height:17px;color:#26312b}#'+ID+' span:empty{display:none}'
 +'#'+ID+' a{flex:none;box-sizing:border-box;height:44px;padding:0 15px;border-radius:9px;background:#1f3a2e;color:#fff!important;font-size:14px;font-weight:700;line-height:44px;text-decoration:none;white-space:nowrap}#'+ID+' button{flex:none;width:36px;height:44px;padding:0;border:0;background:none;color:#4a4a42;font:26px/44px Arial,sans-serif;cursor:pointer}'
-+'#'+ID+'.own a{display:none}body:is([style*="overflow: hidden"],.pgcc-dlg) :is(#'+ID+',#pgcc-signup.pgs){visibility:hidden!important}@media (max-width:767px){body:has(#'+ID+'.on) #pgcc-app{display:none}body #pgcc-btt.on{bottom:calc(var(--pgb,0px) + var(--pgc,0px) + 20px)}body:has(#pgcc-app.show) #pgcc-btt.on{bottom:max(110px,calc(var(--pgb,0px) + var(--pgc,0px) + 20px))}}@media (min-width:768px){#'+ID+'{display:none}}@media (prefers-reduced-motion:reduce){#'+ID+'{transition:none}}';
++'#'+ID+'.own a{display:none}body:is([style*="overflow: hidden"],.pgcc-dlg) :is(#'+ID+',#pgcc-signup.pgs){visibility:hidden!important}@media (max-width:767px){body:has(#'+ID+'.on) #pgcc-app{display:none}body #pgcc-btt.on{bottom:calc(var(--pgb,0px) + var(--pgc,0px) + 20px)}}@media (min-width:768px){#'+ID+'{display:none}}@media (prefers-reduced-motion:reduce){#'+ID+'{transition:none}}';
 (D.head||D.documentElement).appendChild(s);
 function phone(){return window.innerWidth<768}
 function off(){return !phone()||/\/(checkout|cart)/i.test(location.pathname)}
@@ -777,7 +780,7 @@ if(was)for(k in now)if(now[k]>(was[k]||0))up=true;
 if(!was&&tap&&Date.now()-tap<20000&&items().length)up=true;
 was=now;if(up){clearTimeout(due);due=setTimeout(show,500)}else paint()}
 /* how much of the bottom Square's own bar takes up */
-function low(){var h=0,own=false,a=D.getElementById('app');if(phone()&&a)[].forEach.call(a.children,function(e){var c=getComputedStyle(e),r;if(c.position!=='fixed'||c.display==='none'||c.visibility==='hidden')return;r=e.getBoundingClientRect();
+function low(){var h=0,own=false,a=D.getElementById('app');if(innerWidth<840&&a)[].forEach.call(a.children,function(e){var c=getComputedStyle(e),r;if(c.position!=='fixed'||c.display==='none'||c.visibility==='hidden')return;r=e.getBoundingClientRect();
 if(r.height<20||r.height>220||r.width<innerWidth*.6||r.bottom<innerHeight-30||r.top>=innerHeight)return;var t=r.top;[].forEach.call(e.querySelectorAll('button'),function(b,i){var q=b.getBoundingClientRect();if(q.height>20&&/view order/i.test(b.textContent))own=true;if(q.height>20)t=t===r.top?q.top:Math.min(t,q.top)});h=Math.max(h,innerHeight-t)});
 if(bar)bar.classList.toggle('own',own);
 if(D.body)D.body.classList.toggle('pgcc-dlg',phone()&&[].some.call(D.querySelectorAll('[role=dialog]'),function(e){var r=e.getBoundingClientRect();return e.id.indexOf('pgcc')<0&&r.width>innerWidth*.6&&r.height>200&&r.left<innerWidth*.5&&r.right>innerWidth*.5&&r.top<innerHeight*.8&&getComputedStyle(e).visibility!=='hidden'}));
@@ -786,7 +789,7 @@ if(z.getPropertyValue('--pgb')!==x)z.setProperty('--pgb',x);if(z.getPropertyValu
 D.addEventListener('click',function(e){var b=e.target&&e.target.closest&&e.target.closest('button');if(b&&/add to cart/i.test(b.textContent))tap=Date.now()},true);
 function sig(){try{var c=v.$pinia._s.get('miniCart').order;return [state().isCartReady,JSON.stringify(count()),state().cartModel&&state().cartModel.order&&state().cartModel.order.order_subtotal,c&&c.total_discount_money&&c.total_discount_money.amount,c&&c.total_money&&c.total_money.amount,v.$store.getters['shoppingCart/cartModelFulfillment']].join('|')}catch(e){return ''}}
 function start(){if(v)return;var a=D.querySelector('#app'),x=a&&a.__vue__;if(!x||!x.$store||!x.$store.state.shoppingCart||!x.$pinia||!x.$pinia._s.get('miniCart'))return;v=x;v.$store.watch(sig,function(){try{check()}catch(e){}},{immediate:true})}
-(window.__pgEvery||setInterval)(function(){start();if(phone()){low();if(v)paint()}},400);
+(window.__pgEvery||setInterval)(function(){start();if(innerWidth<840){low();if(v&&phone())paint()}},400);
 window.addEventListener('resize',function(){low()});
 })();
 /* PGCC whole photos on phones (Dec 2026): product pages under 840px only, computers unchanged. 1) Square's photo box is taller than wide and "fills" it, so the sides were cut; here the box is square and the whole photo shows. Products with ONE photo were cut by our own 'pgcc-gallery-fix' clip; they get a 24px margin instead. 2) Keeps the photo's place (photo + dots) and, on the first load, the product's place, so the page doesn't jump while it loads. */
