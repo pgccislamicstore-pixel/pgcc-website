@@ -3,26 +3,741 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
-<title>Store Jobs</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'wasm-unsafe-eval' https://cdn.jsdelivr.net; style-src 'unsafe-inline'; img-src https: data: blob:; media-src blob: mediastream:; connect-src https://script.google.com https://script.googleusercontent.com https://cdn.jsdelivr.net; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="robots" content="noindex, nofollow">
 <meta name="apple-mobile-web-app-title" content="Store Jobs">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#f4f6f4">
 <link rel="apple-touch-icon" sizes="180x180" href="/jobs/icon-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="/jobs/icon-192.png">
 <link rel="manifest" href="/jobs/manifest.webmanifest">
+<script>if (top !== self) document.documentElement.hidden = true;</script>
+<title>Store Jobs</title>
 <style>
-html,body{height:100%;margin:0;background:#f4f6f4;color:#17211d;font:600 26px/1.3 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-a{display:grid;place-content:center;justify-items:center;gap:18px;min-height:100%;color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}
-img{width:160px;height:160px;border-radius:36px;box-shadow:0 2px 14px rgba(0,0,0,.14)}
+.logo{width:280px;max-width:100%;aspect-ratio:5/2;margin:12px 0 18px;border-radius:14px;box-shadow:0 1px 8px rgba(0,0,0,.12);background:url(data:image/webp;base64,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) center/100% 100% no-repeat}
+.wait .logo{margin:0 auto 18px}
+:root{--ink:#17211d;--soft:#5b6862;--line:#dfe5e1;--bg:#f4f6f4;--card:#fff;--brand:#0f6b4f;--brand2:#e5f2ec;--red:#b3261e;--red2:#fdecea;--amber:#8a5300;--amber2:#fff3dc;--good:#0f6b4f}
+body.DH{--brand:#7a3e12;--brand2:#f8ece2}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body{padding-bottom:calc(92px + env(safe-area-inset-bottom))}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #2b7de9;outline-offset:2px}
+[hidden]{display:none!important}
+.wrap{max-width:640px;margin:0 auto;padding:14px}
+header{position:sticky;top:0;z-index:5;background:var(--brand);color:#fff}
+header .wrap{padding:10px 14px 12px}
+.shops{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:rgba(0,0,0,.2);padding:5px;border-radius:14px}
+.shops button{padding:9px 6px;border-radius:10px;color:#fff;font-weight:700;line-height:1.2}
+.shops small{display:block;font-weight:500;font-size:13px;opacity:.9}
+.shops button[aria-pressed=true]{background:#fff;color:var(--brand)}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:5;background:#fff;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+nav div{max-width:640px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr)}
+nav button{padding:10px 4px 12px;font-size:14px;font-weight:600;color:var(--soft)}
+nav svg{display:block;margin:0 auto 3px;width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+nav button[aria-current=page]{color:var(--brand)}
+h1{font-size:23px;margin:6px 0 4px;line-height:1.25}
+h2{font-size:18px;margin:22px 0 8px}
+p{margin:6px 0}
+.soft{color:var(--soft)}
+.small{font-size:15px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin:10px 0}
+.row{display:flex;gap:12px;align-items:center;width:100%;text-align:left}
+.row .t{flex:1;min-width:0}
+.row b{display:block;overflow-wrap:anywhere}
+.group b{font-size:18px}
+.n{min-width:42px;text-align:center;font-weight:700;background:var(--brand2);color:var(--brand);border-radius:99px;padding:6px 11px}
+.pic{width:68px;height:68px;border-radius:12px;object-fit:contain;background:#fff;border:1px solid var(--line);flex:none}
+.nopic{display:grid;place-items:center;font-size:12px;color:var(--soft);text-align:center;background:#eef1ef;line-height:1.15}
+.big{width:100%;height:260px;border-radius:16px;margin:8px 0}
+.nopic.big{height:84px;font-size:15px}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:56px;padding:12px 16px;border-radius:14px;font-weight:700;font-size:18px;background:var(--brand);color:#fff;margin:10px 0;text-align:center}
+.btn.line{background:#fff;color:var(--brand);border:2px solid var(--brand)}
+.btn.quiet{background:#e9eeeb;color:var(--ink)}
+.btn:disabled{opacity:.55}
+.btn input[type=file]{position:absolute;opacity:0;width:1px;height:1px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.two .btn{margin:0}
+.link{color:var(--brand);font-weight:600;text-decoration:underline;text-underline-offset:3px;padding:12px 0;min-height:44px;text-align:left}
+.link.mid{display:block;margin:4px auto 0;text-align:center}
+.thumbs:not(:empty){margin:12px 0}
+.back{padding:10px 0;font-weight:700;color:var(--brand);min-height:44px}
+.do{background:var(--amber2);border-radius:14px;padding:12px 14px;margin:12px 0;font-size:18px;white-space:pre-line}
+.do b{display:block;color:var(--amber);font-size:15px}
+dl{display:grid;grid-template-columns:auto 1fr;gap:7px 16px;margin:0}
+dt{color:var(--soft)}
+dd{margin:0;text-align:right;font-weight:600;overflow-wrap:anywhere}
+.money{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.money>div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:11px 13px}
+.money span{display:block;color:var(--soft);font-size:15px}
+.money strong{font-size:25px;font-variant-numeric:tabular-nums}
+.money strong.word{font-size:18px}
+.money .hero{grid-column:1/-1;background:var(--brand2);border-color:transparent}
+.money .loss{background:var(--red2)}.money .loss strong{color:var(--red)}
+.tag{display:inline-block;font-size:14px;font-weight:600;border-radius:99px;padding:3px 10px;background:#e9eeeb;margin:2px 4px 2px 0}
+.tag.warn{background:var(--red2);color:var(--red)}
+.tag.ok{background:var(--brand2);color:var(--brand)}
+label.f{display:block;font-weight:600;margin:14px 0 5px}
+.in{width:100%;min-height:54px;border:2px solid #b9c4be;border-radius:14px;padding:10px 14px;background:#fff;font-size:18px}
+textarea.in{min-height:88px}
+.count{display:grid;grid-template-columns:64px 1fr 64px;gap:8px}
+.count .in{text-align:center;font-size:30px;font-weight:700;min-height:68px}
+.count button{background:#e9eeeb;border-radius:14px;font-size:32px;font-weight:700}
+.thumbs{display:flex;flex-wrap:wrap;gap:10px}
+.thumbs div{position:relative}
+.thumbs img{width:92px;height:92px;object-fit:cover;border-radius:12px;display:block}
+.thumbs button{position:absolute;right:-8px;top:-8px;width:36px;height:36px;border-radius:50%;background:var(--ink);color:#fff;font-size:20px;line-height:1}
+.search{display:grid;grid-template-columns:1fr auto;gap:8px;position:sticky;top:76px;z-index:4;background:var(--bg);padding:8px 0}
+.search .btn{margin:0;width:auto;font-size:17px;min-height:54px}
+.msg{position:fixed;left:14px;right:14px;top:96px;pointer-events:none;box-shadow:0 6px 24px rgba(0,0,0,.25);z-index:40;max-width:612px;margin:0 auto;background:var(--ink);color:#fff;border-radius:14px;padding:14px 16px;font-weight:600;text-align:center}
+.msg.bad{background:var(--red)}
+.thanks{position:fixed;inset:0;z-index:25;pointer-events:none;display:grid;place-items:center;overflow:hidden}
+.thanks div{background:var(--brand);color:#fff;border-radius:22px;padding:22px 28px;text-align:center;box-shadow:0 12px 40px rgba(0,0,0,.25);animation:pop .25s ease-out;max-width:86vw}
+.thanks b{display:block;font-size:22px}
+.thanks svg{width:52px;height:52px;fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.thanks i{position:absolute;top:-20px;width:11px;height:16px;border-radius:3px;background:var(--c);animation:fall 2.4s linear forwards}
+@keyframes pop{from{transform:scale(.8);opacity:0}}
+@keyframes fall{to{transform:translateY(105vh) rotate(500deg)}}
+.scan{position:fixed;inset:0;background:#000;z-index:30;color:#fff;display:flex;flex-direction:column}
+.scan #cam{flex:1;min-height:0;position:relative;overflow:hidden}
+.scan #cam video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.scan #cam i{position:absolute;left:6%;right:6%;top:24%;bottom:24%;border:3px solid #fff;border-radius:16px;box-shadow:0 0 0 999px rgba(0,0,0,.35)}
+.scan #cam[hidden]+.bar{margin:auto 0}
+.scan #hint{font-size:19px;font-weight:600;min-height:54px;display:grid;place-items:center;margin:0}
+.scan .busy .btn{opacity:.4;pointer-events:none}
+.scan .busy #hint::before{content:"";width:34px;height:34px;border-radius:50%;border:4px solid #555;border-top-color:#fff;animation:s 1s linear infinite;margin-bottom:8px}
+#bcsay:empty{display:none}#bcsay{background:var(--brand2);border-radius:12px;padding:10px 12px}
+.scan .bar{padding:14px 16px calc(16px + env(safe-area-inset-bottom));text-align:center}
+.wait{display:grid;place-items:center;min-height:55vh;text-align:center}
+.spin{width:44px;height:44px;border-radius:50%;border:5px solid var(--line);border-top-color:var(--brand);animation:s 1s linear infinite;margin:0 auto 14px}
+@keyframes s{to{transform:rotate(1turn)}}
+@media (prefers-reduced-motion:reduce){.thanks i{display:none}.thanks div{animation:none}.spin{animation-duration:4s}}
+.demo{background:var(--amber2);color:var(--amber);text-align:center;font-weight:600;font-size:15px;padding:7px 12px}
 </style>
 </head>
-<body>
-<a id="go" href="https://script.google.com/macros/s/AKfycbyt79w0PHHbtlzWipFgMJ88J3CztAnNY6HaKmt2Cg5_S7lQ-H7e6Fz7FCayAnIMW7MU/exec"><img src="/jobs/icon-512.png" width="160" height="160" alt="PGCC and Deen Haus">Store Jobs</a>
+<body class="PGCC">
+<header id="top" hidden><div id="demo"></div><div class="wrap"><div class="shops" role="group" aria-label="Which shop are you in?">
+  <button data-shop="PGCC" aria-pressed="true">PGCC<small>Doveton</small></button>
+  <button data-shop="DH" aria-pressed="false">Deen Haus<small>Ravenhall</small></button>
+</div></div></header>
+<main class="wrap" id="page" aria-live="polite"><div class="wait"><div><div class="logo"></div>Opening Store Jobs</div></div></main>
+<nav id="nav" hidden aria-label="Main"><div>
+  <button data-tab="jobs"><svg viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"/></svg>Jobs</button>
+  <button data-tab="find"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>Find a product</button>
+  <button data-tab="sent"><svg viewBox="0 0 24 24"><path d="M4 12l16-8-6 16-3-7z"/></svg>Sent</button>
+</div></nav>
 <script>
-// Started from the Home Screen: go straight to the app. In the browser: stay here, so it can be added to the Home Screen.
-if (navigator.standalone || matchMedia('(display-mode: standalone)').matches) location.href = document.getElementById('go').href;
+'use strict';
+/* ---------------------------------------------------------------- talking to the server */
+const DEMO = window.SHOP_DEMO || null;
+/* The page lives on our own address (jobs/ on the app's site). It asks Google for the data without this browser's Google
+   sign-ins, because Google blocks its own page when several Gmail accounts are signed in. Opened from Google's address it still works the old way. */
+const GOOGLE = window.google && google.script && google.script.run ? google.script : null;
+const SERVER = 'https://script.google.com/macros/s/AKfycbyt79w0PHHbtlzWipFgMJ88J3CztAnNY6HaKmt2Cg5_S7lQ-H7e6Fz7FCayAnIMW7MU/exec';
+async function post(name, args, again) {
+  let r;
+  try { r = await (await fetch(SERVER, { method: 'POST', credentials: 'omit', referrerPolicy: 'no-referrer', body: JSON.stringify({ token: pass.now, name, args }) })).json(); }
+  catch (e) { if (!again && /^(start|load)$/.test(name)) return new Promise(r => setTimeout(r, 800)).then(() => post(name, args, true)); throw new Error(/^(saveAnswer|addJob)$/.test(name) ? GONE : 'NetworkError'); }
+  if (!r || 'error' in r) throw new Error(r && r.error || 'NetworkError');
+  return r.ok;
+}
+const GONE = 'The signal dropped, so it may or may not have gone. Look in Sent before you send it again.';
+const call = (name, ...args) => new Promise((ok, no) => {
+  const late = setTimeout(() => no(new Error(name === 'saveAnswer' || name === 'addJob' ? GONE : 'No answer. Check the phone has signal, then try again.')), DEMO && DEMO.wait || 90000);
+  const won = v => { clearTimeout(late); ok(v); };
+  const lost = e => { clearTimeout(late); const t = String(e && e.message || e).replace(/^(Error|Exception): /, ''); no(new Error(/NetworkError|HTTP 0|Connection failure/i.test(t) ? 'No signal just now. Nothing is lost here, so try again in a moment.' : t)); };
+  DEMO ? DEMO(name, args).then(won, lost) : !GOOGLE ? post(name, args).then(won, lost) : GOOGLE.run.withSuccessHandler(won).withFailureHandler(lost).api(pass.now, name, args);
+});
+
+/* This phone's pass, given after the emailed code. Never put in the page's address, so sharing the link shares nothing.
+   From the Home Screen icon it is kept for 60 days. In a browser tab it goes when the tab closes, because the customer app is on the same address. */
+const ICON = !GOOGLE && !!(window.navigator && navigator.standalone || window.matchMedia && matchMedia('(display-mode: standalone)').matches);
+const pass = {
+  now: '',
+  read: () => {
+    if (!GOOGLE && !DEMO) { try { pass.now = (ICON ? localStorage : sessionStorage).getItem('store-jobs') || ''; } catch (e) {} return; }
+    try { pass.now = localStorage.getItem('store-jobs') || ''; } catch (e) {}
+    if (!pass.now) pass.now = (document.cookie.match(/(?:^|; )store-jobs=([0-9a-f]{64})/) || [])[1] || '';
+  },
+  set: v => {
+    pass.now = v;
+    if (!GOOGLE && !DEMO) { try { const box = ICON ? localStorage : sessionStorage; v ? box.setItem('store-jobs', v) : box.removeItem('store-jobs'); } catch (e) {} return; }
+    try { v ? localStorage.setItem('store-jobs', v) : localStorage.removeItem('store-jobs'); } catch (e) {}
+    document.cookie = 'store-jobs=' + v + '; Max-Age=' + (v ? 5184000 : 0) + '; Path=/; Secure; SameSite=None; Partitioned';
+  }
+};
+
+const SHOP = { PGCC: 'PGCC', DH: 'Deen Haus' };
+const S = { shops: ['PGCC', 'DH'], family: false, shop: 'PGCC', tab: 'jobs', view: null, products: { PGCC: [], DH: [] }, jobs: [], answers: [], q: '', updated: {} };
+const GROUPS = [
+  ['bring', 'Bring to the other shop', 'Pick these up and take them with you'],
+  ['count', 'Count stock', 'Count the shelf, display and storeroom'],
+  ['photo', 'Take photos', 'Plain background, good light, whole item'],
+  ['barcode', 'Send a barcode or SKU', 'Scan the packet, or type the number'],
+  ['check', 'Check something', ''],
+  ['other', 'Other jobs', '']
+];
+// Jobs that make themselves from gaps in Square (gaps_ in Code.gs picks them). A few at a time, so the list never swamps anyone.
+const BATCH = 10;
+const AUTO = {
+  photo: 'One clear photo of the front. Plain background, good light, whole item in the photo.',
+  barcode: 'Scan the barcode on the packet. No barcode? Type any code printed on it. Nothing at all? Type none.',
+  count: 'Square shows this below zero, so it needs a count. Count every one: shelf, display and storeroom. If there are none, put 0.'
+};
+const $ = s => document.querySelector(s);
+const esc = v => String(v === undefined || v === null ? '' : v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const money = n => (n < 0 ? '−' : '') + '$' + Math.abs(n).toLocaleString('en-AU', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const isNum = v => typeof v === 'number' && isFinite(v);
+const other = s => s === 'PGCC' ? 'DH' : 'PGCC';
+
+function say(text, bad) {
+  document.querySelectorAll('.msg').forEach(m => m.remove());
+  const m = document.createElement('div');
+  m.className = 'msg' + (bad ? ' bad' : ''); m.setAttribute('role', 'status'); m.textContent = text;
+  document.body.append(m); setTimeout(() => m.remove(), bad ? 6000 : 3000);
+}
+/** Thanks the person by name. It fades by itself and never blocks the next tap. */
+function thank(finished) {
+  document.querySelectorAll('.thanks').forEach(x => x.remove());
+  const t = document.createElement('div');
+  t.className = 'thanks' + (finished ? ' all' : ''); t.setAttribute('role', 'status');
+  t.innerHTML = `<div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><b>JazakAllahu khairan${S.me ? ', ' + esc(S.me) : ''}</b>${finished ? `<span>Every job in this list is done!</span>` : ''}</div>` +
+    (finished ? Array.from({ length: 18 }, (_, i) => `<i style="left:${(i * 5.7 + 2).toFixed(1)}%;animation-delay:${(i % 6) * 90}ms;--c:${['#0f6b4f', '#d9a21b', '#7a3e12', '#3b8fc4'][i % 4]}"></i>`).join('') : '');
+  document.body.append(t); setTimeout(() => t.remove(), finished ? 3200 : 1700);
+}
+function fail(e) { if (/LOGIN/.test(e.message)) return login(); say(e.message || 'That did not work. Please try again.', true); }
+
+/* ---------------------------------------------------------------- products */
+function norm(code) { return String(code || '').trim().toUpperCase().replace(/^0+(?=\d)/, ''); }
+function words(s) { return String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[’'`]/g, '').replace(/[^a-z0-9]+/g, ' ').trim(); }
+
+function takeIn(data) {
+  const f = data.fields;
+  S.shops = data.shops; S.family = data.family;
+  if (!S.shops.includes(S.shop)) S.shop = S.shops[0];
+  S.shops.forEach(shop => {
+    S.products[shop] = data.products[shop].filter(r => r[0]).map(r => {
+      const p = { shop };
+      f.forEach((k, i) => { p[k] = r[i] === undefined ? '' : r[i]; });
+      ['price', 'cost', 'wholesale', 'stock'].forEach(k => { p[k] = p[k] === '' || isNaN(Number(p[k])) ? '' : Number(p[k]); });
+      p.gst = Number(p.gst) === 1; p.tracked = Number(p.tracked) === 1; p.pictures = Number(p.pictures) || 0;
+      p.text = words(p.name + ' ' + p.option) + ' ' + String(p.barcode).toLowerCase() + ' ' + String(p.sku).toLowerCase();
+      return p;
+    });
+  });
+  S.byId = {}; S.byCode = { PGCC: {}, DH: {} };
+  ['PGCC', 'DH'].forEach(s => S.products[s].forEach(p => {
+    S.byId[p.vid] = p;
+    new Set([norm(p.barcode), norm(p.sku)]).forEach(c => { if (c) (S.byCode[s][c] = S.byCode[s][c] || []).push(p); });
+  }));
+  S.jobs = data.jobs; S.answers = data.answers; S.auto = data.auto || {}; S.gone = new Set(); S.updated = data.updated; S.me = data.me;
+}
+
+/** The same product in the other shop: same barcode, and only when each shop has that barcode on one product. */
+function twin(p) {
+  const c = norm(p.barcode), one = s => { const m = S.byCode[s][c] || []; return m.length === 1 ? m[0] : null; };
+  return c && one(p.shop) ? one(other(p.shop)) : null;
+}
+const both = () => S.shops.length > 1;
+
+/**
+ * Prices in Square include GST and so do the costs typed in, so GST comes off both before the profit is shown.
+ * GST free products have none in either. No cost means no profit is shown at all.
+ */
+function profit(price, cost, gst) {
+  if (!isNum(price) || !isNum(cost) || price <= 0 || cost <= 0) return null;
+  const x = gst ? 1.1 : 1;
+  return { each: (price - cost) / x, pct: (price - cost) / price * 100 };
+}
+
+function pic(url, cls, title) {
+  return url ? `<img class="pic ${cls || ''}" src="${esc(url)}" alt="${esc(title || '')}" loading="lazy" onerror="this.outerHTML='<div class=&quot;pic nopic ${cls || ''}&quot;>No picture</div>'">` : `<div class="pic nopic ${cls || ''}">No picture</div>`;
+}
+const full = p => p.name + (p.option ? ' – ' + p.option : '');
+const stock = p => p ? isNum(p.stock) ? String(p.stock) : 'Not counted' : 'Not in Square';
+
+/* ---------------------------------------------------------------- jobs */
+/** Joins a job to its product, so the picture, price and stock are always the newest from Square. */
+function dress(j) {
+  if (j.dressed) return j;
+  const ids = String(j.vids || '').split(',').filter(Boolean), p = ids.map(i => S.byId[i]).filter(Boolean)[0] || null;
+  return Object.assign({}, j, { dressed: true, p, title: j.title || (p ? p.name : ''), colour: j.colour || (p ? p.option : ''), barcode: j.barcode || (p ? p.barcode : ''), sku: j.sku || (p ? p.sku : '') });
+}
+function autoJobs(type) {
+  return !AUTO[type] ? [] : ((S.auto[S.shop] || {})[type] || []).map(v => S.byId[v]).filter(p => p && !S.gone.has(p.vid + '|' + type)).map(p => {
+    const same = (S.byCode[p.shop][norm(p.barcode)] || []).length > 1;
+    return { id: '', auto: true, shop: p.shop, type, title: p.name, colour: p.option, what: AUTO[type] + (same && type === 'count' ? '\nOther products have this same barcode, so go by the name and colour, not the scan.' : ''), barcode: p.barcode, sku: p.sku, vids: p.vid, p, dressed: true, group: 'Found in Square', info: '' };
+  });
+}
+/** Everything to show in one list: jobs somebody added, then the next few that Square needs. */
+const listJobs = type => openJobs(type).map(dress).concat(autoJobs(type).slice(0, BATCH));
+function gone(vids, type) { String(vids || '').split(',').forEach(v => (type === 'missing' ? Object.keys(AUTO) : [type]).forEach(t => S.gone.add(v + '|' + t))); }
+const openJobs = type => S.jobs.filter(j => j.shop === S.shop && (!type || j.type === type));
+
+/* ---------------------------------------------------------------- screens */
+function show(html) { $('#page').innerHTML = html; }
+const STEPS = GOOGLE ? GOOGLE.history : { push: s => history.pushState(s, ''), setChangeHandler: f => addEventListener('popstate', e => f({ state: e.state })) };
+/* Every screen opened, oldest first. The app's Back and the phone's own back both step down this list. */
+const trail = { list: [{}], at: 0, phone: 0 };
+/** Puts enough steps in the phone's own history, so its back button or swipe comes to us and does not close the app. */
+function guard(n) {
+  const h = DEMO ? DEMO.history : STEPS;
+  while (trail.phone < n) { trail.phone++; try { h && h.push({ step: trail.phone }); } catch (e) {} }
+}
+function visit(change) {
+  keepDraft();
+  trail.list[trail.at] = { shop: S.shop, tab: S.tab, view: S.view, q: S.q, y: scrollY };
+  change();
+  trail.list.length = ++trail.at;
+  guard(trail.at); draw(); scrollTo(0, 0);
+}
+const go = view => visit(() => { S.view = view; });
+function back() {
+  const t = trail.at > 0 ? trail.list[--trail.at] : { shop: S.shop, tab: S.tab, view: null, q: S.q, y: 0 };
+  S.shop = t.shop; S.tab = t.tab; S.view = t.view; S.q = t.q;
+  draw(); scrollTo(0, t.y);
+}
+function home() { trail.list = [{}]; trail.at = 0; S.view = null; }
+/** The phone's back button or swipe. */
+function phoneBack(e) {
+  const step = e && e.state && e.state.step || 0, was = trail.phone;
+  trail.phone = step;
+  if (step > was) return;                          // that was a swipe forward
+  if (closeScan) return closeScan();
+  if (trail.at) back();
+  guard(trail.at);
+}
+/** What is half typed stays when somebody looks at another screen and comes back. */
+function keepDraft() {
+  const j = S.view && S.view.job;
+  if (!j || !S.form) return;
+  j.draft = { photos: S.form.photos, sent: S.form.sent };
+  ['num', 'bc', 'note'].forEach(k => { j.draft[k] = $('#' + k) ? $('#' + k).value : ''; });
+}
+
+function draw() {
+  document.body.className = S.shop;
+  $('#top').hidden = $('#nav').hidden = false;
+  document.querySelectorAll('.shops button').forEach(b => { b.hidden = !S.shops.includes(b.dataset.shop); b.setAttribute('aria-pressed', b.dataset.shop === S.shop); });
+  $('.shops').style.gridTemplateColumns = both() ? '' : '1fr';
+  document.querySelectorAll('nav button').forEach(b => b.dataset.tab === S.tab ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'));
+  const v = S.view;
+  if (v && v.job) return drawJob(v.job);
+  if (v && v.product) return drawProduct(v.product);
+  if (v && v.fixes) return drawFixes(v.fixes);
+  if (v && v.list) return drawList(v.list);
+  if (v && v.add) return drawAdd(v.add);
+  S.tab === 'find' ? drawFind() : S.tab === 'sent' ? drawSent() : drawJobs();
+}
+
+function drawJobs() {
+  const rows = GROUPS.map(g => [g, listJobs(g[0]).length]).filter(x => x[1]);
+  const line = (key, name, sub, n) => `<button class="card row group" data-list="${key}"><span class="t"><b>${esc(name)}</b><span class="soft small">${esc(sub)}</span></span><span class="n">${n}</span></button>`;
+  show(`<h1>Jobs at ${SHOP[S.shop]}</h1>` +
+    (rows.length ? rows.map(([g, n]) => line(g[0], g[0] === 'bring' ? 'Bring to ' + SHOP[other(S.shop)] : g[1], g[2], n)).join('') : '<div class="card">No jobs waiting here.</div>') +
+    `<button class="btn line" data-add="1">Add a job</button>` +
+    `<p class="soft small">Numbers from Square: ${esc(S.updated[S.shop] || 'not yet')}</p>`);
+}
+
+function jobRow(j, i) {
+  const bring = j.type === 'bring' && j.p ? `${SHOP[j.shop]} has ${isNum(j.p.stock) ? j.p.stock : '?'}` + (twin(j.p) ? `, ${SHOP[other(j.shop)]} has ${isNum(twin(j.p).stock) ? twin(j.p).stock : '?'}` : '') : '';
+  return `<button class="card row" data-open="${i}">${pic(j.p && j.p.picture, '', j.title)}<span class="t"><b>${esc(j.title)}</b>${j.colour ? `<span>${esc(j.colour)}</span><br>` : ''}<span class="soft small">${bring || esc(j.barcode || j.sku || '')}</span></span></button>`;
+}
+function drawList(key) {
+  const g = GROUPS.filter(x => x[0] === key)[0], more = autoJobs(key).length - BATCH;
+  const jobs = S.list = listJobs(key), n = (S.view.n = S.view.n || 60);
+  let last = null;
+  show(`<button class="back" data-back="1">‹ Back</button><h1>${esc(key === 'bring' ? 'Bring to ' + SHOP[other(S.shop)] : g[1])}</h1><p class="soft">${esc(g[2])}</p>` +
+    (jobs.length ? jobs.slice(0, n).map((j, i) => { const h = j.group && j.group !== last ? `<h2>${esc(j.group)}</h2>` : ''; last = j.group; return h + jobRow(j, i); }).join('') : '<div class="card">All done here.</div>') +
+    (jobs.length > n ? `<button class="btn quiet" data-more="1">Show more (${jobs.length - n} left)</button>` : more > 0 ? `<p class="soft">${more} more will come up as these get done.</p>` : ''));
+}
+
+const facts = list => '<dl>' + list.filter(x => x[1] !== '' && x[1] !== null && x[1] !== undefined).map(x => `<dt>${esc(x[0])}</dt><dd>${esc(x[1])}</dd>`).join('') + '</dl>';
+
+function drawJob(j) {
+  const p = j.p, t = p && twin(p), here = j.shop, there = other(j.shop);
+  show(`<button class="back" data-back="1">‹ Back</button><h1>${esc(j.title)}</h1>${j.colour ? `<p><b>${esc(j.colour)}</b></p>` : ''}
+    ${pic(p && p.picture, 'big', j.title)}${j.stylePic ? '<p class="soft small">The picture shows the style only. Match the colour name and barcode.</p>' : ''}
+    <div class="do"><b>What to do</b>${esc(j.what || j.title)}</div>
+    <div class="card">${facts([['Barcode', j.barcode || (j.sku ? '' : 'None')], ['SKU', j.sku], ['Price', p && isNum(p.price) ? money(p.price) : ''], [SHOP[here] + ' stock', p ? stock(p) : ''], [SHOP[there] + ' stock', p && both() ? stock(t) : ''], ['Asked by', j.addedBy]])}${j.familyInfo ? `<p class="small soft" style="white-space:pre-line">${esc(j.familyInfo)}</p>` : ''}${j.info ? `<p class="small" style="white-space:pre-line">${esc(j.info)}</p>` : ''}${p && !j.fixing ? `<button class="link" data-see="1">${S.family ? 'See price, cost and profit' : 'See the product'}</button>` : ''}</div>
+    ${form(j.type)}
+    <button class="btn" data-send="1">Send</button>
+    ${j.id || j.auto ? '<button class="link mid" data-missing="1">I can’t find it</button>' : ''}`);
+  S.form = { type: j.type, photos: [], shop: j.shop, jobId: j.id, product: j.title, colour: j.colour, barcode: j.barcode, sku: j.sku, vid: j.vids, auto: !!j.auto, sent: {}, busy: 0 };
+  step();
+  const d = j.draft;
+  if (d) { S.form.photos = d.photos; S.form.sent = d.sent; ['num', 'bc', 'note'].forEach(k => { if ($('#' + k)) $('#' + k).value = d[k]; }); thumbs(); if (d.note) extra(); }
+}
+
+/** One thing to fill in, then Send. On an iPhone the photo button offers the camera and the saved photos itself. */
+function form(type) {
+  const number = type === 'count' || type === 'bring', words = type === 'other' || type === 'check';
+  const photo = `<label class="btn ${type === 'photo' ? '' : 'line'}" id="addpic"><span>${type === 'photo' ? 'Add photos' : 'Add a photo'}</span><input type="file" accept="image/*" multiple data-photo="1"></label><div class="thumbs" id="thumbs"></div>`;
+  const note = `<label class="f" for="note">${words ? 'What did you find?' : 'Note'}</label><textarea class="in" id="note"></textarea>`;
+  return (number ? `<label class="f" for="num">${type === 'bring' ? 'How many did you take?' : 'How many are there?'}</label><div class="count"><button data-step="-1" aria-label="One less">−</button><input class="in" id="num" inputmode="numeric" pattern="[0-9]*" autocomplete="off"><button data-step="1" aria-label="One more">+</button></div>` : '') +
+    (type === 'barcode' ? `<label class="f" for="bc">Barcode, or any code on the packet</label><div class="search" style="position:static;padding:0"><input class="in" id="bc" autocomplete="off" autocapitalize="characters" spellcheck="false"><button class="btn" data-scan="bc">Scan</button></div><p id="bcsay" role="status"></p>` : '') +
+    (type === 'photo' ? photo : words ? note + photo : '') +
+    (words ? '' : `<button class="link" data-note="1" aria-expanded="false">${type === 'photo' ? 'Add a note' : 'Add a note or photo'}</button><div id="extra" hidden>${note}${type === 'photo' ? '' : photo}</div>`);
+}
+/** In a photo job the strong button is the next thing to press: first the photos, then Send. */
+function step() {
+  const b = $('[data-send]'), a = $('#addpic'), some = S.form.photos.length > 0;
+  if (S.form.type !== 'photo' || !a || !b) return;
+  a.classList.toggle('line', some); b.classList.toggle('quiet', !some); a.firstChild.textContent = some ? 'Add another photo' : 'Add photos';
+}
+function extra() { const x = $('#extra'); if (x) { x.hidden = false; $('[data-note]').hidden = true; } }
+/** What was typed in the one code box: a real barcode, a SKU, or nothing on the packet. */
+function codeTyped(t) {
+  const n = t.replace(/[\s-]/g, '');
+  return !t || /^(none|no|nil|n\/?a)$/i.test(t) ? { newBarcode: '', newSku: '', none: !!t } : /^(\d{8}|\d{12,14})$/.test(n) ? { newBarcode: n, newSku: '' } : { newBarcode: '', newSku: t };
+}
+
+/** Family only. Staff phones never receive these numbers. */
+function moneyBox(p) {
+  const r = profit(p.price, p.cost, p.gst), w = profit(p.wholesale, p.cost, p.gst);
+  const box = (label, value, cls, word) => `<div class="${cls || ''}"><span>${label}</span><strong class="${word ? 'word' : ''}">${value}</strong></div>`;
+  return `<div class="money">
+      ${box('Price', isNum(p.price) ? money(p.price) : 'No price', '', !isNum(p.price))}${box('Cost', isNum(p.cost) ? money(p.cost) : 'No cost yet', '', !isNum(p.cost))}
+      ${r ? box('Profit on each one', `${money(r.each)} &nbsp;<span style="display:inline;font-size:20px">${r.pct.toFixed(0)}% margin</span>`, 'hero' + (r.each < 0 ? ' loss' : '')) : box('Profit', isNum(p.cost) ? 'Can’t work it out without a price' : 'Can’t work it out without a cost', 'hero', true)}
+      ${box('Wholesale price', isNum(p.wholesale) ? money(p.wholesale) : 'No wholesale price yet', '', !isNum(p.wholesale))}${box('Wholesale profit', w ? `${money(w.each)}<span>${w.pct.toFixed(0)}% margin</span>` : '–', w && w.each < 0 ? 'loss' : '')}
+    </div>
+    <p class="soft small">Profit is ${p.gst ? 'after GST' : 'the price minus the cost, as it has no GST'}. Rent, wages, card fees and promotions are not counted.</p>
+    ${isNum(p.cost) ? `<label class="f" for="try">Try another price</label><input class="in" id="try" inputmode="decimal" placeholder="Type a price" data-try="${esc(p.vid)}"><p id="tried" class="small" aria-live="polite"></p>` : ''}`;
+}
+
+function drawProduct(id) {
+  const p = S.byId[id], t = twin(p);
+  show(`<button class="back" data-back="1">‹ Back</button><h1>${esc(p.name)}</h1>${p.option ? `<p><b>${esc(p.option)}</b></p>` : ''}<p><span class="tag ok">${SHOP[p.shop]}</span>${p.gst ? '' : '<span class="tag">GST free</span>'}${isNum(p.stock) && p.stock <= 0 ? `<span class="tag warn">${p.stock < 0 ? 'Stock is wrong' : 'Sold out'}</span>` : ''}</p>
+    ${pic(p.picture, 'big', p.name)}
+    ${S.family ? moneyBox(p) : `<div class="money"><div class="hero"><span>Price</span><strong>${isNum(p.price) ? money(p.price) : 'No price'}</strong></div></div>`}
+    <div class="card">${facts([['Barcode', p.barcode || (p.sku ? '' : 'None')], ['SKU', p.sku], [SHOP[p.shop] + ' stock', stock(p)], [SHOP[other(p.shop)] + ' stock', both() ? stock(t) : ''], ['Category', p.category], ['Supplier', p.supplier], ['Pictures', String(p.pictures)], ['On the website', p.online === '' ? '' : Number(p.online) ? 'Yes' : 'No']])}</div>
+    ${t ? `<button class="btn line" data-product="${esc(t.vid)}">See it at ${SHOP[t.shop]}${isNum(t.price) ? ' (' + money(t.price) + ')' : ''}</button>` : ''}
+    <button class="btn" data-fixes="1">Fix or report something</button>`);
+}
+const FIXES = { photo: ['Add photos', 'The picture is missing, old or wrong'], count: ['Count it', 'The stock number is wrong'], barcode: ['Add the barcode', 'It has no barcode or code here'], other: ['Something else', 'Price, name, anything'] };
+function drawFixes(id) {
+  const p = S.byId[id];
+  show(`<button class="back" data-back="1">‹ Back</button><h1>${esc(full(p))}</h1><p class="soft">What is it?</p>` +
+    Object.keys(FIXES).map(k => `<button class="card row group" data-fix="${k}"><span class="t"><b>${FIXES[k][0]}</b><span class="soft small">${FIXES[k][1]}</span></span></button>`).join('') +
+    `<button class="link mid" data-addfor="${esc(p.vid)}">Leave it as a job for later</button>`);
+}
+
+function drawFind() {
+  show(`<h1>Find a product</h1><div class="search"><input class="in" id="q" type="search" placeholder="Name, barcode or SKU" autocomplete="off" enterkeyhint="search" value="${esc(S.q)}" aria-label="Name, barcode or SKU"><button class="btn" data-scan="find">Scan</button></div><div id="found"></div>`);
+  results();
+}
+function search(q) {
+  const code = norm(q), w = words(q).split(' ').filter(Boolean), out = { here: [], there: [] };
+  [['here', S.shop], ['there', other(S.shop)]].filter(x => S.shops.includes(x[1])).forEach(([k, s]) => {
+    const exact = code.length > 3 && S.byCode[s][code];
+    out[k] = exact ? exact.slice() : w.length ? S.products[s].filter(p => w.every(x => p.text.includes(x))) : [];
+    if (!exact) out[k].sort((a, b) => (words(b.name).startsWith(w[0]) - words(a.name).startsWith(w[0])) || a.text.length - b.text.length);
+  });
+  return out;
+}
+function results() {
+  const box = $('#found');
+  if (!box) return;
+  if (words(S.q).length < 2) { box.innerHTML = '<p class="soft">Type part of the name, or scan the barcode, to see its ' + (S.family ? 'price, cost and profit' : 'price and stock') + '.</p>'; return; }
+  const r = search(S.q), line = p => { const m = profit(p.price, p.cost, p.gst); return `<button class="card row" data-product="${esc(p.vid)}">${pic(p.picture, '', p.name)}<span class="t"><b>${esc(full(p))}</b><span>${isNum(p.price) ? money(p.price) : 'No price'}</span> <span class="soft small">${!S.family ? '' : m ? '· cost ' + money(p.cost) + ' · ' + m.pct.toFixed(0) + '% margin' : '· no cost yet'}</span><br><span class="soft small">${isNum(p.stock) && p.stock < 0 ? 'Stock is wrong (' + p.stock + ')' : esc(stock(p)) + (isNum(p.stock) ? ' in stock' : '')}</span></span></button>`; };
+  const part = (list, s) => list.length ? `<h2>${SHOP[s]}</h2>` + list.slice(0, 30).map(line).join('') + (list.length > 30 ? `<p class="soft">${list.length - 30} more. Type another word to narrow it down.</p>` : '') : '';
+  box.innerHTML = part(r.here, S.shop) + part(r.there, other(S.shop)) || '<div class="card">Nothing found. Try fewer letters, or another word.</div>';
+}
+
+function drawSent() {
+  const word = { photo: 'Photo', count: 'Count', barcode: 'Barcode', bring: 'Taken', check: 'Checked', other: 'Note', missing: 'Not found' };
+  show('<h1>Sent</h1><p class="soft">Ilyas’s Claude picks these up and fixes Square. Counts are shown to Ilyas first.</p>' + (S.answers.length ? S.answers.map(a => `<div class="card"><b>${esc(a.product || a.note || 'Job')}</b>${a.colour ? ' ' + esc(a.colour) : ''}<br>
+    <span>${esc(word[a.type] || a.type)}${a.number !== '' ? ': <b>' + esc(a.number) + '</b>' : ''}${a.newBarcode ? ': ' + esc(a.newBarcode) : ''}${a.newSku ? ' SKU ' + esc(a.newSku) : ''}${a.photos ? ' · ' + esc(a.photos) + ' photo' + (a.photos > 1 ? 's' : '') : ''}</span>${a.note && a.product ? `<br><span class="soft">${esc(a.note)}</span>` : ''}
+    <br><span class="soft small">${esc(a.person)}, ${esc(SHOP[a.shop] || '')}, ${esc(a.time)}</span><br><span class="tag ${a.status === 'fixed' ? 'ok' : ''}">${a.status === 'fixed' ? 'Fixed in Square' : 'Waiting'}</span>${a.status === 'new' ? `<button class="back" style="float:right;padding:4px 0" data-undo="${esc(a.id)}">Undo</button>` : ''}</div>`).join('') : '<div class="card">Nothing sent yet.</div>') +
+    `<button class="btn quiet" data-reload="1">Refresh</button><p class="soft small">You are signed in as ${esc(S.me)}. <button class="back" style="padding:0;min-height:0" data-out="1">Sign out</button></p>`);
+}
+
+function drawAdd(p) {
+  const at = p.vid ? p.shop : S.shop, opt = (v, t, on) => `<option value="${v}"${on ? ' selected' : ''}>${t}</option>`;
+  show(`<button class="back" data-back="1">‹ Back</button><h1>${p.vid ? esc(full(p)) : 'Add a job'}</h1>
+    <label class="f" for="jshop">Which shop does the job?</label><select class="in" id="jshop"${p.vid ? ' disabled' : ''}>${[['PGCC', 'PGCC, Doveton'], ['DH', 'Deen Haus, Ravenhall']].filter(x => S.shops.includes(x[0])).map(x => opt(x[0], x[1], at === x[0])).join('')}</select>
+    <label class="f" for="jtype">What is needed?</label><select class="in" id="jtype">${opt('photo', 'Take a photo')}${opt('count', 'Count it')}${opt('bring', p.vid ? 'Take some to ' + SHOP[other(at)] : 'Take something to the other shop')}${opt('barcode', 'Send the barcode or SKU')}${opt('other', 'Something else', !p.vid)}</select>
+    ${p.vid ? '' : '<label class="f" for="jtitle">Which product, or what is the job?</label><input class="in" id="jtitle" autocomplete="off">'}
+    <label class="f" for="jwhat">Anything they should know?</label><textarea class="in" id="jwhat"></textarea>
+    <button class="btn" data-savejob="1">Save the job</button>`);
+}
+
+/* ---------------------------------------------------------------- signing in */
+function login(step) {
+  $('#top').hidden = $('#nav').hidden = true;
+  S.products = { PGCC: [], DH: [] }; S.byId = {}; S.jobs = []; S.answers = []; home();
+  show(step ? `<div class="logo"></div><h1>Check your email</h1><p>If ${esc(S.mail)} is allowed in, a 6-digit code is on its way. Look in Spam too.</p><label class="f" for="code">Code</label><input class="in" id="code" inputmode="numeric" autocomplete="one-time-code" maxlength="8"><button class="btn" data-code="1">Open the app</button><button class="btn quiet" data-again="1">Use another email</button>`
+    : `<div class="logo"></div><h1>Store Jobs</h1><p>For PGCC Islamic Store and Deen Haus.</p><label class="f" for="mail">Your email</label><input class="in" id="mail" type="email" autocomplete="email" autocapitalize="none"><button class="btn" data-mail="1">Email me a code</button><p class="soft small">Use your own phone and your own email, not a shop computer.</p>`);
+}
+async function begin() {
+  try {
+    const me = await call('start');
+    if (!me.in) return login();
+    show('<div class="wait"><div><div class="logo"></div><div class="spin"></div>Getting the jobs and products</div></div>');
+    takeIn(JSON.parse(await call('load')));
+    home(); draw();
+  } catch (e) {
+    if (/LOGIN/.test(e.message)) return login();
+    show(`<div class="wait"><div><p>${esc(e.message)}</p><button class="btn" data-begin="1">Try again</button></div></div>`);
+  }
+}
+
+/* ---------------------------------------------------------------- photos */
+/** Any photo the phone can show, the right way up, on a canvas no bigger than iPhones allow. */
+async function picture(file, max) {
+  const url = URL.createObjectURL(file);
+  try {
+    const img = new Image();
+    await new Promise((ok, no) => { img.onload = ok; img.onerror = no; img.src = url; });
+    for (const size of [max, max / 2]) {
+      const k = Math.min(1, size / Math.max(img.naturalWidth, img.naturalHeight)), c = document.createElement('canvas');
+      c.width = Math.round(img.naturalWidth * k); c.height = Math.round(img.naturalHeight * k);
+      const g = c.getContext('2d', { willReadFrequently: true });
+      g.drawImage(img, 0, 0, c.width, c.height);
+      if (g.getImageData(c.width >> 1, c.height >> 1, 1, 1).data[3]) return c;       // a phone short of memory hands back an empty picture: try smaller
+      c.width = c.height = 0;
+    }
+    throw 0;
+  } catch (e) { throw new Error('That photo could not be opened. Please take it again.'); } finally { URL.revokeObjectURL(url); }
+}
+function asJpeg(c, max) {
+  const k = Math.min(1, max / Math.max(c.width, c.height));
+  if (k < 1) { const d = document.createElement('canvas'); d.width = Math.round(c.width * k); d.height = Math.round(c.height * k); d.getContext('2d').drawImage(c, 0, 0, d.width, d.height); c = d; }
+  return c.toDataURL('image/jpeg', 0.86);
+}
+async function shrink(file) { const c = await picture(file, 2000), x = asJpeg(c, 2000); c.width = c.height = 0; return x; }
+function thumbs() { const t = $('#thumbs'); if (S.form.type !== 'photo' && S.form.photos.length) extra(); step(); if (t) t.innerHTML = S.form.photos.map((x, i) => `<div><img src="${x}" alt="Your photo ${i + 1}"><button data-drop="${i}" aria-label="Remove photo ${i + 1}">×</button></div>`).join(''); }
+
+async function send(btn, missing) {
+  const f = S.form, v = id => ($('#' + id) ? $('#' + id).value.trim() : '');
+  const n = v('num'), code = codeTyped(missing ? '' : v('bc'));
+  if (f.busy) return say('Still getting your photo ready. Press Send again in a moment.');
+  if (!missing) {
+    if (f.type === 'photo' && !f.photos.length) return say('Take a photo first.', true);
+    if ((f.type === 'count' || f.type === 'bring') && !/^\d{1,5}$/.test(n)) return say('Put the number first. If there are none, put 0.', true);
+    if (f.type === 'barcode' && !v('bc') && !v('note') && !f.photos.length) return say('Scan or type the barcode first.', true);
+    if ((f.type === 'other' || f.type === 'check') && !v('note') && !f.photos.length) return say('Write a short note or add a photo first.', true);
+  }
+  btn.disabled = true;
+  try {
+    for (let i = 0; i < f.photos.length; i++) {
+      const x = f.photos[i], put = () => call('savePhoto', [SHOP[f.shop], f.product, f.colour].filter(Boolean).join(' '), x.split(',')[1]);
+      btn.textContent = `Sending photo ${i + 1} of ${f.photos.length}`;
+      if (!f.sent[x]) f.sent[x] = await put().catch(e => { if (/LOGIN/.test(e.message)) throw e; return put(); });      // one more try by itself; a photo that went is never sent twice
+    }
+    const ids = f.photos.map(x => f.sent[x]);
+    btn.textContent = 'Sending';
+    const row = await call('saveAnswer', { shop: f.shop, jobId: f.jobId, auto: f.auto, type: missing ? 'missing' : f.type, product: f.product, colour: f.colour, barcode: f.barcode, sku: f.sku, vid: f.vid, number: missing ? '' : n, newBarcode: code.newBarcode, newSku: code.newSku, note: [code.none ? 'No barcode or code on it.' : '', v('note')].filter(Boolean).join(' '), photos: ids });
+    S.answers.unshift(row); gone(f.vid, row.type);
+    if (f.jobId) S.jobs = S.jobs.filter(j => j.id !== f.jobId);
+    const left = f.jobId || f.auto ? listJobs(f.type).length : 1;
+    if (S.form === f && S.view && S.view.job) { S.form = null; back(); if (S.view && S.view.fixes) back(); } else if (!S.view || S.view.list) draw();
+    thank(left ? '' : f.type);
+  } catch (e) {
+    if (/^DONE /.test(e.message)) { S.jobs = S.jobs.filter(j => j.id !== f.jobId); gone(f.vid, f.type); S.form = null; say(e.message.slice(5)); return back(); }
+    btn.disabled = false; btn.textContent = missing ? 'I can’t find it' : 'Send'; fail(e);
+  }
+}
+
+/* ---------------------------------------------------------------- scanning */
+// zxing-wasm 3.1.9, a strong free reader. Both files are pinned: a changed file is refused.
+const READER = { base: 'https://cdn.jsdelivr.net/npm/zxing-wasm@3.1.9/dist/',
+  js: ['iife/reader/index.js', 'sha384-4bgR7L4gLLFj4JAqkIitb1UdvY6YljSWi2e40joYsNNWINRFTKQuWvMBMVIeFOgh'],
+  wasm: ['reader/zxing_reader.wasm', 'sha384-e1dVFHrX4R8BrSuqYyKC65taezRJ6znlrUR+y30+08/evqUQM6lF441rMNJmrBbu'] };
+const BARS = { formats: ['EAN13', 'EAN8', 'UPCA', 'UPCE', 'Code128', 'Code39', 'ITF', 'QRCode'], tryHarder: true, maxNumberOfSymbols: 3 };
+let reader = null, closeScan = null;
+function loadReader() {
+  return reader = reader || (async () => {
+    await new Promise((ok, no) => {
+      const s = document.createElement('script');
+      s.src = READER.base + READER.js[0]; s.integrity = READER.js[1]; s.crossOrigin = 'anonymous'; s.onload = ok; s.onerror = no;
+      document.head.append(s);
+    });
+    const wasmBinary = await (await fetch(READER.base + READER.wasm[0], { integrity: READER.wasm[1] })).arrayBuffer();
+    await ZXingWASM.prepareZXingModule({ overrides: { wasmBinary }, fireImmediately: true });
+  })().catch(() => { reader = null; throw new Error('The scanner could not load. Check the signal, or type the number.'); });
+}
+/** A 12 digit number comes back with a 0 in front. The packet and Square have it without. */
+const tidy = t => { t = String(t).trim(); return /^0\d{12}$/.test(t) ? t.slice(1) : t; };
+/** The short 8 digit barcode on small packets is read as its 12 digits. This gives back the 8 that are printed. */
+function short(t) {
+  const m = /^(\d)(\d{5})(\d{5})(\d)$/.exec(t);
+  if (!m) return t;
+  const [, s, a, b, c] = m, mid = /^..[0-2]00$/.test(a) && /^00/.test(b) ? a.slice(0, 2) + b.slice(2) + a[2] : /00$/.test(a) && /^000/.test(b) ? a.slice(0, 3) + b.slice(3) + '3' : /0$/.test(a) && /^0000/.test(b) ? a.slice(0, 4) + b[4] + '4' : /^0000[5-9]$/.test(b) ? a + b[4] : '';
+  return mid ? s + mid + c : t;
+}
+async function codesIn(pixels) { return [...new Set((await ZXingWASM.readBarcodes(pixels, BARS)).filter(x => x.isValid !== false && x.text).map(x => x.format === 'UPCE' ? short(tidy(x.text)) : tidy(x.text)))]; }
+/** One wrong read can still look like a real barcode, so a number only counts once two looks agree and nothing else has as many. */
+function votes() {
+  const n = {};
+  return { add: list => list.forEach(c => { n[c] = (n[c] || 0) + 1; }),
+    best: least => { const s = Object.keys(n).sort((a, b) => n[b] - n[a]); return s[0] && n[s[0]] >= least && (!s[1] || n[s[0]] > n[s[1]]) ? s[0] : ''; } };
+}
+/** Reads a still photo at several sizes and angles. Empty when it can't be sure. */
+async function readPhoto(c) {
+  const v = votes(), d = document.createElement('canvas'), g = d.getContext('2d', { willReadFrequently: true }), big = Math.max(c.width, c.height);
+  for (const [size, turn] of [[2000, 0], [1300, 0], [2000, 10], [2000, -10], [2800, 0], [1300, 10], [1300, -10], [2000, 22], [2000, -22], [2000, 35], [2000, -35], [2000, 45], [4000, 0], [4000, 10], [4000, -10]]) {
+    if (size > 2800 && big < 2800) continue;
+    const k = size / big, a = turn * Math.PI / 180, w = c.width * k, h = c.height * k;
+    d.width = Math.round(w * Math.cos(a) + h * Math.abs(Math.sin(a))); d.height = Math.round(h * Math.cos(a) + w * Math.abs(Math.sin(a)));
+    g.fillStyle = '#888'; g.fillRect(0, 0, d.width, d.height);
+    g.translate(d.width / 2, d.height / 2); g.rotate(a); g.drawImage(c, -w / 2, -h / 2, w, h); g.setTransform(1, 0, 0, 1, 0, 0);
+    v.add(await codesIn(g.getImageData(0, 0, d.width, d.height)));
+    if (v.best(2)) break;
+    await new Promise(r => setTimeout(r));
+  }
+  d.width = d.height = 0;
+  return v.best(2);
+}
+
+async function scan(target) {
+  if (closeScan) return;
+  const box = document.createElement('div'), q = s => box.querySelector(s);
+  box.className = 'scan'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', 'Scan a barcode');
+  box.innerHTML = '<div id="cam"><video playsinline muted autoplay></video><i></i></div><div class="bar"><p id="hint" role="status">Opening the camera</p><button class="btn" id="again" hidden>Scan again</button><label class="btn" id="snap" hidden>Take a photo instead<input type="file" accept="image/*" capture="environment" id="shot"></label><button class="btn quiet" id="shut">Type the number</button></div>';
+  document.body.append(box); guard(trail.at + 1);
+  const hint = t => { q('#hint').textContent = t; }, form = S.form;
+  let stream = null, run = 0, done = false;
+  const camOff = () => { run++; if (stream) stream.getTracks().forEach(t => t.stop()); stream = null; q('video').srcObject = null; };
+  const close = closeScan = () => { done = true; closeScan = null; camOff(); box.remove(); };
+  const typeIt = () => { const i = $(target === 'bc' ? '#bc' : '#q'); if (i) i.focus(); };
+  const got = code => {
+    if (done) return;
+    close(); try { navigator.vibrate && navigator.vibrate(60); } catch (e) {}
+    if (target === 'bc') { $('#bc').value = code; $('#bcsay').innerHTML = `<b>Got it: ${esc(code)}</b><br>Check it matches the packet, then press Send.`; return; }
+    S.q = code; const r = search(code), all = r.here.concat(r.there);
+    if ($('#q')) $('#q').value = code;
+    results();
+    if (r.here.length === 1) go({ product: r.here[0].vid });
+    else if (!all.length) say('Read ' + code + '. It is not in Square' + (both() ? ' at either shop.' : ' at this shop.'), true);
+  };
+  const camOn = async () => {
+    camOff(); const me = run, v = q('video'), seen = votes(), alive = () => !done && run === me;
+    q('#again').hidden = q('#snap').hidden = true; q('#cam').hidden = false; hint('Opening the camera');
+    try {
+      const s = await navigator.mediaDevices.getUserMedia({ audio: false, video: { facingMode: 'environment', width: { ideal: 1920 }, height: { ideal: 1080 } } });
+      if (!alive()) return s.getTracks().forEach(t => t.stop());
+      stream = s; v.srcObject = s; await v.play().catch(() => {});
+      const t = s.getVideoTracks()[0], z = t.getCapabilities ? t.getCapabilities().zoom : null;
+      // Twice as close, so a small barcode is big enough while the phone stays far enough away to be sharp.
+      if (z && z.max >= 2) await t.applyConstraints({ advanced: [{ zoom: 2 }] }).catch(() => {});
+    } catch (e) {
+      if (!alive()) return;
+      q('#cam').hidden = true; q('#snap').hidden = false;
+      return hint(e && e.name === 'NotAllowedError' ? 'The camera is not allowed here. Take a photo of the barcode, or type the number.' : 'The camera did not open. Take a photo of the barcode, or type the number.');
+    }
+    try { hint('Getting the scanner ready'); await loadReader(); } catch (e) { if (alive()) hint(e.message); return; }
+    if (!alive()) return;
+    hint('Hold the phone a hand away from the barcode');
+    const c = document.createElement('canvas'), g = c.getContext('2d', { willReadFrequently: true }), from = Date.now();
+    for (let i = 0; alive(); i++) {
+      if (v.videoWidth && v.readyState >= 2) {
+        // What shows in the frame, and every third look the whole view, in the camera's own sharp pixels.
+        const k = Math.max(v.clientWidth / v.videoWidth, v.clientHeight / v.videoHeight), w = Math.min(v.videoWidth, v.clientWidth / k), h = Math.min(v.videoHeight, v.clientHeight * (i % 3 === 2 ? 1 : 0.62) / k), a = [0, 0, 18, 0, -18][i % 5] * Math.PI / 180;
+        c.width = Math.round(w); c.height = Math.round(h);
+        g.translate(c.width / 2, c.height / 2); g.rotate(a); g.drawImage(v, (v.videoWidth - w) / 2, (v.videoHeight - h) / 2, w, h, -w / 2, -h / 2, w, h); g.setTransform(1, 0, 0, 1, 0, 0);
+        try { seen.add(await codesIn(g.getImageData(0, 0, c.width, c.height))); } catch (e) {}
+        if (!alive()) return;
+        const code = seen.best(2);
+        if (code) return got(code);
+      }
+      if (Date.now() - from > 6000) { q('#snap').hidden = false; hint('Not reading it yet. Try more light, or move a little closer or further.'); }
+      await new Promise(r => setTimeout(r, 60));
+    }
+  };
+  q('#shut').onclick = () => { close(); typeIt(); };
+  q('#again').onclick = camOn;
+  q('#shot').onclick = () => { camOff(); q('#cam').hidden = true; q('#again').hidden = false; hint('Take a photo with the barcode big and sharp'); };      // the phone's camera can't open while ours is on
+  q('#shot').onchange = async e => {
+    const file = e.target.files[0];
+    if (!file) return;
+    camOff(); hint('Reading the photo'); q('.bar').classList.add('busy');
+    let pic = null, code = '', why = '';
+    try { pic = await picture(file, 4000); await loadReader(); code = await readPhoto(pic); } catch (x) { why = x.message; }
+    e.target.value = '';
+    if (done) return;
+    q('.bar').classList.remove('busy');
+    if (code) return got(code);
+    if (target === 'bc' && pic && form === S.form && form.photos.length < 12) {       // the photo goes with the answer, so the trip to the shelf is not wasted
+      form.photos.push(asJpeg(pic, 2000)); thumbs(); close();
+      $('#bcsay').innerHTML = '<b>Could not read the number, so your photo is added below.</b><br>Type the number if you can see it, or just press Send.';
+      return typeIt();
+    }
+    hint(why || 'Could not read that photo. Take it again closer and in good light, or type the number.');
+  };
+  camOn();
+}
+
+/* ---------------------------------------------------------------- taps */
+document.addEventListener('click', async ev => {
+  const b = ev.target.closest('button');
+  if (!b) return;
+  const d = b.dataset;
+  if (d.shop) { if (d.shop !== S.shop) visit(() => { S.shop = d.shop; S.view = null; }); }
+  else if (d.tab) { if (d.tab !== S.tab || S.view) visit(() => { S.tab = d.tab; S.view = null; }); else scrollTo(0, 0); }
+  else if (d.back) back();
+  else if (d.list) go({ list: d.list });
+  else if (d.more) { S.view.n += 60; const y = scrollY; draw(); scrollTo(0, y); }
+  else if (d.open) go({ job: S.list[d.open] });
+  else if (d.product) go({ product: d.product });
+  else if (d.see) go({ product: S.view.job.p.vid });
+  else if (d.fixes) go({ fixes: S.view.product });
+  else if (d.note) { extra(); $('#note').focus(); }
+  else if (d.fix) { const p = S.byId[S.view.fixes]; go({ job: { id: '', shop: p.shop, type: d.fix, title: p.name, colour: p.option, barcode: p.barcode, sku: p.sku, vids: p.vid, p, dressed: true, fixing: true, info: '',
+    what: { photo: 'Take a clear photo. Plain background, good light, whole item in the photo.', count: 'Count every one: shelf, display and storeroom. If there are none, put 0.', barcode: 'Scan the barcode on the packet. No barcode? Type any code printed on it.', other: 'Write what is wrong. Add a photo if it helps.' }[d.fix] } }); }
+  else if (d.addfor) go({ add: S.byId[d.addfor] });
+  else if (d.add) go({ add: {} });
+  else if (d.step) { const i = $('#num'); i.value = Math.max(0, (parseInt(i.value, 10) || 0) + Number(d.step)); }
+  else if (d.drop) { S.form.photos.splice(Number(d.drop), 1); thumbs(); }
+  else if (d.scan) scan(d.scan);
+  else if (d.send) send(b);
+  else if (d.missing) send(b, true);
+  else if (d.begin || d.reload) { if (d.reload) S.tab = 'sent'; begin(); }
+  else if (d.savejob) {
+    const p = S.view.add, title = p.vid ? p.name : $('#jtitle').value.trim(), what = $('#jwhat').value.trim();
+    if (!title && !what) return say('Say what the job is first.', true);
+    b.disabled = true;
+    try { S.jobs.push(await call('addJob', { shop: p.vid ? p.shop : $('#jshop').value, type: $('#jtype').value, title, colour: p.option || '', what, barcode: p.barcode || '', sku: p.sku || '', vids: p.vid || '' })); gone(p.vid, S.jobs[S.jobs.length - 1].type); say('Job saved.'); back(); if (S.view && S.view.fixes) back(); }
+    catch (e) { b.disabled = false; fail(e); }
+  }
+  else if (d.undo) { b.disabled = true; try { await call('undoAnswer', d.undo); say('Taken back.'); begin(); } catch (e) { b.disabled = false; fail(e); } }
+  else if (d.mail) { S.mail = $('#mail').value.trim(); if (!/.+@.+\..+/.test(S.mail)) return say('Type your email address first.', true); b.disabled = true; try { S.ticket = await call('sendCode', S.mail); login(2); } catch (e) { b.disabled = false; fail(e); } }
+  else if (d.again) login();
+  else if (d.code) { b.disabled = true; try { pass.set((await call('checkCode', S.ticket, $('#code').value)).token); begin(); } catch (e) { b.disabled = false; fail(e); } }
+  else if (d.out) { try { await call('signOut'); } catch (e) {} pass.set(''); login(); }
+});
+document.addEventListener('input', ev => {
+  const t = ev.target;
+  if (t.id === 'q') { S.q = t.value; clearTimeout(S.wait); S.wait = setTimeout(results, 180); }
+  if (t.dataset.try) {
+    const p = S.byId[t.dataset.try], n = parseFloat(t.value.replace(/[^0-9.]/g, '')), r = profit(n, p.cost, p.gst);
+    $('#tried').innerHTML = r ? `At ${money(n)}: <b>${r.each < 0 ? 'you lose ' + money(-r.each) + ' on each one' : money(r.each) + ' profit, ' + r.pct.toFixed(0) + '% margin'}</b>` : '';
+  }
+});
+document.addEventListener('change', async ev => {
+  if (!ev.target.dataset.photo) return;
+  const files = [...ev.target.files], form = S.form;
+  if (!files.length) return;
+  say('Getting your photo ready'); form.busy++;
+  let n = 0;
+  for (const f of files) { if (form.photos.length >= 12) { say('12 photos is the most for one job.', true); break; } try { form.photos.push(await shrink(f)); n++; if (form === S.form) thumbs(); } catch (e) { fail(e); } }
+  form.busy--; ev.target.value = '';
+  if (n && form === S.form) say(form.photos.length > 1 ? form.photos.length + ' photos added. Now press Send.' : 'Photo added. Now press Send.');
+});
+// Nothing fails silently: anything unexpected is said on the screen.
+window.addEventListener && window.addEventListener('unhandledrejection', () => say('Something went wrong there. Please try again, or close the app and open it.', true));
+document.addEventListener('keydown', ev => {
+  if (ev.key !== 'Enter') return;
+  if (ev.target.id === 'q') ev.target.blur();
+  const b = { mail: '[data-mail]', code: '[data-code]' }[ev.target.id];   // Go on the phone keyboard presses the button
+  if (b && !$(b).disabled) { ev.preventDefault(); $(b).click(); }
+});
+if (DEMO) $('#demo').innerHTML = '<div class="demo">Preview only. Nothing you send here is saved.</div>';
+try { DEMO ? DEMO.history && DEMO.history.setChangeHandler(phoneBack) : STEPS.setChangeHandler(phoneBack); } catch (e) {}
+pass.read();
+begin().then(() => S.me && loadReader().catch(() => {}));       // ready before the first scan
 </script>
 </body>
 </html>
